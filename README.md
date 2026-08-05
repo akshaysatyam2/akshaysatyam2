@@ -35,8 +35,8 @@ I build intelligent vision systems and the machine learning models that power th
 
 ## 👁️ Core Expertise
 
-- **Computer Vision:** Edge AI, Object Detection & Tracking, Generative Models, Biometrics, Real-time Analysis.
-- **Machine Learning:** LLMs, RAG, Deep Learning, MLOps, NLP.
+- **Computer Vision:** Edge AI, Object Detection & Tracking, 3D Vision, Generative Models, Biometrics, Real-time Analysis.
+- **Machine Learning & GenAI:** LLMs, Retrieval-Augmented Generation (RAG), Deep Learning, MLOps, NLP.
 
 ---
 
@@ -51,6 +51,17 @@ A lightweight, fully native alternative to OBS Studio that eliminates the need f
   <video src="media/videos/SegStream-Demo_and_Walkthrough.webm" width="100%" controls></video>
   <br/>
   <a href="https://github.com/akshaysatyam2/SegStream"><strong>🔗 View SegStream Repository</strong></a>
+</div>
+
+#### 🌐 3D Computer Vision & Multi-View Geometry
+A comprehensive journey through 3D vision concepts, moving from epipolar geometry and PointNet architectures to real-time LiDAR point cloud processing. Includes a production-ready pipeline using YOLO26 to perform 2D detection and project it into 3D space with depth estimation for real-time 4K video tracking.
+<br/>
+<div align="center">
+  <video src="media/videos/3dcv-output.mp4" width="100%" controls></video>
+  <br/>
+  <img src="https://raw.githubusercontent.com/akshaysatyam2/3DCV/master/5_Object_Detection_2D_vs_3D/output_comparison.png" width="400"/>
+  <br/>
+  <a href="https://github.com/akshaysatyam2/3DCV"><strong>🔗 View 3DCV Repository</strong></a>
 </div>
 
 #### 🐾 PupsN Vision System
@@ -69,13 +80,17 @@ A Denoising Diffusion Probabilistic Model (DDPM) built entirely from scratch to 
   <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(2).png" width="80"/>
   <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(3).png" width="80"/>
   <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(4).png" width="80"/>
+  <br/>
+  <a href="https://github.com/akshaysatyam2/diffusion-model"><strong>🔗 View Diffusion Model Repository</strong></a>
 </div>
 
 #### 🚁 Real-Time Drone & Smart Tracking
-High-accuracy object detection pipelines for real-world environments, tackling everything from smart city traffic violations to robust drone tracking.
+High-accuracy object detection pipelines for real-world environments, tackling everything from smart city traffic violations to robust drone tracking using YOLO and SSD models.
 <br/>
 <div align="center">
   <img src="https://raw.githubusercontent.com/akshaysatyam2/TrackDrones/master/Task%203/val_batch0_pred.jpg" width="400"/>
+  <br/>
+  <a href="https://github.com/akshaysatyam2/TrackDrones"><strong>🔗 View Drone Tracking Repository</strong></a>
 </div>
 
 #### 🔳 Robust QR Code Detection
@@ -84,32 +99,39 @@ A robust QR code detection and decoding pipeline using OpenCV, designed to handl
 <div align="center">
   <img src="https://raw.githubusercontent.com/akshaysatyam2/QRReader/master/Outputs/Picture_1_result.jpg" width="300"/>
   <img src="https://raw.githubusercontent.com/akshaysatyam2/QRReader/master/Outputs/Picture_2_result.jpg" width="300"/>
-</div>
-
-#### 🌐 3D Computer Vision & Multi-View Geometry
-A comprehensive journey through 3D vision concepts, moving from epipolar geometry and PointNet architectures to real-time LiDAR point cloud processing. Includes a production-ready pipeline using YOLO26 to perform 2D detection and project it into 3D space with depth estimation for real-time 4K video tracking.
-<br/>
-<div align="center">
-  <video src="media/videos/3dcv-output.mp4" width="100%" controls></video>
   <br/>
-  <img src="https://raw.githubusercontent.com/akshaysatyam2/3DCV/master/5_Object_Detection_2D_vs_3D/output_comparison.png" width="400"/>
-  <br/>
-  <a href="https://github.com/akshaysatyam2/3DCV"><strong>🔗 View 3DCV Repository</strong></a>
+  <a href="https://github.com/akshaysatyam2/QRReader"><strong>🔗 View QRReader Repository</strong></a>
 </div>
 
 #### 🕵️ AI Proctoring System
-A smart surveillance system leveraging YOLO and MediaPipe pose estimation to track head orientation and detect suspicious behavior during exams.
+A smart surveillance system leveraging YOLO and MediaPipe pose estimation to track head orientation and detect suspicious behavior during automated exam proctoring.
+<br/>
+<div align="center">
+  <a href="https://github.com/akshaysatyam2/Test-Cheating-Detection"><strong>🔗 View Test Cheating Detection Repository</strong></a>
+</div>
 
 #### 🆔 Custom Biometrics & OCR
-Facial recognition and OCR engines designed from the ground up, focusing on custom architectures rather than high-level abstractions.
+Facial recognition and OCR engines designed from the ground up, focusing on custom neural architectures rather than high-level abstractions.
 
-### 2. Machine Learning & NLP
+---
 
-#### 📚 RAG Model Framework
-An open-source Retrieval-Augmented Generation framework designed for seamless, context-aware document querying and interaction.
+### 2. Machine Learning & Generative AI
+
+#### 📚 Multimodal GraphRAG System
+A production-grade Retrieval-Augmented Generation (RAG) system combining dense/sparse hybrid search (Qdrant + BM25), adaptive document-scale chunking, hierarchical section breadcrumbs, knowledge graph expansion, and cross-encoder re-ranking (`ms-marco-MiniLM-L-6-v2`) to deliver grounded, hallucination-free answers from technical books, research papers, and complex documents.
+<br/>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/akshaysatyam2/RAG/master/docs/images/app_screenshot.png" width="100%" alt="Multimodal GraphRAG UI Interface"/>
+  <br/>
+  <a href="https://github.com/akshaysatyam2/RAG"><strong>🔗 View Multimodal GraphRAG Repository</strong></a>
+</div>
 
 #### 🤖 ChatWithMe Conversational AI
 A conversational AI application powered by a fine-tuned GPT-2 model to clone personal chatting styles, complete with an interactive Streamlit interface.
+<br/>
+<div align="center">
+  <a href="https://github.com/akshaysatyam2/ChatWithMe"><strong>🔗 View ChatWithMe Repository</strong></a>
+</div>
 
 ---
 

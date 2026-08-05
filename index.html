@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akshay Kumar • Computer Vision Engineer</title>
+  <title>Akshay Kumar • Computer Vision & Machine Learning Engineer</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   
   <style>
-    :root {
+    :root, [data-theme="dark"] {
       --bg: #050505;
       --bg-surface: #111111;
       --bg-surface-hover: #1a1a1a;
@@ -23,9 +23,24 @@
       --accent-cv: #00f0ff;      /* Cyan for CV */
       --accent-ml: #b026ff;      /* Purple for ML */
       --border-color: #262626;
+      --nav-bg: rgba(5, 5, 5, 0.85);
+      --particle-rgb: 255, 255, 255;
       --font-body: 'Inter', sans-serif;
       --font-heading: 'Outfit', sans-serif;
       --font-mono: 'Fira Code', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-cv: #0284c7;      /* Sky Blue for CV in light mode */
+      --accent-ml: #7c3aed;      /* Deep Violet for ML in light mode */
+      --border-color: #e2e8f0;
+      --nav-bg: rgba(248, 250, 252, 0.85);
+      --particle-rgb: 15, 23, 42;
     }
 
     * {
@@ -40,39 +55,46 @@
       font-family: var(--font-body);
       line-height: 1.6;
       overflow-x: hidden;
-      cursor: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Custom Cursor */
-    .cursor {
-      position: fixed;
-      width: 24px;
-      height: 24px;
-      border: 2px solid var(--accent-cv);
-      border-radius: 50%;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 9999;
-      transition: width 0.2s, height 0.2s, border-color 0.2s, border-radius 0.2s;
-    }
-    
-    .cursor-dot {
-      position: fixed;
-      width: 4px;
-      height: 4px;
-      background-color: var(--accent-cv);
-      border-radius: 50%;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 9999;
+    /* Custom Cursor (visible on non-touch devices) */
+    @media (hover: hover) and (pointer: fine) {
+      body { cursor: none; }
+      .cursor {
+        position: fixed;
+        width: 24px;
+        height: 24px;
+        border: 2px solid var(--accent-cv);
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        z-index: 9999;
+        transition: width 0.2s, height 0.2s, border-color 0.2s, border-radius 0.2s;
+      }
+      
+      .cursor-dot {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background-color: var(--accent-cv);
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        z-index: 9999;
+      }
+
+      .cursor.hover-mode {
+        width: 40px;
+        height: 40px;
+        border-radius: 4px;
+        border: 2px dashed var(--accent-ml);
+        animation: scan 2s infinite linear;
+      }
     }
 
-    .cursor.hover-mode {
-      width: 40px;
-      height: 40px;
-      border-radius: 4px;
-      border: 2px dashed var(--accent-ml);
-      animation: scan 2s infinite linear;
+    @media (hover: none) or (pointer: coarse) {
+      .cursor, .cursor-dot { display: none !important; }
     }
     
     @keyframes scan {
@@ -88,18 +110,18 @@
       width: 100vw;
       height: 100vh;
       z-index: -1;
-      opacity: 0.4;
+      opacity: 0.35;
     }
 
     /* Layout */
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 1.5rem;
     }
 
     section {
-      padding: 100px 0;
+      padding: 90px 0;
       opacity: 0;
       transform: translateY(30px);
       transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -117,7 +139,7 @@
     }
 
     .section-title {
-      font-size: 3rem;
+      font-size: clamp(2rem, 5vw, 3rem);
       margin-bottom: 3rem;
       position: relative;
       display: inline-block;
@@ -139,11 +161,12 @@
       position: fixed;
       top: 0;
       width: 100%;
-      padding: 1.5rem 0;
-      background: rgba(5, 5, 5, 0.8);
+      padding: 1.2rem 0;
+      background: var(--nav-bg);
       backdrop-filter: blur(10px);
       z-index: 100;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
     .nav-content {
@@ -161,9 +184,15 @@
       text-decoration: none;
     }
 
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 1.5rem;
     }
 
     .nav-links a {
@@ -178,6 +207,26 @@
 
     .nav-links a:hover {
       color: var(--accent-cv);
+    }
+
+    .control-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.3s ease;
+    }
+
+    .control-btn:hover {
+      border-color: var(--accent-cv);
+      color: var(--accent-cv);
+      transform: translateY(-2px);
     }
 
     /* Hero */
@@ -200,14 +249,14 @@
     }
 
     .hero h1 {
-      font-size: clamp(3rem, 8vw, 6rem);
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
       line-height: 1.1;
       margin-bottom: 1rem;
       letter-spacing: -2px;
     }
 
     .typewriter-container {
-      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-size: clamp(1.4rem, 4vw, 2.3rem);
       font-family: var(--font-heading);
       color: var(--text-muted);
       margin-bottom: 2rem;
@@ -227,15 +276,15 @@
     }
 
     .hero p {
-      max-width: 600px;
+      max-width: 650px;
       font-size: 1.1rem;
       color: var(--text-muted);
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
     }
 
     .btn {
       display: inline-block;
-      padding: 1rem 2rem;
+      padding: 0.9rem 1.8rem;
       background: transparent;
       border: 1px solid var(--accent-cv);
       color: var(--accent-cv);
@@ -257,7 +306,7 @@
     .social-links {
       display: flex;
       gap: 1.5rem;
-      margin-top: 3rem;
+      margin-top: 2.5rem;
       z-index: 10;
     }
 
@@ -275,14 +324,14 @@
     /* Skills */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 2rem;
     }
 
     .skill-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
-      padding: 2.5rem;
+      padding: 2.2rem;
       border-radius: 8px;
       transition: transform 0.3s, border-color 0.3s;
       position: relative;
@@ -306,7 +355,11 @@
 
     .skill-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(255,255,255,0.2);
+      border-color: var(--accent-cv);
+    }
+
+    .skill-card.ml:hover {
+      border-color: var(--accent-ml);
     }
     
     .skill-card:hover::before {
@@ -323,7 +376,7 @@
     .skill-card.ml .skill-icon { color: var(--accent-ml); }
 
     .skill-card h3 {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       margin-bottom: 1rem;
     }
 
@@ -337,7 +390,7 @@
     .projects-container {
       display: flex;
       flex-direction: column;
-      gap: 4rem;
+      gap: 3.5rem;
     }
 
     .project-row {
@@ -379,13 +432,13 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(0,240,255,0.1);
+      background: rgba(0,240,255,0.08);
       opacity: 0;
       transition: opacity 0.3s;
       pointer-events: none;
       z-index: 2;
     }
-    .project-row.ml .project-visual::after { background: rgba(176,38,255,0.1); }
+    .project-row.ml .project-visual::after { background: rgba(176,38,255,0.08); }
 
     .project-visual:hover::after { opacity: 1; }
 
@@ -411,24 +464,26 @@
     }
 
     .project-content h3 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
     }
 
     .project-type {
       font-family: var(--font-mono);
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
     .project-row.cv .project-type { color: var(--accent-cv); }
     .project-row.ml .project-type { color: var(--accent-ml); }
 
     .project-desc {
       background: var(--bg-surface);
-      padding: 1.5rem;
+      padding: 1.3rem;
       border-radius: 8px;
       color: var(--text-muted);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.2rem;
       border: 1px solid var(--border-color);
       position: relative;
       z-index: 2;
@@ -436,8 +491,8 @@
 
     .project-links {
       display: flex;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
+      gap: 1.2rem;
+      margin-top: 1rem;
       z-index: 10;
       position: relative;
     }
@@ -451,16 +506,6 @@
     .project-row.cv .project-links a:hover { color: var(--accent-cv); }
     .project-row.ml .project-links a:hover { color: var(--accent-ml); }
 
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 3rem 0;
-      border-top: 1px solid var(--border-color);
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-    
     .media-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -471,6 +516,24 @@
     }
     .media-grid img {
       border-radius: 4px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .nav-links { gap: 0.8rem; }
+      .nav-links a { font-size: 0.8rem; }
+      section { padding: 60px 0; }
+      .project-content h3 { font-size: 1.5rem; }
     }
   </style>
 </head>
@@ -486,50 +549,60 @@
   <nav>
     <div class="container nav-content">
       <a href="#" class="logo">AKSHAY.</a>
-      <div class="nav-links">
-        <a href="#expertise" class="hover-target">Expertise</a>
-        <a href="#work" class="hover-target">Work</a>
+      <div class="nav-controls">
+        <div class="nav-links">
+          <a href="#expertise" class="hover-target" data-i18n="nav.expertise">Expertise</a>
+          <a href="#work" class="hover-target" data-i18n="nav.work">Work</a>
+        </div>
+        <!-- Language Switcher (i18n) -->
+        <button id="lang-toggle" class="control-btn hover-target" aria-label="Toggle language">
+          <i class="fas fa-globe"></i> <span id="current-lang">EN</span>
+        </button>
+        <!-- Dark / Light Theme Toggle -->
+        <button id="theme-toggle" class="control-btn hover-target" aria-label="Toggle theme">
+          <i class="fas fa-sun" id="theme-icon"></i>
+        </button>
       </div>
     </div>
   </nav>
 
   <div class="container">
     <section class="hero visible">
-      <span class="hero-greeting">Hi, I'm</span>
-      <h1>Akshay Kumar.</h1>
+      <span class="hero-greeting" data-i18n="hero.greeting">Hi, I'm</span>
+      <h1 data-i18n="hero.name">Akshay Kumar.</h1>
       <div class="typewriter-container">
-        I build <span class="typewriter-text" id="typewriter"></span>
+        <span data-i18n="hero.typePrefix">I build</span> <span class="typewriter-text" id="typewriter"></span>
       </div>
-      <p>
-        I specialize in bringing artificial intelligence out of the lab and into the real world. From intelligent vision systems to the robust machine learning models that power them, I build technology that makes an impact.
+      <p data-i18n="hero.description">
+        I specialize in bringing artificial intelligence out of the lab and into the real world. From intelligent vision systems to context-aware RAG pipelines and robust ML models, I build technology that scales.
       </p>
       <div>
-        <a href="#work" class="btn hover-target">See What I've Built</a>
+        <a href="#work" class="btn hover-target" data-i18n="hero.cta">See What I've Built</a>
       </div>
       <div class="social-links">
-        <a href="https://github.com/akshaysatyam2" target="_blank" class="hover-target"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/akshaysatyam2/" target="_blank" class="hover-target"><i class="fab fa-linkedin"></i></a>
-        <a href="mailto:akshaysatyam2003@gmail.com" class="hover-target"><i class="fas fa-envelope"></i></a>
+        <a href="https://github.com/akshaysatyam2" target="_blank" class="hover-target" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/akshaysatyam2/" target="_blank" class="hover-target" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:akshaysatyam2003@gmail.com" class="hover-target" aria-label="Email"><i class="fas fa-envelope"></i></a>
       </div>
     </section>
 
     <section id="expertise">
-      <h2 class="section-title">Areas of Expertise</h2>
+      <h2 class="section-title" data-i18n="expertise.title">Areas of Expertise</h2>
       <div class="skills-grid">
         
         <div class="skill-card cv hover-target">
           <i class="fas fa-eye skill-icon"></i>
-          <h3>Computer Vision</h3>
-          <p>
-            Designing intelligent systems that can see and understand the world. From real-time object detection on edge devices to custom biometrics.
+          <h3 data-i18n="expertise.cvTitle">Computer Vision & Edge AI</h3>
+          <p data-i18n="expertise.cvDesc">
+            Designing intelligent systems that see and understand the physical world. Specialized in real-time object detection, 3D vision, tracking, and edge hardware deployment.
           </p>
         </div>
         
         <div class="skill-card ml hover-target">
           <i class="fas fa-brain skill-icon"></i>
-          <h3>Machine Learning</h3>
-          <p>
-            Creating generative models and NLP frameworks. Focused on solving complex problems and turning cutting-edge research into functional products.
+          <h3 data-i18n="expertise.mlTitle">Machine Learning & RAG</h3>
+          <p data-i18n="expertise.mlDesc">
+            Building open-source RAG document frameworks, fine-tuning LLMs, and crafting generative AI pipelines with PyTorch, dense vector databases, and cross-encoders.
           </p>
         </div>
 
@@ -537,21 +610,21 @@
     </section>
 
     <section id="work">
-      <h2 class="section-title" style="margin-bottom: 1rem;">Featured Projects</h2>
-      <p style="color: var(--text-muted); margin-bottom: 4rem;">A glimpse into some of my most impactful work.</p>
+      <h2 class="section-title" style="margin-bottom: 1rem;" data-i18n="work.title">Featured Projects</h2>
+      <p style="color: var(--text-muted); margin-bottom: 4rem;" data-i18n="work.subtitle">Ranked selection of flagship systems and open-source models.</p>
       
       <div class="projects-container">
         
-        <!-- CV Project 1 (SegStream) -->
+        <!-- Ranked Project 1: SegStream (CV Flagship) -->
         <div class="project-row cv">
           <div class="project-content">
-            <span class="project-type">Computer Vision / Video Engineering</span>
-            <h3>SegStream: Native AI Green Screen</h3>
+            <span class="project-type" data-i18n="p1.type">Computer Vision / Video Engineering</span>
+            <h3 data-i18n="p1.title">SegStream: Native AI Green Screen</h3>
             <div class="project-desc">
-              <p>A lightweight, fully native alternative to OBS Studio that eliminates physical green screens. Built with an async Python backend, it uses WebRTC, YOLO26 Nano Segmentation, and ONNX Runtime for real-time, hardware-accelerated alpha compositing.</p>
+              <p data-i18n="p1.desc">A lightweight, fully native alternative to OBS Studio that eliminates physical green screens. Built with WebRTC, YOLO26 Nano Segmentation, and ONNX Runtime (CUDA/OpenVINO) for 30-60 FPS real-time alpha compositing.</p>
             </div>
             <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/SegStream" target="_blank" class="hover-target"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/akshaysatyam2/SegStream" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
             </div>
           </div>
           <div class="project-visual hover-target">
@@ -560,16 +633,16 @@
           </div>
         </div>
 
-        <!-- CV Project 2 (3DCV) -->
+        <!-- Ranked Project 2: 3DCV (CV Flagship) -->
         <div class="project-row cv">
           <div class="project-content">
-            <span class="project-type">3D Computer Vision</span>
-            <h3>3D Deep Learning & Multi-View Geometry</h3>
+            <span class="project-type" data-i18n="p2.type">3D Computer Vision</span>
+            <h3 data-i18n="p2.title">3D Deep Learning & Multi-View Geometry</h3>
             <div class="project-desc">
-              <p>A comprehensive end-to-end journey spanning epipolar geometry, PointNet from scratch, and real-time LiDAR processing. Now features a production-ready YOLO26 pipeline for 2D detection and 3D depth projection in 4K real-time video.</p>
+              <p data-i18n="p2.desc">A comprehensive 3D vision journey spanning epipolar geometry, PointNet from scratch, LiDAR point clouds, and a production-ready YOLO26 2D-to-3D projection pipeline for real-time 4K video depth tracking.</p>
             </div>
             <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/3DCV" target="_blank" class="hover-target"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/akshaysatyam2/3DCV" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
             </div>
           </div>
           <div class="project-visual hover-target">
@@ -578,13 +651,31 @@
           </div>
         </div>
 
-        <!-- CV Project 3 (PupsN Vision) -->
+        <!-- Ranked Project 3: Multimodal GraphRAG (ML Flagship) -->
+        <div class="project-row ml">
+          <div class="project-content">
+            <span class="project-type" data-i18n="p3.type">Machine Learning & GraphRAG</span>
+            <h3 data-i18n="p3.title">Multimodal GraphRAG System</h3>
+            <div class="project-desc">
+              <p data-i18n="p3.desc">A production-grade Retrieval-Augmented Generation system combining dense/sparse hybrid search (Qdrant + BM25), adaptive document-scale chunking, hierarchical section breadcrumbs, knowledge graph expansion, and cross-encoder re-ranking.</p>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/akshaysatyam2/RAG" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="project-visual hover-target">
+            <div class="bounding-box"></div>
+            <img src="media/images/app_screenshot.png" alt="Multimodal GraphRAG UI Interface">
+          </div>
+        </div>
+
+        <!-- Ranked Project 4: PupsN Edge (CV / Edge AI) -->
         <div class="project-row cv">
           <div class="project-content">
-            <span class="project-type">Computer Vision / Edge AI</span>
-            <h3>PupsN Vision System</h3>
+            <span class="project-type" data-i18n="p4.type">Computer Vision / Edge AI</span>
+            <h3 data-i18n="p4.title">PupsN Vision System</h3>
             <div class="project-desc">
-              <p>A smart, real-time pet monitoring system. Designed specifically to run complex behavioral analysis locally on low-power edge devices without skipping a beat.</p>
+              <p data-i18n="p4.desc">A smart, real-time pet monitoring system. Designed specifically to run complex behavioral analysis locally on low-power edge hardware without latency.</p>
             </div>
             <div class="project-links">
               <a href="#" class="hover-target" title="Private Repository"><i class="fas fa-lock"></i></a>
@@ -596,16 +687,16 @@
           </div>
         </div>
 
-        <!-- CV Project 4 (Diffusion Model) -->
+        <!-- Ranked Project 5: Diffusion Model (GenAI) -->
         <div class="project-row cv">
           <div class="project-content">
-            <span class="project-type">Generative AI</span>
-            <h3>Diffusion Engine from Scratch</h3>
+            <span class="project-type" data-i18n="p5.type">Generative AI</span>
+            <h3 data-i18n="p5.title">Generative Diffusion Engine from Scratch</h3>
             <div class="project-desc">
-              <p>To truly understand how modern AI generates art, I built a Denoising Diffusion model entirely from the ground up, engineering the math and architecture layer by layer.</p>
+              <p data-i18n="p5.desc">A PyTorch Denoising Diffusion Probabilistic Model (DDPM) built from scratch layer-by-layer to generate class-conditioned 32x32 images with custom noise scheduling.</p>
             </div>
             <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/diffusion-model" target="_blank" class="hover-target"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/akshaysatyam2/diffusion-model" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
             </div>
           </div>
           <div class="project-visual hover-target">
@@ -624,16 +715,34 @@
           </div>
         </div>
 
-        <!-- CV Project 5 (Drone Tracking) -->
-        <div class="project-row cv">
+        <!-- Ranked Project 6: ChatWithMe (NLP / GenAI) -->
+        <div class="project-row ml">
           <div class="project-content">
-            <span class="project-type">Computer Vision</span>
-            <h3>Real-Time Drone Tracking System</h3>
+            <span class="project-type" data-i18n="p6.type">Generative AI / NLP</span>
+            <h3 data-i18n="p6.title">ChatWithMe Conversational AI</h3>
             <div class="project-desc">
-              <p>An advanced system to detect and track drones effectively using YOLO and SSD object detection models under challenging field conditions.</p>
+              <p data-i18n="p6.desc">A conversational AI application powered by a fine-tuned GPT-2 model to clone personal chatting styles, paired with an interactive Streamlit web interface.</p>
             </div>
             <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/TrackDrones" target="_blank" class="hover-target"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/akshaysatyam2/ChatWithMe" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="project-visual hover-target">
+            <div class="bounding-box"></div>
+            <i class="fas fa-robot" style="font-size: 4rem; color: var(--accent-ml);"></i>
+          </div>
+        </div>
+
+        <!-- Ranked Project 7: Drone Tracking (CV) -->
+        <div class="project-row cv">
+          <div class="project-content">
+            <span class="project-type" data-i18n="p7.type">Computer Vision</span>
+            <h3 data-i18n="p7.title">Real-Time Drone Tracking System</h3>
+            <div class="project-desc">
+              <p data-i18n="p7.desc">High-accuracy object detection and tracking pipelines using YOLO and SSD architectures tailored for low-altitude drone tracking in complex field environments.</p>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/akshaysatyam2/TrackDrones" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
             </div>
           </div>
           <div class="project-visual hover-target">
@@ -642,16 +751,16 @@
           </div>
         </div>
 
-        <!-- CV Project 6 (QR Reader) -->
+        <!-- Ranked Project 8: QR Code Reader (CV) -->
         <div class="project-row cv">
           <div class="project-content">
-            <span class="project-type">Computer Vision</span>
-            <h3>Robust QR Code Detection</h3>
+            <span class="project-type" data-i18n="p8.type">Computer Vision</span>
+            <h3 data-i18n="p8.title">Robust QR Code Detection</h3>
             <div class="project-desc">
-              <p>A QR code detection and decoding pipeline using OpenCV, designed to handle challenging real-world conditions including noisy, rotated, or low-contrast images.</p>
+              <p data-i18n="p8.desc">An OpenCV detection and decoding pipeline engineered to reliably handle noisy, rotated, distorted, or low-contrast real-world QR images.</p>
             </div>
             <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/QRReader" target="_blank" class="hover-target"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/akshaysatyam2/QRReader" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
             </div>
           </div>
           <div class="project-visual hover-target">
@@ -663,57 +772,21 @@
           </div>
         </div>
 
-        <!-- CV Project 7 (Cheating Detection) -->
+        <!-- Ranked Project 9: AI Proctoring (CV / Pose) -->
         <div class="project-row cv">
           <div class="project-content">
-            <span class="project-type">Computer Vision / Pose Estimation</span>
-            <h3>AI Proctoring System</h3>
+            <span class="project-type" data-i18n="p9.type">Computer Vision / Pose Estimation</span>
+            <h3 data-i18n="p9.title">AI Proctoring System</h3>
             <div class="project-desc">
-              <p>A smart surveillance system leveraging YOLO and MediaPipe pose estimation to track head orientation and detect suspicious behavior during exams.</p>
+              <p data-i18n="p9.desc">A surveillance system leveraging YOLO object detection and MediaPipe pose estimation to track gaze, head orientation, and suspicious behavior for automated exam monitoring.</p>
             </div>
             <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/Test-Cheating-Detection" target="_blank" class="hover-target"><i class="fab fa-github"></i></a>
+              <a href="https://github.com/akshaysatyam2/Test-Cheating-Detection" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
             </div>
           </div>
           <div class="project-visual hover-target">
             <div class="bounding-box"></div>
-            <i class="fas fa-user-secret" style="font-size: 4rem; color: rgba(0,240,255,0.3)"></i>
-          </div>
-        </div>
-
-        <!-- ML Project 1 (RAG Framework) -->
-        <div class="project-row ml">
-          <div class="project-content">
-            <span class="project-type">Machine Learning</span>
-            <h3>RAG Framework</h3>
-            <div class="project-desc">
-              <p>An open-source tool that lets you chat with your documents. It seamlessly extracts context from PDFs and text files to power intelligent, aware conversations.</p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/rag-model-framework" target="_blank" class="hover-target"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-          <div class="project-visual hover-target">
-            <div class="bounding-box"></div>
-            <i class="fas fa-message" style="font-size: 4rem; color: rgba(176,38,255,0.3)"></i>
-          </div>
-        </div>
-        
-        <!-- ML Project 2 (ChatWithMe) -->
-        <div class="project-row ml">
-          <div class="project-content">
-            <span class="project-type">Generative AI / NLP</span>
-            <h3>ChatWithMe Conversational AI</h3>
-            <div class="project-desc">
-              <p>A conversational AI application powered by a fine-tuned GPT-2 model to clone personal chatting styles, complete with an interactive Streamlit interface.</p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/ChatWithMe" target="_blank" class="hover-target"><i class="fab fa-github"></i></a>
-            </div>
-          </div>
-          <div class="project-visual hover-target">
-            <div class="bounding-box"></div>
-            <i class="fas fa-robot" style="font-size: 4rem; color: rgba(176,38,255,0.3)"></i>
+            <i class="fas fa-user-shield" style="font-size: 4rem; color: var(--accent-cv);"></i>
           </div>
         </div>
 
@@ -723,43 +796,196 @@
 
   <footer>
     <div class="container">
-      <p>Let's build something amazing together.</p>
+      <p data-i18n="footer.text">Let's build something amazing together.</p>
       <div style="margin-top: 1rem;">
-        <a href="mailto:akshaysatyam2003@gmail.com" style="color: var(--accent-cv); text-decoration: none; position: relative; z-index: 10;">Get in touch &rarr;</a>
+        <a href="mailto:akshaysatyam2003@gmail.com" style="color: var(--accent-cv); text-decoration: none; position: relative; z-index: 10;" data-i18n="footer.contact">Get in touch &rarr;</a>
       </div>
     </div>
   </footer>
 
   <script>
+    // i18n Translations Dictionary
+    const translations = {
+      en: {
+        "nav.expertise": "Expertise",
+        "nav.work": "Work",
+        "hero.greeting": "Hi, I'm",
+        "hero.name": "Akshay Kumar.",
+        "hero.typePrefix": "I build",
+        "hero.phrases": [
+          "intelligent vision systems.",
+          "open-source RAG frameworks.",
+          "production ML pipelines."
+        ],
+        "hero.description": "I specialize in bringing artificial intelligence out of the lab and into the real world. From intelligent vision systems to context-aware RAG pipelines and robust ML models, I build technology that scales.",
+        "hero.cta": "See What I've Built",
+        "expertise.title": "Areas of Expertise",
+        "expertise.cvTitle": "Computer Vision & Edge AI",
+        "expertise.cvDesc": "Designing intelligent systems that see and understand the physical world. Specialized in real-time object detection, 3D vision, tracking, and edge hardware deployment.",
+        "expertise.mlTitle": "Machine Learning & RAG",
+        "expertise.mlDesc": "Building open-source RAG document frameworks, fine-tuning LLMs, and crafting generative AI pipelines with PyTorch, dense vector databases, and cross-encoders.",
+        "work.title": "Featured Projects",
+        "work.subtitle": "Ranked selection of flagship systems and open-source models.",
+        "p1.type": "Computer Vision / Video Engineering",
+        "p1.title": "SegStream: Native AI Green Screen",
+        "p1.desc": "A lightweight, fully native alternative to OBS Studio that eliminates physical green screens. Built with WebRTC, YOLO26 Nano Segmentation, and ONNX Runtime (CUDA/OpenVINO) for 30-60 FPS real-time alpha compositing.",
+        "p2.type": "3D Computer Vision",
+        "p2.title": "3D Deep Learning & Multi-View Geometry",
+        "p2.desc": "A comprehensive 3D vision journey spanning epipolar geometry, PointNet from scratch, LiDAR point clouds, and a production-ready YOLO26 2D-to-3D projection pipeline for real-time 4K video depth tracking.",
+        "p3.type": "Machine Learning & GraphRAG",
+        "p3.title": "Multimodal GraphRAG System",
+        "p3.desc": "A production-grade Retrieval-Augmented Generation system combining dense/sparse hybrid search (Qdrant + BM25), adaptive document-scale chunking, hierarchical section breadcrumbs, knowledge graph expansion, and cross-encoder re-ranking.",
+        "p4.type": "Computer Vision / Edge AI",
+        "p4.title": "PupsN Vision System",
+        "p4.desc": "A smart, real-time pet monitoring system. Designed specifically to run complex behavioral analysis locally on low-power edge hardware without latency.",
+        "p5.type": "Generative AI",
+        "p5.title": "Generative Diffusion Engine from Scratch",
+        "p5.desc": "A PyTorch Denoising Diffusion Probabilistic Model (DDPM) built from scratch layer-by-layer to generate class-conditioned 32x32 images with custom noise scheduling.",
+        "p6.type": "Generative AI / NLP",
+        "p6.title": "ChatWithMe Conversational AI",
+        "p6.desc": "A conversational AI application powered by a fine-tuned GPT-2 model to clone personal chatting styles, paired with an interactive Streamlit web interface.",
+        "p7.type": "Computer Vision",
+        "p7.title": "Real-Time Drone Tracking System",
+        "p7.desc": "High-accuracy object detection and tracking pipelines using YOLO and SSD architectures tailored for low-altitude drone tracking in complex field environments.",
+        "p8.type": "Computer Vision",
+        "p8.title": "Robust QR Code Detection",
+        "p8.desc": "An OpenCV detection and decoding pipeline engineered to reliably handle noisy, rotated, distorted, or low-contrast real-world QR images.",
+        "p9.type": "Computer Vision / Pose Estimation",
+        "p9.title": "AI Proctoring System",
+        "p9.desc": "A surveillance system leveraging YOLO object detection and MediaPipe pose estimation to track gaze, head orientation, and suspicious behavior for automated exam monitoring.",
+        "footer.text": "Let's build something amazing together.",
+        "footer.contact": "Get in touch →"
+      },
+      hi: {
+        "nav.expertise": "विशेषज्ञता",
+        "nav.work": "परियोजनाएं",
+        "hero.greeting": "नमस्ते, मैं हूँ",
+        "hero.name": "अक्षय कुमार।",
+        "hero.typePrefix": "मैं बनाता हूँ",
+        "hero.phrases": [
+          "इंटेलिजेंट विज़न सिस्टम।",
+          "ओपन-सोर्स RAG फ्रेमवर्क।",
+          "मशीन लर्निंग मॉडल।"
+        ],
+        "hero.description": "मैं आर्टिफिशियल इंटेलिजेंस को प्रयोगात्मक स्तर से वास्तविक दुनिया में लाने में विशेषज्ञता रखता हूँ। विज़न सिस्टम से लेकर RAG पाइपलाइन्स और मशीन लर्निंग मॉडल तक।",
+        "hero.cta": "मेरी परियोजनाएं देखें",
+        "expertise.title": "प्रमुख विशेषज्ञता",
+        "expertise.cvTitle": "कंप्यूटर विज़न और एज AI",
+        "expertise.cvDesc": "इंटेलिजेंट विज़न सिस्टम का निर्माण जो दुनिया को समझ सकें। ऑब्जेक्ट डिटेक्शन, 3D विज़न और एज हार्डवेयर पर ध्यान केंद्रित।",
+        "expertise.mlTitle": "मशीन लर्निंग और RAG",
+        "expertise.mlDesc": "ओपन-सोर्स RAG फ्रेमवर्क, LLM फाइन-ट्यूनिंग, डेंस वेक्टर सर्च और क्रॉस-एनकोडर तकनीक में निपुण।",
+        "work.title": "प्रमुख परियोजनाएं",
+        "work.subtitle": "फ्लैगशिप सिस्टम और ओपन-सोर्स मॉडल का रैंक-आधारित चयन।",
+        "p1.type": "कंप्यूटर विज़न / वीडियो इंजीनियरिंग",
+        "p1.title": "SegStream: AI ग्रीन स्क्रीन",
+        "p1.desc": "OBS का हल्का और आधुनिक विकल्प जो बिना ग्रीन स्क्रीन के WebRTC, YOLO26 💡 और ONNX रनटाइम से 30-60 FPS पर कम्पोज़िटिंग करता है।",
+        "p2.type": "3D कंप्यूटर विज़न",
+        "p2.title": "3D डीप लर्निंग और मल्टी-व्यू ज्योमेट्री",
+        "p2.desc": "एपिपोलर ज्योमेट्री, PointNet, LiDAR पॉइंट क्लाउड और YOLO26 से 2D को 3D में प्रोजेक्ट करने की रीयल-टाइम 4K वीडियो ट्रैकिंग पाइपलाइन।",
+        "p3.type": "मशीन लर्निंग और ग्राफ RAG",
+        "p3.title": "मल्टीमॉडल ग्राफ RAG सिस्टम",
+        "p3.desc": "प्रोडक्शन-ग्रेड RAG सिस्टम जो डेंस/स्पार्स हाइब्रिड सर्च (Qdrant + BM25), अडैप्टिव चंकिंग, सेक्शन ब्रेडक्रंब्स, नॉलेज ग्राफ एक्सपैंशन और क्रॉस-एनकोडर रीरैंकिंग को जोड़ता है।",
+        "p4.type": "कंप्यूटर विज़न / एज AI",
+        "p4.title": "PupsN विज़न सिस्टम",
+        "p4.desc": "पालतू जानवरों की रीयल-टाइम निगरानी प्रणाली जो कम शक्ति वाले एज डिवाइस पर स्थानीय रूप से काम करती है।",
+        "p5.type": "जेनरेटिव AI",
+        "p5.title": "डिफ्यूज़न इंजन फ्रॉम स्क्रैच",
+        "p5.desc": "PyTorch में शुरू से बनाया गया DDPM मॉडल जो MNIST डिजिट्स जनरेट करने के लिए गणितीय समीकरणों को लागू करता है।",
+        "p6.type": "जेनरेटिव AI / NLP",
+        "p6.title": "ChatWithMe कन्वर्सेशनल AI",
+        "p6.desc": "GPT-2 मॉडल को फाइन-ट्यून करके बनाया गया संवादात्मक AI एप्लिकेशन जो व्यक्तिगत स्टाइल में चैट करता है।",
+        "p7.type": "कंप्यूटर विज़न",
+        "p7.title": "रीयल-टाइम ड्रोन ट्रैकिंग",
+        "p7.desc": "YOLO और SSD आधारित ऑब्जेक्ट डिटेक्शन पाइपलाइन जो ड्रोन को रीयल-टाइम में ट्रैक करती है।",
+        "p8.type": "कंप्यूटर विज़न",
+        "p8.title": "क्यूआर कोड डिटेक्शन",
+        "p8.desc": "OpenCV आधारित क्यूआर कोड पहचान पाइपलाइन जो रोटेटेड और लो-कॉन्ट्रास्ट इमेज को आसानी से डिकोड करती है।",
+        "p9.type": "कंप्यूटर विज़न / पोज़ एस्टिमेशन",
+        "p9.title": "AI प्रॉक्टरिंग सिस्टम",
+        "p9.desc": "YOLO और MediaPipe की मदद से परीक्षा के दौरान संदिग्ध गतिविधियों की स्वचालित निगरानी करने वाला सिस्टम।",
+        "footer.text": "आइए मिलकर कुछ बेहतरीन बनाएं।",
+        "footer.contact": "संपर्क करें →"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('current-lang').textContent = lang.toUpperCase();
+      
+      const elements = document.querySelectorAll('[data-i18n]');
+      elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      
+      // Update phrases for typewriter
+      if (translations[lang] && translations[lang]['hero.phrases']) {
+        phrases = translations[lang]['hero.phrases'];
+        phraseIndex = 0;
+        charIndex = 0;
+        isDeleting = false;
+      }
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      const nextLang = currentLang === 'en' ? 'hi' : 'en';
+      setLanguage(nextLang);
+    });
+
+    // Theme Switcher (Dark / Light)
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'light') {
+        themeIcon.className = 'fas fa-moon';
+      } else {
+        themeIcon.className = 'fas fa-sun';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    setTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      setTheme(newTheme);
+    });
+
     // Custom Cursor
     const cursor = document.querySelector('.cursor');
     const dot = document.querySelector('.cursor-dot');
     const hoverTargets = document.querySelectorAll('.hover-target');
 
-    document.addEventListener('mousemove', (e) => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-      dot.style.left = e.clientX + 'px';
-      dot.style.top = e.clientY + 'px';
-    });
+    if (cursor && dot) {
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        dot.style.left = e.clientX + 'px';
+        dot.style.top = e.clientY + 'px';
+      });
 
-    hoverTargets.forEach(target => {
-      target.addEventListener('mouseenter', () => {
-        cursor.classList.add('hover-mode');
-        dot.style.opacity = '0';
+      hoverTargets.forEach(target => {
+        target.addEventListener('mouseenter', () => {
+          cursor.classList.add('hover-mode');
+          dot.style.opacity = '0';
+        });
+        target.addEventListener('mouseleave', () => {
+          cursor.classList.remove('hover-mode');
+          dot.style.opacity = '1';
+        });
       });
-      target.addEventListener('mouseleave', () => {
-        cursor.classList.remove('hover-mode');
-        dot.style.opacity = '1';
-      });
-    });
+    }
 
     // Typewriter Effect
-    const phrases = [
-      "intelligent vision systems.",
-      "ideas into products.",
-      "machine learning models."
-    ];
+    let phrases = translations['en']['hero.phrases'];
     let phraseIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -768,35 +994,34 @@
       const currentPhrase = phrases[phraseIndex];
       const element = document.getElementById('typewriter');
       
-      if (isDeleting) {
-        element.textContent = currentPhrase.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        element.textContent = currentPhrase.substring(0, charIndex + 1);
-        charIndex++;
+      if (element) {
+        if (isDeleting) {
+          element.textContent = currentPhrase.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          element.textContent = currentPhrase.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        let speed = isDeleting ? 40 : 80;
+
+        if (!isDeleting && charIndex === currentPhrase.length) {
+          speed = 2000;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          speed = 400;
+        }
+
+        setTimeout(typeWriter, speed);
       }
-
-      let speed = isDeleting ? 50 : 100;
-
-      if (!isDeleting && charIndex === currentPhrase.length) {
-        speed = 2000;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        speed = 500;
-      }
-
-      setTimeout(typeWriter, speed);
     }
     
     setTimeout(typeWriter, 1000);
 
     // Scroll Reveal Animation
-    const observerOptions = {
-      threshold: 0.1
-    };
-
+    const observerOptions = { threshold: 0.1 };
     const observer = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -843,7 +1068,8 @@
       }
       
       draw() {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        const theme = document.documentElement.getAttribute('data-theme');
+        ctx.fillStyle = theme === 'light' ? 'rgba(15, 23, 42, 0.4)' : 'rgba(255, 255, 255, 0.5)';
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
@@ -866,7 +1092,9 @@
 
     function animateParticles() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+      const theme = document.documentElement.getAttribute('data-theme');
+      const strokeColor = theme === 'light' ? '2, 132, 199' : '0, 240, 255';
+
       particles.forEach(p => {
         p.update();
         p.draw();
@@ -878,7 +1106,7 @@
           
           if (dist < 100) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(0, 240, 255, ${0.15 - dist/600})`;
+            ctx.strokeStyle = `rgba(${strokeColor}, ${0.15 - dist/600})`;
             ctx.lineWidth = 0.5;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
@@ -892,7 +1120,7 @@
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 150) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(0, 240, 255, ${0.3 - dist/500})`;
+            ctx.strokeStyle = `rgba(${strokeColor}, ${0.3 - dist/500})`;
             ctx.lineWidth = 1;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
@@ -906,7 +1134,6 @@
     
     initParticles();
     animateParticles();
-    
   </script>
 </body>
 </html>
