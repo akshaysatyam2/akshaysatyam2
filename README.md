@@ -23,20 +23,63 @@
 
 ---
 
-## About Me
+## 👨‍💻 Summary & About Me
 
-**Computer Vision Engineer | Machine Learning Researcher**  
+**Computer Vision Engineer | Machine Learning Specialist**  
 
-I build intelligent vision systems and the machine learning models that power them. Passionate about bringing AI out of the lab and into the real world, I specialize in solving complex problems across Computer Vision, Edge AI, and Generative AI.
+Computer Vision Engineer with production experience deploying real-time detection, recognition, and tracking systems on client edge sites. Specialized in YOLO-family architectures, video analytics pipelines, and high-throughput streaming inference using DeepStream, Kafka, and MQTT.
 
 > 🌐 **Check out my full interactive portfolio:** [akshaysatyam2.github.io/akshaysatyam2](https://akshaysatyam2.github.io/akshaysatyam2/)
 
 ---
 
-## 👁️ Core Expertise
+## 🛠️ Technical Skills
 
-- **Computer Vision:** Edge AI, Object Detection & Tracking, 3D Vision, Generative Models, Biometrics, Real-time Analysis.
-- **Machine Learning & GenAI:** LLMs, Retrieval-Augmented Generation (RAG), Deep Learning, MLOps, NLP.
+- **Programming:** Python, SQL, Java
+- **Computer Vision:** Object Detection, Multi-Object Tracking, Pose Estimation, OCR, Facial Recognition (FRS), Video Analytics
+- **Deep Learning:** PyTorch, TensorFlow, YOLOv8/v11, MobileNet, RT-DETR, LLMs, RAG
+- **Video & Inference:** OpenCV, DeepStream, Real-Time Video Processing, Multi-threading, Process Pooling, ONNX Runtime
+- **Deployment & Cloud:** Docker, FastAPI, Linux, Edge AI, AWS, Azure, GCP
+- **Infrastructure & DB:** Kafka, MQTT (HiveMQ), PostgreSQL, SQL
+
+---
+
+## 💼 Work Experience
+
+### 🚀 Independent AI/ML Engineer | Freelance & PupsN
+*Sep 2025 – Present*
+- Engineered **PupsN Edge**, a multi-stage real-time vision pipeline for pet detection, recognition, and pose classification with sub-second inference under edge deployment constraints.
+- Consulted on optimization of an existing real-time detection, tracking, and monitoring pipeline, improving robustness under occlusion and variable lighting conditions.
+- Built an automated receipt-processing MVP with multiple extraction fallback mechanisms for heterogeneous receipt formats.
+- Prepared and annotated image datasets for body-mark detection, supporting supervised computer-vision model development.
+
+### 👁️ Computer Vision Engineer | Loksun.AI — Bengaluru, KA
+*Jan 2025 – Aug 2025*
+- Deployed a real-time PPE detection system to client edge sites by fine-tuning **YOLOv11n** on a heavily augmented custom dataset, elevating accuracy from 70% to **>99%** in production (`mAP50: 0.87`).
+- Architected a multi-source **Facial Recognition System (FRS)** for physical security access control, achieving **>90% True Positive Rate** via optimized process pooling and multi-threaded video stream ingestion.
+- Built a real-time voice/text chatbot for mental health classification and binary classification of Facial Action Units (FAUs) for continuous user state inference on the Octopi platform.
+
+### 🤖 AI/ML Intern | Techdome Solutions — Indore, MP
+*Oct 2023 – Feb 2024*
+- Engineered a high-throughput **AzureEdge video processing pipeline (Catalyst)** using DeepStream and YOLOv8, handling simultaneous video feeds and sensor data streams with sub-second inference latency.
+- Integrated **Kafka** and **MQTT (HiveMQ)** message brokers for real-time telemetry streaming, backed by a FastAPI service layer and SQL data persistence.
+
+### 🔬 Machine Learning Research Intern | Suvidha Foundation
+*Aug 2023 – Sep 2023*
+- Implemented neural text summarization using sequence-to-sequence architecture, bidirectional LSTMs, attention, Pointer-Generator Networks, and coverage mechanisms on the CNN/DailyMail dataset.
+- Studied and implemented research-oriented summarization architectures to improve handling of out-of-vocabulary words and repetitive generation.
+
+### 💻 Assoc. Solution Developer | Quadwave Consulting — Pune, MH
+*Aug 2022 – Jan 2023*
+- Developed backend services in Java and contributed to unit testing and module implementation.
+
+---
+
+## 🎓 Education
+
+**Bachelor in Computer Application & Cyber Security (BCACS)**  
+*Jharkhand Raksha Shakti University, Ranchi, JH (2020 – 2023)*  
+- **CGPA:** 8.41 / 10
 
 ---
 
@@ -110,9 +153,6 @@ A smart surveillance system leveraging YOLO and MediaPipe pose estimation to tra
   <a href="https://github.com/akshaysatyam2/Test-Cheating-Detection"><strong>🔗 View Test Cheating Detection Repository</strong></a>
 </div>
 
-#### 🆔 Custom Biometrics & OCR
-Facial recognition and OCR engines designed from the ground up, focusing on custom neural architectures rather than high-level abstractions.
-
 ---
 
 ### 2. Machine Learning & Generative AI
@@ -149,10 +189,13 @@ A conversational AI application powered by a fine-tuned GPT-2 model to clone per
 
 Looking to collaborate on cutting-edge vision systems or machine learning projects? Let's talk.
 
-- **Email:** akshaysatyam2003@gmail.com
+- **Email:** [akshaysatyam2003@gmail.com](mailto:akshaysatyam2003@gmail.com)
+- **Phone:** [+91 7488269891](tel:+917488269891)
 - **LinkedIn:** [akshaysatyam2](https://www.linkedin.com/in/akshaysatyam2/)
+- **GitHub:** [akshaysatyam2](https://github.com/akshaysatyam2)
 
 <div align="center">
   <img src="https://media.giphy.com/media/LnQjpWaON8nhr21vNW/giphy.gif" width="60">
+  <br/>
   <i>"Code. Vision. Scale."</i>
 </div>

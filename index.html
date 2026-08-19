@@ -644,6 +644,71 @@
       }
     }
 
+    /* Skill Badges / Tags */
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .skill-tag {
+      background: var(--bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      transition: border-color 0.3s;
+    }
+    .skill-card:hover .skill-tag {
+      border-color: var(--border-color);
+    }
+
+    /* Education Card */
+    .education-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-cv);
+      padding: 1.8rem;
+      border-radius: 8px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .education-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-cv);
+    }
+    .education-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .education-degree {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .education-year {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-cv);
+    }
+    .education-inst {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .education-grade {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-ml);
+      font-weight: 600;
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -680,6 +745,7 @@
           <a href="#expertise" class="hover-target" data-i18n="nav.expertise">Expertise</a>
           <a href="#experience" class="hover-target" data-i18n="nav.experience">Experience</a>
           <a href="#work" class="hover-target" data-i18n="nav.work">Work</a>
+          <a href="#education" class="hover-target" data-i18n="nav.education">Education</a>
         </div>
         <!-- Language Switcher (i18n) -->
         <button id="lang-toggle" class="control-btn hover-target" aria-label="Toggle language">
@@ -701,7 +767,7 @@
         <span data-i18n="hero.typePrefix">I build</span> <span class="typewriter-text" id="typewriter"></span>
       </div>
       <p data-i18n="hero.description">
-        I specialize in bringing artificial intelligence out of the lab and into the real world. From intelligent vision systems to context-aware RAG pipelines and robust ML models, I build technology that scales.
+        Computer Vision Engineer with production experience deploying real-time detection, recognition, and tracking systems on client edge sites. Specialized in YOLO-family architectures, video analytics pipelines, and high-throughput streaming inference using DeepStream, Kafka, and MQTT.
       </p>
       <div>
         <a href="#work" class="btn hover-target" data-i18n="hero.cta">See What I've Built</a>
@@ -710,6 +776,7 @@
         <a href="https://github.com/akshaysatyam2" target="_blank" class="hover-target" aria-label="GitHub"><i class="fab fa-github"></i></a>
         <a href="https://www.linkedin.com/in/akshaysatyam2/" target="_blank" class="hover-target" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
         <a href="mailto:akshaysatyam2003@gmail.com" class="hover-target" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="tel:+917488269891" class="hover-target" aria-label="Phone"><i class="fas fa-phone"></i></a>
       </div>
     </section>
 
@@ -719,25 +786,69 @@
         
         <div class="skill-card cv hover-target">
           <i class="fas fa-eye skill-icon"></i>
-          <h3 data-i18n="expertise.cvTitle">Computer Vision & Edge AI</h3>
+          <h3 data-i18n="expertise.cvTitle">Computer Vision & Video Analytics</h3>
           <p data-i18n="expertise.cvDesc">
-            Designing intelligent systems that see and understand the physical world. Specialized in real-time object detection, 3D vision, tracking, and edge hardware deployment.
+            Specialized in real-time object detection, multi-object tracking, pose estimation, OCR, facial recognition (FRS), and video analytics pipelines for client edge sites.
           </p>
+          <div class="skill-tags">
+            <span class="skill-tag">YOLOv8 / YOLOv11</span>
+            <span class="skill-tag">RT-DETR</span>
+            <span class="skill-tag">OpenCV</span>
+            <span class="skill-tag">MediaPipe</span>
+            <span class="skill-tag">MobileNet</span>
+          </div>
         </div>
         
         <div class="skill-card ml hover-target">
           <i class="fas fa-brain skill-icon"></i>
-          <h3 data-i18n="expertise.mlTitle">Machine Learning & RAG</h3>
+          <h3 data-i18n="expertise.mlTitle">Deep Learning & LLMs / RAG</h3>
           <p data-i18n="expertise.mlDesc">
-            Building open-source RAG document frameworks, fine-tuning LLMs, and crafting generative AI pipelines with PyTorch, dense vector databases, and cross-encoders.
+            Building multimodal RAG document engines, fine-tuning LLMs & GPT models, neural text summarization (seq2seq, attention), and custom PyTorch architectures.
           </p>
+          <div class="skill-tags">
+            <span class="skill-tag">PyTorch</span>
+            <span class="skill-tag">TensorFlow</span>
+            <span class="skill-tag">Qdrant</span>
+            <span class="skill-tag">BM25</span>
+            <span class="skill-tag">Cross-Encoders</span>
+          </div>
+        </div>
+
+        <div class="skill-card cv hover-target">
+          <i class="fas fa-video skill-icon"></i>
+          <h3 data-i18n="expertise.inferTitle">Streaming & Edge Inference</h3>
+          <p data-i18n="expertise.inferDesc">
+            High-throughput streaming video inference with DeepStream, ONNX Runtime, WebRTC, multi-threaded stream ingestion, and process pooling for zero-latency edge AI.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">DeepStream</span>
+            <span class="skill-tag">ONNX Runtime</span>
+            <span class="skill-tag">Process Pooling</span>
+            <span class="skill-tag">Multi-threading</span>
+          </div>
+        </div>
+
+        <div class="skill-card ml hover-target">
+          <i class="fas fa-server skill-icon"></i>
+          <h3 data-i18n="expertise.infraTitle">Deployment & Cloud Infrastructure</h3>
+          <p data-i18n="expertise.infraDesc">
+            Architecting production telemetry microservices with Kafka, MQTT (HiveMQ), FastAPI, SQL/PostgreSQL, and containerized Docker deployments across AWS, Azure & GCP.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">FastAPI</span>
+            <span class="skill-tag">Kafka</span>
+            <span class="skill-tag">MQTT</span>
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">AWS / Azure / GCP</span>
+          </div>
         </div>
 
       </div>
     </section>
 
     <section id="experience">
-      <h2 class="section-title" data-i18n="experience.title">Experience</h2>
+      <h2 class="section-title" data-i18n="experience.title">Work Experience</h2>
       <div class="experience-timeline">
 
         <!-- Role 1: Independent AI/ML Engineer -->
@@ -748,24 +859,61 @@
           </div>
           <p class="experience-org" data-i18n="exp1.org">Freelance & PupsN</p>
           <ul class="experience-bullets">
-            <li data-i18n="exp1.bullet1">Built and deployed PupsN, an agentic AI platform with specialized agents for conversational data processing, dynamic event/reminder generation using user context and conversation history, application management, and personalized email automation.</li>
-            <li data-i18n="exp1.bullet2">Developed an agentic error-diagnosis assistant that interprets error codes and generates structured explanations and resolution guidance from technical documentation.</li>
-            <li data-i18n="exp1.bullet3">Built an automated receipt-processing MVP combining data extraction with multiple fallback mechanisms to maximize structured information recovery from varied receipt formats and export results to Excel.</li>
-            <li data-i18n="exp1.bullet4">Consulted on optimization of an existing real-time detection, tracking, and monitoring pipeline, redesigning CV processing stages to improve robustness under real-world lighting and occlusion conditions.</li>
-            <li data-i18n="exp1.bullet5">Prepared and annotated image datasets for body-mark detection, supporting supervised computer-vision model development.</li>
+            <li data-i18n="exp1.bullet1">Engineered PupsN Edge, a multi-stage real-time vision pipeline for pet detection, recognition, and pose classification with sub-second inference under edge deployment constraints.</li>
+            <li data-i18n="exp1.bullet2">Consulted on optimization of an existing real-time detection, tracking, and monitoring pipeline, improving robustness under occlusion and variable lighting conditions.</li>
+            <li data-i18n="exp1.bullet3">Built an automated receipt-processing MVP with multiple extraction fallback mechanisms for heterogeneous receipt formats.</li>
+            <li data-i18n="exp1.bullet4">Prepared and annotated image datasets for body-mark detection, supporting supervised computer-vision model development.</li>
           </ul>
         </div>
 
-        <!-- Role 2: ML Research Intern -->
+        <!-- Role 2: Computer Vision Engineer -->
+        <div class="experience-entry">
+          <div class="experience-header">
+            <h3 class="experience-role" data-i18n="exp2.role">Computer Vision Engineer</h3>
+            <span class="experience-date" data-i18n="exp2.date">Jan 2025 – Aug 2025</span>
+          </div>
+          <p class="experience-org" data-i18n="exp2.org">Loksun.AI, Bengaluru, KA</p>
+          <ul class="experience-bullets">
+            <li data-i18n="exp2.bullet1">Deployed a real-time PPE detection system to client edge sites by fine-tuning YOLOv11n on a heavily augmented custom dataset, elevating accuracy from 70% to >99% in production (mAP50: 0.87).</li>
+            <li data-i18n="exp2.bullet2">Architected a multi-source Facial Recognition System (FRS) for physical security access control, achieving >90% True Positive Rate via optimized process pooling and multi-threaded video stream ingestion.</li>
+            <li data-i18n="exp2.bullet3">Built a real-time voice/text chatbot for mental health classification and binary classification of Facial Action Units (FAUs) for continuous user state inference on the Octopi platform.</li>
+          </ul>
+        </div>
+
+        <!-- Role 3: AI/ML Intern -->
+        <div class="experience-entry">
+          <div class="experience-header">
+            <h3 class="experience-role" data-i18n="exp3.role">AI/ML Intern</h3>
+            <span class="experience-date" data-i18n="exp3.date">Oct 2023 – Feb 2024</span>
+          </div>
+          <p class="experience-org" data-i18n="exp3.org">Techdome Solutions, Indore, MP</p>
+          <ul class="experience-bullets">
+            <li data-i18n="exp3.bullet1">Engineered a high-throughput AzureEdge video processing pipeline (Catalyst) using DeepStream and YOLOv8, handling simultaneous video feeds and sensor data streams with sub-second inference latency.</li>
+            <li data-i18n="exp3.bullet2">Integrated Kafka and MQTT (HiveMQ) message brokers for real-time telemetry streaming, backed by a FastAPI service layer and SQL data persistence.</li>
+          </ul>
+        </div>
+
+        <!-- Role 4: ML Research Intern -->
         <div class="experience-entry ml-role">
           <div class="experience-header">
-            <h3 class="experience-role" data-i18n="exp2.role">Machine Learning Research Intern</h3>
-            <span class="experience-date" data-i18n="exp2.date">Aug 2023 – Sep 2023</span>
+            <h3 class="experience-role" data-i18n="exp4.role">Machine Learning Research Intern</h3>
+            <span class="experience-date" data-i18n="exp4.date">Aug 2023 – Sep 2023</span>
           </div>
-          <p class="experience-org" data-i18n="exp2.org">Suvidha Foundation</p>
+          <p class="experience-org" data-i18n="exp4.org">Suvidha Foundation</p>
           <ul class="experience-bullets">
-            <li data-i18n="exp2.bullet1">Implemented an end-to-end neural text summarization pipeline using sequence-to-sequence architecture, bidirectional LSTMs, attention, Pointer-Generator Networks, and coverage mechanisms on the CNN/DailyMail dataset.</li>
-            <li data-i18n="exp2.bullet2">Studied and implemented research-oriented summarization architectures to improve handling of out-of-vocabulary words and repetitive generation.</li>
+            <li data-i18n="exp4.bullet1">Implemented neural text summarization using seq2seq, bidirectional LSTMs, attention, Pointer-Generator Networks, and coverage mechanisms on the CNN/DailyMail dataset.</li>
+          </ul>
+        </div>
+
+        <!-- Role 5: Assoc. Solution Developer -->
+        <div class="experience-entry ml-role">
+          <div class="experience-header">
+            <h3 class="experience-role" data-i18n="exp5.role">Assoc. Solution Developer</h3>
+            <span class="experience-date" data-i18n="exp5.date">Aug 2022 – Jan 2023</span>
+          </div>
+          <p class="experience-org" data-i18n="exp5.org">Quadwave Consulting, Pune, MH</p>
+          <ul class="experience-bullets">
+            <li data-i18n="exp5.bullet1">Developed backend services in Java and contributed to unit testing and module implementation.</li>
           </ul>
         </div>
 
@@ -955,6 +1103,18 @@
 
       </div>
     </section>
+
+    <section id="education">
+      <h2 class="section-title" data-i18n="edu.title">Education</h2>
+      <div class="education-card hover-target">
+        <div class="education-header">
+          <h3 class="education-degree" data-i18n="edu.degree">Bachelor in Computer Application & Cyber Security (BCACS)</h3>
+          <span class="education-year" data-i18n="edu.year">2020 – 2023</span>
+        </div>
+        <p class="education-inst" data-i18n="edu.inst">Jharkhand Raksha Shakti University, Ranchi, JH</p>
+        <p class="education-grade" data-i18n="edu.grade">CGPA: 8.41</p>
+      </div>
+    </section>
   </div>
 
   <footer>
@@ -967,27 +1127,31 @@
   </footer>
 
   <script>
-    // i18n Translations Dictionary
     const translations = {
       en: {
         "nav.expertise": "Expertise",
         "nav.experience": "Experience",
         "nav.work": "Work",
+        "nav.education": "Education",
         "hero.greeting": "Hi, I'm",
         "hero.name": "Akshay Kumar.",
         "hero.typePrefix": "I build",
         "hero.phrases": [
-          "intelligent vision systems.",
-          "open-source RAG frameworks.",
-          "production ML pipelines."
+          "real-time vision pipelines.",
+          "edge AI & FRS systems.",
+          "DeepStream & RAG solutions."
         ],
-        "hero.description": "I specialize in bringing artificial intelligence out of the lab and into the real world. From intelligent vision systems to context-aware RAG pipelines and robust ML models, I build technology that scales.",
+        "hero.description": "Computer Vision Engineer with production experience deploying real-time detection, recognition, and tracking systems on client edge sites. Specialized in YOLO-family architectures, video analytics pipelines, and high-throughput streaming inference using DeepStream, Kafka, and MQTT.",
         "hero.cta": "See What I've Built",
         "expertise.title": "Areas of Expertise",
-        "expertise.cvTitle": "Computer Vision & Edge AI",
-        "expertise.cvDesc": "Designing intelligent systems that see and understand the physical world. Specialized in real-time object detection, 3D vision, tracking, and edge hardware deployment.",
-        "expertise.mlTitle": "Machine Learning & RAG",
-        "expertise.mlDesc": "Building open-source RAG document frameworks, fine-tuning LLMs, and crafting generative AI pipelines with PyTorch, dense vector databases, and cross-encoders.",
+        "expertise.cvTitle": "Computer Vision & Video Analytics",
+        "expertise.cvDesc": "Specialized in real-time object detection, multi-object tracking, pose estimation, OCR, facial recognition (FRS), and video analytics pipelines for client edge sites.",
+        "expertise.mlTitle": "Deep Learning & LLMs / RAG",
+        "expertise.mlDesc": "Building multimodal RAG document engines, fine-tuning LLMs & GPT models, neural text summarization (seq2seq, attention), and custom PyTorch architectures.",
+        "expertise.inferTitle": "Streaming & Edge Inference",
+        "expertise.inferDesc": "High-throughput streaming video inference with DeepStream, ONNX Runtime, WebRTC, multi-threaded stream ingestion, and process pooling for zero-latency edge AI.",
+        "expertise.infraTitle": "Deployment & Cloud Infrastructure",
+        "expertise.infraDesc": "Architecting production telemetry microservices with Kafka, MQTT (HiveMQ), FastAPI, SQL/PostgreSQL, and containerized Docker deployments across AWS, Azure & GCP.",
         "work.title": "Featured Projects",
         "work.subtitle": "Ranked selection of flagship systems and open-source models.",
         "p1.type": "Computer Vision / Video Engineering",
@@ -1017,20 +1181,38 @@
         "p9.type": "Computer Vision / Pose Estimation",
         "p9.title": "AI Proctoring System",
         "p9.desc": "A surveillance system leveraging YOLO object detection and MediaPipe pose estimation to track gaze, head orientation, and suspicious behavior for automated exam monitoring.",
-        "experience.title": "Experience",
+        "experience.title": "Work Experience",
         "exp1.role": "Independent AI/ML Engineer",
         "exp1.date": "Sep 2025 – Present",
         "exp1.org": "Freelance & PupsN",
-        "exp1.bullet1": "Built and deployed PupsN, an agentic AI platform with specialized agents for conversational data processing, dynamic event/reminder generation using user context and conversation history, application management, and personalized email automation.",
-        "exp1.bullet2": "Developed an agentic error-diagnosis assistant that interprets error codes and generates structured explanations and resolution guidance from technical documentation.",
-        "exp1.bullet3": "Built an automated receipt-processing MVP combining data extraction with multiple fallback mechanisms to maximize structured information recovery from varied receipt formats and export results to Excel.",
-        "exp1.bullet4": "Consulted on optimization of an existing real-time detection, tracking, and monitoring pipeline, redesigning CV processing stages to improve robustness under real-world lighting and occlusion conditions.",
-        "exp1.bullet5": "Prepared and annotated image datasets for body-mark detection, supporting supervised computer-vision model development.",
-        "exp2.role": "Machine Learning Research Intern",
-        "exp2.date": "Aug 2023 – Sep 2023",
-        "exp2.org": "Suvidha Foundation",
-        "exp2.bullet1": "Implemented an end-to-end neural text summarization pipeline using sequence-to-sequence architecture, bidirectional LSTMs, attention, Pointer-Generator Networks, and coverage mechanisms on the CNN/DailyMail dataset.",
-        "exp2.bullet2": "Studied and implemented research-oriented summarization architectures to improve handling of out-of-vocabulary words and repetitive generation.",
+        "exp1.bullet1": "Engineered PupsN Edge, a multi-stage real-time vision pipeline for pet detection, recognition, and pose classification with sub-second inference under edge deployment constraints.",
+        "exp1.bullet2": "Consulted on optimization of an existing real-time detection, tracking, and monitoring pipeline, improving robustness under occlusion and variable lighting conditions.",
+        "exp1.bullet3": "Built an automated receipt-processing MVP with multiple extraction fallback mechanisms for heterogeneous receipt formats.",
+        "exp1.bullet4": "Prepared and annotated image datasets for body-mark detection, supporting supervised computer-vision model development.",
+        "exp2.role": "Computer Vision Engineer",
+        "exp2.date": "Jan 2025 – Aug 2025",
+        "exp2.org": "Loksun.AI, Bengaluru, KA",
+        "exp2.bullet1": "Deployed a real-time PPE detection system to client edge sites by fine-tuning YOLOv11n on a heavily augmented custom dataset, elevating accuracy from 70% to >99% in production (mAP50: 0.87).",
+        "exp2.bullet2": "Architected a multi-source Facial Recognition System (FRS) for physical security access control, achieving >90% True Positive Rate via optimized process pooling and multi-threaded video stream ingestion.",
+        "exp2.bullet3": "Built a real-time voice/text chatbot for mental health classification and binary classification of Facial Action Units (FAUs) for continuous user state inference on the Octopi platform.",
+        "exp3.role": "AI/ML Intern",
+        "exp3.date": "Oct 2023 – Feb 2024",
+        "exp3.org": "Techdome Solutions, Indore, MP",
+        "exp3.bullet1": "Engineered a high-throughput AzureEdge video processing pipeline (Catalyst) using DeepStream and YOLOv8, handling simultaneous video feeds and sensor data streams with sub-second inference latency.",
+        "exp3.bullet2": "Integrated Kafka and MQTT (HiveMQ) message brokers for real-time telemetry streaming, backed by a FastAPI service layer and SQL data persistence.",
+        "exp4.role": "Machine Learning Research Intern",
+        "exp4.date": "Aug 2023 – Sep 2023",
+        "exp4.org": "Suvidha Foundation",
+        "exp4.bullet1": "Implemented neural text summarization using seq2seq, bidirectional LSTMs, attention, Pointer-Generator Networks, and coverage mechanisms on the CNN/DailyMail dataset.",
+        "exp5.role": "Assoc. Solution Developer",
+        "exp5.date": "Aug 2022 – Jan 2023",
+        "exp5.org": "Quadwave Consulting, Pune, MH",
+        "exp5.bullet1": "Developed backend services in Java and contributed to unit testing and module implementation.",
+        "edu.title": "Education",
+        "edu.degree": "Bachelor in Computer Application & Cyber Security (BCACS)",
+        "edu.year": "2020 – 2023",
+        "edu.inst": "Jharkhand Raksha Shakti University, Ranchi, JH",
+        "edu.grade": "CGPA: 8.41",
         "footer.text": "Let's build something amazing together.",
         "footer.contact": "Get in touch →"
       },
@@ -1038,21 +1220,26 @@
         "nav.expertise": "विशेषज्ञता",
         "nav.experience": "अनुभव",
         "nav.work": "परियोजनाएं",
+        "nav.education": "शिक्षा",
         "hero.greeting": "नमस्ते, मैं हूँ",
         "hero.name": "अक्षय कुमार।",
         "hero.typePrefix": "मैं बनाता हूँ",
         "hero.phrases": [
-          "इंटेलिजेंट विज़न सिस्टम।",
-          "ओपन-सोर्स RAG फ्रेमवर्क।",
-          "मशीन लर्निंग मॉडल।"
+          "रीयल-टाइम विज़न पाइपलाइन।",
+          "एज AI और FRS सिस्टम।",
+          "DeepStream और RAG समाधान।"
         ],
-        "hero.description": "मैं आर्टिफिशियल इंटेलिजेंस को प्रयोगात्मक स्तर से वास्तविक दुनिया में लाने में विशेषज्ञता रखता हूँ। विज़न सिस्टम से लेकर RAG पाइपलाइन्स और मशीन लर्निंग मॉडल तक।",
+        "hero.description": "क्लाइंट एज साइटों पर रीयल-टाइम डिटेक्शन, रिकग्निशन और ट्रैकिंग सिस्टम तैनात करने के प्रोडक्शन अनुभव के साथ कंप्यूटर विज़न इंजीनियर। YOLO आर्किटेक्चर, वीडियो एनालिटिक्स पाइपलाइन और DeepStream, Kafka, MQTT का उपयोग करके हाई-थ्रूपुट स्ट्रीमिंग इन्फरेंस में विशेषज्ञ।",
         "hero.cta": "मेरी परियोजनाएं देखें",
         "expertise.title": "प्रमुख विशेषज्ञता",
-        "expertise.cvTitle": "कंप्यूटर विज़न और एज AI",
-        "expertise.cvDesc": "इंटेलिजेंट विज़न सिस्टम का निर्माण जो दुनिया को समझ सकें। ऑब्जेक्ट डिटेक्शन, 3D विज़न और एज हार्डवेयर पर ध्यान केंद्रित।",
-        "expertise.mlTitle": "मशीन लर्निंग और RAG",
-        "expertise.mlDesc": "ओपन-सोर्स RAG फ्रेमवर्क, LLM फाइन-ट्यूनिंग, डेंस वेक्टर सर्च और क्रॉस-एनकोडर तकनीक में निपुण।",
+        "expertise.cvTitle": "कंप्यूटर विज़न और वीडियो एनालिटिक्स",
+        "expertise.cvDesc": "क्लाइंट एज साइटों के लिए रीयल-टाइम ऑब्जेक्ट डिटेक्शन, मल्टी-ऑब्जेक्ट ट्रैकिंग, पोज़ एस्टिमेशन, OCR, फेस रिकग्निशन (FRS) और वीडियो एनालिटिक्स में विशेष।",
+        "expertise.mlTitle": "डीप लर्निंग और LLMs / RAG",
+        "expertise.mlDesc": "मल्टीमॉडल RAG डॉक्यूमेंट इंजन, LLMs और GPT मॉडल फाइन-ट्यूनिंग, न्यूरल टेक्स्ट समराइज़ेशन (seq2seq, अटेंशन) और कस्टम PyTorch आर्किटेक्चर।",
+        "expertise.inferTitle": "स्ट्रीमिंग और एज इन्फरेंस",
+        "expertise.inferDesc": "DeepStream, ONNX Runtime, WebRTC, मल्टी-थ्रेडेड स्ट्रीम और प्रोसेस पुलिंग के साथ शून्य-विलंबता एज AI के लिए हाई-थ्रूपुट वीडियो इन्फरेंस।",
+        "expertise.infraTitle": "डिप्लॉयमेंट और क्लाउड इन्फ्रास्ट्रक्चर",
+        "expertise.infraDesc": "Kafka, MQTT (HiveMQ), FastAPI, SQL/PostgreSQL और AWS, Azure, GCP पर Docker कंटेनर डिप्लॉयमेंट के साथ प्रोडक्शन माइक्रोसर्विसेज।",
         "work.title": "प्रमुख परियोजनाएं",
         "work.subtitle": "फ्लैगशिप सिस्टम और ओपन-सोर्स मॉडल का रैंक-आधारित चयन।",
         "p1.type": "कंप्यूटर विज़न / वीडियो इंजीनियरिंग",
@@ -1082,11 +1269,10 @@
         "p9.type": "कंप्यूटर विज़न / पोज़ एस्टिमेशन",
         "p9.title": "AI प्रॉक्टरिंग सिस्टम",
         "p9.desc": "YOLO और MediaPipe की मदद से परीक्षा के दौरान संदिग्ध गतिविधियों की स्वचालित निगरानी करने वाला सिस्टम।",
-        "experience.title": "अनुभव",
+        "experience.title": "कार्य अनुभव",
         "exp1.role": "स्वतंत्र AI/ML इंजीनियर",
         "exp1.date": "सितम्बर 2025 – वर्तमान",
         "exp1.org": "फ्रीलांस और PupsN",
-        "exp1.bullet1": "PupsN का निर्माण और डिप्लॉयमेंट किया, एक एजेंटिक AI प्लेटफ़ॉर्म जिसमें संवादात्मक डेटा प्रोसेसिंग, उपयोगकर्ता संदर्भ और बातचीत इतिहास से गतिशील इवेंट/रिमाइंडर जनरेशन, एप्लिकेशन प्रबंधन और व्यक्तिगत ईमेल ऑटोमेशन के लिए विशेष एजेंट हैं।",
         "exp1.bullet2": "एक एजेंटिक एरर-डायग्नोसिस असिस्टेंट विकसित किया जो एरर कोड की व्याख्या करता है और तकनीकी दस्तावेज़ों से संरचित स्पष्टीकरण और समाधान मार्गदर्शन उत्पन्न करता है।",
         "exp1.bullet3": "एक ऑटोमेटेड रसीद-प्रोसेसिंग MVP बनाया जो डेटा एक्सट्रैक्शन को कई फ़ॉलबैक मैकेनिज़्म के साथ जोड़ता है ताकि विभिन्न रसीद प्रारूपों से अधिकतम संरचित जानकारी प्राप्त की जा सके और परिणामों को Excel में निर्यात किया जा सके।",
         "exp1.bullet4": "एक मौजूदा रीयल-टाइम डिटेक्शन, ट्रैकिंग और मॉनिटरिंग पाइपलाइन के ऑप्टिमाइज़ेशन पर परामर्श दिया, वास्तविक दुनिया की लाइटिंग और ऑक्लूज़न स्थितियों में मजबूती सुधारने के लिए CV प्रोसेसिंग चरणों को पुनः डिज़ाइन किया।",
