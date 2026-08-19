@@ -518,6 +518,132 @@
       border-radius: 4px;
     }
 
+    /* Experience Timeline */
+    .experience-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .experience-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-cv), var(--accent-ml));
+    }
+
+    .experience-entry {
+      position: relative;
+    }
+
+    .experience-entry::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-cv);
+      background: var(--bg);
+      transform: translateX(-5px);
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    .experience-entry:hover::before {
+      background: var(--accent-cv);
+    }
+
+    .experience-entry.ml-role::before {
+      border-color: var(--accent-ml);
+    }
+
+    .experience-entry.ml-role:hover::before {
+      background: var(--accent-ml);
+    }
+
+    .experience-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .experience-role {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .experience-date {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-cv);
+      white-space: nowrap;
+    }
+
+    .experience-entry.ml-role .experience-date {
+      color: var(--accent-ml);
+    }
+
+    .experience-org {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .experience-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .experience-bullets li {
+      position: relative;
+      padding-left: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .experience-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent-cv);
+      font-size: 1rem;
+    }
+
+    .experience-entry.ml-role .experience-bullets li::before {
+      color: var(--accent-ml);
+    }
+
+    @media (max-width: 640px) {
+      .experience-timeline {
+        padding-left: 1.5rem;
+      }
+      .experience-entry::before {
+        left: -1.5rem;
+      }
+      .experience-role {
+        font-size: 1.2rem;
+      }
+      .experience-header {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -552,6 +678,7 @@
       <div class="nav-controls">
         <div class="nav-links">
           <a href="#expertise" class="hover-target" data-i18n="nav.expertise">Expertise</a>
+          <a href="#experience" class="hover-target" data-i18n="nav.experience">Experience</a>
           <a href="#work" class="hover-target" data-i18n="nav.work">Work</a>
         </div>
         <!-- Language Switcher (i18n) -->
@@ -604,6 +731,42 @@
           <p data-i18n="expertise.mlDesc">
             Building open-source RAG document frameworks, fine-tuning LLMs, and crafting generative AI pipelines with PyTorch, dense vector databases, and cross-encoders.
           </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title" data-i18n="experience.title">Experience</h2>
+      <div class="experience-timeline">
+
+        <!-- Role 1: Independent AI/ML Engineer -->
+        <div class="experience-entry">
+          <div class="experience-header">
+            <h3 class="experience-role" data-i18n="exp1.role">Independent AI/ML Engineer</h3>
+            <span class="experience-date" data-i18n="exp1.date">Sep 2025 – Present</span>
+          </div>
+          <p class="experience-org" data-i18n="exp1.org">Freelance & PupsN</p>
+          <ul class="experience-bullets">
+            <li data-i18n="exp1.bullet1">Built and deployed PupsN, an agentic AI platform with specialized agents for conversational data processing, dynamic event/reminder generation using user context and conversation history, application management, and personalized email automation.</li>
+            <li data-i18n="exp1.bullet2">Developed an agentic error-diagnosis assistant that interprets error codes and generates structured explanations and resolution guidance from technical documentation.</li>
+            <li data-i18n="exp1.bullet3">Built an automated receipt-processing MVP combining data extraction with multiple fallback mechanisms to maximize structured information recovery from varied receipt formats and export results to Excel.</li>
+            <li data-i18n="exp1.bullet4">Consulted on optimization of an existing real-time detection, tracking, and monitoring pipeline, redesigning CV processing stages to improve robustness under real-world lighting and occlusion conditions.</li>
+            <li data-i18n="exp1.bullet5">Prepared and annotated image datasets for body-mark detection, supporting supervised computer-vision model development.</li>
+          </ul>
+        </div>
+
+        <!-- Role 2: ML Research Intern -->
+        <div class="experience-entry ml-role">
+          <div class="experience-header">
+            <h3 class="experience-role" data-i18n="exp2.role">Machine Learning Research Intern</h3>
+            <span class="experience-date" data-i18n="exp2.date">Aug 2023 – Sep 2023</span>
+          </div>
+          <p class="experience-org" data-i18n="exp2.org">Suvidha Foundation</p>
+          <ul class="experience-bullets">
+            <li data-i18n="exp2.bullet1">Implemented an end-to-end neural text summarization pipeline using sequence-to-sequence architecture, bidirectional LSTMs, attention, Pointer-Generator Networks, and coverage mechanisms on the CNN/DailyMail dataset.</li>
+            <li data-i18n="exp2.bullet2">Studied and implemented research-oriented summarization architectures to improve handling of out-of-vocabulary words and repetitive generation.</li>
+          </ul>
         </div>
 
       </div>
@@ -808,6 +971,7 @@
     const translations = {
       en: {
         "nav.expertise": "Expertise",
+        "nav.experience": "Experience",
         "nav.work": "Work",
         "hero.greeting": "Hi, I'm",
         "hero.name": "Akshay Kumar.",
@@ -853,11 +1017,26 @@
         "p9.type": "Computer Vision / Pose Estimation",
         "p9.title": "AI Proctoring System",
         "p9.desc": "A surveillance system leveraging YOLO object detection and MediaPipe pose estimation to track gaze, head orientation, and suspicious behavior for automated exam monitoring.",
+        "experience.title": "Experience",
+        "exp1.role": "Independent AI/ML Engineer",
+        "exp1.date": "Sep 2025 – Present",
+        "exp1.org": "Freelance & PupsN",
+        "exp1.bullet1": "Built and deployed PupsN, an agentic AI platform with specialized agents for conversational data processing, dynamic event/reminder generation using user context and conversation history, application management, and personalized email automation.",
+        "exp1.bullet2": "Developed an agentic error-diagnosis assistant that interprets error codes and generates structured explanations and resolution guidance from technical documentation.",
+        "exp1.bullet3": "Built an automated receipt-processing MVP combining data extraction with multiple fallback mechanisms to maximize structured information recovery from varied receipt formats and export results to Excel.",
+        "exp1.bullet4": "Consulted on optimization of an existing real-time detection, tracking, and monitoring pipeline, redesigning CV processing stages to improve robustness under real-world lighting and occlusion conditions.",
+        "exp1.bullet5": "Prepared and annotated image datasets for body-mark detection, supporting supervised computer-vision model development.",
+        "exp2.role": "Machine Learning Research Intern",
+        "exp2.date": "Aug 2023 – Sep 2023",
+        "exp2.org": "Suvidha Foundation",
+        "exp2.bullet1": "Implemented an end-to-end neural text summarization pipeline using sequence-to-sequence architecture, bidirectional LSTMs, attention, Pointer-Generator Networks, and coverage mechanisms on the CNN/DailyMail dataset.",
+        "exp2.bullet2": "Studied and implemented research-oriented summarization architectures to improve handling of out-of-vocabulary words and repetitive generation.",
         "footer.text": "Let's build something amazing together.",
         "footer.contact": "Get in touch →"
       },
       hi: {
         "nav.expertise": "विशेषज्ञता",
+        "nav.experience": "अनुभव",
         "nav.work": "परियोजनाएं",
         "hero.greeting": "नमस्ते, मैं हूँ",
         "hero.name": "अक्षय कुमार।",
@@ -903,6 +1082,20 @@
         "p9.type": "कंप्यूटर विज़न / पोज़ एस्टिमेशन",
         "p9.title": "AI प्रॉक्टरिंग सिस्टम",
         "p9.desc": "YOLO और MediaPipe की मदद से परीक्षा के दौरान संदिग्ध गतिविधियों की स्वचालित निगरानी करने वाला सिस्टम।",
+        "experience.title": "अनुभव",
+        "exp1.role": "स्वतंत्र AI/ML इंजीनियर",
+        "exp1.date": "सितम्बर 2025 – वर्तमान",
+        "exp1.org": "फ्रीलांस और PupsN",
+        "exp1.bullet1": "PupsN का निर्माण और डिप्लॉयमेंट किया, एक एजेंटिक AI प्लेटफ़ॉर्म जिसमें संवादात्मक डेटा प्रोसेसिंग, उपयोगकर्ता संदर्भ और बातचीत इतिहास से गतिशील इवेंट/रिमाइंडर जनरेशन, एप्लिकेशन प्रबंधन और व्यक्तिगत ईमेल ऑटोमेशन के लिए विशेष एजेंट हैं।",
+        "exp1.bullet2": "एक एजेंटिक एरर-डायग्नोसिस असिस्टेंट विकसित किया जो एरर कोड की व्याख्या करता है और तकनीकी दस्तावेज़ों से संरचित स्पष्टीकरण और समाधान मार्गदर्शन उत्पन्न करता है।",
+        "exp1.bullet3": "एक ऑटोमेटेड रसीद-प्रोसेसिंग MVP बनाया जो डेटा एक्सट्रैक्शन को कई फ़ॉलबैक मैकेनिज़्म के साथ जोड़ता है ताकि विभिन्न रसीद प्रारूपों से अधिकतम संरचित जानकारी प्राप्त की जा सके और परिणामों को Excel में निर्यात किया जा सके।",
+        "exp1.bullet4": "एक मौजूदा रीयल-टाइम डिटेक्शन, ट्रैकिंग और मॉनिटरिंग पाइपलाइन के ऑप्टिमाइज़ेशन पर परामर्श दिया, वास्तविक दुनिया की लाइटिंग और ऑक्लूज़न स्थितियों में मजबूती सुधारने के लिए CV प्रोसेसिंग चरणों को पुनः डिज़ाइन किया।",
+        "exp1.bullet5": "बॉडी-मार्क डिटेक्शन के लिए इमेज डेटासेट तैयार और एनोटेट किए, सुपरवाइज़्ड कंप्यूटर-विज़न मॉडल डेवलपमेंट को सपोर्ट किया।",
+        "exp2.role": "मशीन लर्निंग रिसर्च इंटर्न",
+        "exp2.date": "अगस्त 2023 – सितम्बर 2023",
+        "exp2.org": "सुविधा फाउंडेशन",
+        "exp2.bullet1": "CNN/DailyMail डेटासेट पर सीक्वेंस-टू-सीक्वेंस आर्किटेक्चर, बाइडायरेक्शनल LSTMs, अटेंशन, पॉइंटर-जनरेटर नेटवर्क और कवरेज मैकेनिज़्म का उपयोग करके एंड-टू-एंड न्यूरल टेक्स्ट समराइज़ेशन पाइपलाइन लागू की।",
+        "exp2.bullet2": "आउट-ऑफ-वोकैबुलरी शब्दों और दोहराव वाले जनरेशन की हैंडलिंग में सुधार के लिए रिसर्च-ओरिएंटेड समराइज़ेशन आर्किटेक्चर का अध्ययन और कार्यान्वयन किया।",
         "footer.text": "आइए मिलकर कुछ बेहतरीन बनाएं।",
         "footer.contact": "संपर्क करें →"
       }
