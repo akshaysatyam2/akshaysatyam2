@@ -23,7 +23,6 @@ window.PORTFOLIO_I18N.ar = {
   "a11y.huggingface": "ملف Hugging Face",
   "a11y.medium": "مقالات Medium",
   "a11y.email": "إرسال بريد إلكتروني",
-  "a11y.phone": "اتصال هاتفي",
 
   "nav.caseStudy": "دراسة الحالة",
   "nav.expertise": "الخبرات",
@@ -407,7 +406,6 @@ window.PORTFOLIO_I18N.ar = {
   "footer.kaggleBtn": "Kaggle",
   "footer.hfBtn": "Hugging Face",
   "footer.mediumBtn": "Medium",
-  "footer.phoneBtn": "+91 7488269891",
   "footer.copyright": "© 2026 أكشاي كومار · مصمم للوضوح والسرعة.",
   "footer.tagline": "Code. Vision. Scale.",
 

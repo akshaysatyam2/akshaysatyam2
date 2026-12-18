@@ -23,7 +23,6 @@ window.PORTFOLIO_I18N.fr = {
   "a11y.huggingface": "Profil Hugging Face",
   "a11y.medium": "Articles Medium",
   "a11y.email": "Envoyer un e-mail",
-  "a11y.phone": "Appeler par téléphone",
 
   "nav.caseStudy": "Étude de Cas",
   "nav.expertise": "Expertise",
@@ -407,7 +406,6 @@ window.PORTFOLIO_I18N.fr = {
   "footer.kaggleBtn": "Kaggle",
   "footer.hfBtn": "Hugging Face",
   "footer.mediumBtn": "Medium",
-  "footer.phoneBtn": "+91 7488269891",
   "footer.copyright": "© 2026 Akshay Kumar · Conçu pour clarté et rapidité.",
   "footer.tagline": "Code. Vision. Échelle.",
 

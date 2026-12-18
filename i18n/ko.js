@@ -23,7 +23,6 @@ window.PORTFOLIO_I18N.ko = {
   "a11y.huggingface": "Hugging Face 프로필",
   "a11y.medium": "Medium 아티클",
   "a11y.email": "이메일 보내기",
-  "a11y.phone": "전화 걸기",
 
   "nav.caseStudy": "핵심 사례",
   "nav.expertise": "전문 분야",
@@ -407,7 +406,6 @@ window.PORTFOLIO_I18N.ko = {
   "footer.kaggleBtn": "Kaggle",
   "footer.hfBtn": "Hugging Face",
   "footer.mediumBtn": "Medium",
-  "footer.phoneBtn": "+91 7488269891",
   "footer.copyright": "© 2026 Akshay Kumar · 명확성과 속도를 위해 설계됨.",
   "footer.tagline": "Code. Vision. Scale.",
 

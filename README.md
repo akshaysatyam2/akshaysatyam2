@@ -269,7 +269,6 @@ Looking to collaborate on production vision pipelines, edge AI deployments, or m
 
 - **Portfolio:** [akshaysatyam2.github.io/akshaysatyam2](https://akshaysatyam2.github.io/akshaysatyam2/)
 - **Email:** [akshaysatyam2003@gmail.com](mailto:akshaysatyam2003@gmail.com)
-- **Phone:** [+91 7488269891](tel:+917488269891)
 - **LinkedIn:** [akshaysatyam2](https://www.linkedin.com/in/akshaysatyam2/)
 - **GitHub:** [akshaysatyam2](https://github.com/akshaysatyam2)
 - **Kaggle:** [akshaysatyam2](https://www.kaggle.com/akshaysatyam2)

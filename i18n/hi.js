@@ -23,7 +23,6 @@ window.PORTFOLIO_I18N.hi = {
   "a11y.huggingface": "Hugging Face प्रोफ़ाइल",
   "a11y.medium": "Medium लेख",
   "a11y.email": "ईमेल भेजें",
-  "a11y.phone": "फ़ोन कॉल करें",
 
   "nav.caseStudy": "केस स्टडी",
   "nav.expertise": "विशेषज्ञता",
@@ -407,7 +406,6 @@ window.PORTFOLIO_I18N.hi = {
   "footer.kaggleBtn": "Kaggle",
   "footer.hfBtn": "Hugging Face",
   "footer.mediumBtn": "Medium",
-  "footer.phoneBtn": "+91 7488269891",
   "footer.copyright": "© 2026 अक्षय कुमार · स्पष्टता और गति के लिए निर्मित।",
   "footer.tagline": "कोड। विज़न। स्केल।",
 
