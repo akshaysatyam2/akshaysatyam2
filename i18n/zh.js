@@ -2,7 +2,7 @@ window.PORTFOLIO_I18N = window.PORTFOLIO_I18N || {};
 
 window.PORTFOLIO_I18N.zh = {
   "meta.title": "Akshay Kumar • 计算机视觉与AI工程师",
-  "meta.description": "Akshay Kumar 个人作品集 — 专注于生产级边缘视觉流水线、多模态VLM系统、DeepStream分析与混合RAG系统的计算机视觉与AI/ML工程师。",
+  "meta.description": "Akshay Kumar 个人作品集: 专注于生产级边缘视觉流水线、多模态VLM系统、DeepStream分析与混合RAG系统的计算机视觉与AI/ML工程师。",
 
   "a11y.skipToContent": "跳至主要内容",
   "a11y.toggleMenu": "切换导航菜单",
@@ -32,7 +32,7 @@ window.PORTFOLIO_I18N.zh = {
   "nav.education": "教育背景",
   "nav.contact": "联系方式",
 
-  "hero.status": "计算机视觉与生产级AI工程师 · 开放高影响力工程合作",
+  "hero.status": "计算机视觉与 AI/ML 工程师 · 开放工作机会",
   "hero.greeting": "你好，我是",
   "hero.name": "Akshay Kumar。",
   "hero.typePrefix": "我专注于构建",
@@ -42,7 +42,7 @@ window.PORTFOLIO_I18N.zh = {
     "高吞吐 DeepStream 与 ONNX 工作流。",
     "混合 GraphRAG 与 GenAI 智能体。"
   ],
-  "hero.description": "我将计算机视觉与多模态AI从干净的实验笔记本带入复杂真实的生产现场——应对遮挡、光照剧变、受限边缘算力和多路视频流挑战。从生产准确率超99%的PPE安全检测到汽车保险AI定损理赔平台，再到原生WebRTC抠像与GraphRAG引擎，我致力于打造真正可落地的工程系统。",
+  "hero.description": "专注于在生产环境中部署实时目标检测、实例分割、多目标跟踪与多模态流水线的计算机视觉与 AI/ML 工程师。熟练使用 YOLO、ONNX Runtime、NVIDIA DeepStream、WebRTC、VLM 与混合 RAG，应对遮挡、光照变化与边缘算力受限场景。",
   "hero.ctaPrimary": "阅读保险AI核心案例",
   "hero.ctaSecondary": "浏览全部项目",
   "hero.copyEmail": "复制邮箱",
@@ -63,7 +63,7 @@ window.PORTFOLIO_I18N.zh = {
 
   "caseStudy.eyebrow": "核心客户实战案例",
   "caseStudy.title": "自动化车辆定损评估与AI保险理赔核验系统",
-  "caseStudy.subtitle": "面向真实汽车保险理赔场景的端到端计算机视觉与多模态人机协同 (HITL) 裁决平台——融合双阶段YOLO26检测、安全VLM核验与Google Gemini深度复核。",
+  "caseStudy.subtitle": "面向汽车保险理赔场景的计算机视觉与多模态人机协同 (HITL) 核验平台，结合双阶段 YOLO26 检测、安全 VLM 核验与 Google Gemini 复核。",
   "caseStudy.metaRoleLabel": "担任角色",
   "caseStudy.metaRole": "自由职业 AI / 计算机视觉工程师（客户合同项目）",
   "caseStudy.metaDomainLabel": "所属领域",
@@ -74,14 +74,14 @@ window.PORTFOLIO_I18N.zh = {
 
   "caseStudy.overviewTitle": "工程挑战与生产概览",
   "caseStudy.overviewP1": "传统人工车险定损流程缓慢，不同理赔员标准不一，且容易受模糊照片或事故描述不一致影响。我设计并交付了端到端视觉与多模态核验流水线，在Flask门户内将标准化环车视频、高清照片与报案文档转化为按部件划分、有理有据的结构化理赔裁决。",
-  "caseStudy.overviewP2": "系统没有依赖单一脆弱的检测模型，而是将外观部件实例分割与细粒度损伤定位解耦，再经由安全视觉语言模型（VLM）过滤误报并核对事故陈述，同时保留初始人工审核（HITL）记录，并将高复杂度或异常案件升级至Google Gemini结合历史天气与多角度画面进行合理性复核。在目标主力车型上验证达标后，我通过独立付费培训使客户内部工程师掌握了多车型复制扩展能力。",
+  "caseStudy.overviewP2": "系统将外观部件实例分割与损伤定位解耦，经安全视觉语言模型（VLM）过滤误报并核对事故陈述，保留初始人工审核（HITL）记录，并将异常案件升级至 Google Gemini 结合历史天气与多角度画面进行复核。在目标车型上验证达标后，我通过独立付费培训使客户工程师掌握了多车型复制扩展能力。",
 
   "caseStudy.kpisTitle": "关键指标与交付成果",
   "caseStudy.kpi1Val": "72%",
-  "caseStudy.kpi1Title": "Mask mAP@0.5 — 部件实例分割",
+  "caseStudy.kpi1Title": "Mask mAP@0.5: 部件实例分割",
   "caseStudy.kpi1Desc": "YOLO26n-seg 在环车视频帧和高清静帧中精确分割每个外部车身部件。",
   "caseStudy.kpi2Val": "65%",
-  "caseStudy.kpi2Title": "mAP@0.5 — 损伤位置检测",
+  "caseStudy.kpi2Title": "mAP@0.5: 损伤位置检测",
   "caseStudy.kpi2Desc": "YOLO26n + OpenCV 定位破损件、结构断裂、凹陷及表面形变并映射到对应部件。",
   "caseStudy.kpi3Val": "360° + 6–7",
   "caseStudy.kpi3Title": "标准化采集协议",
@@ -137,31 +137,31 @@ window.PORTFOLIO_I18N.zh = {
 
   "caseStudy.s2.num": "02",
   "caseStudy.s2.badge": "YOLO26n-seg · 72% Mask mAP@0.5",
-  "caseStudy.s2.title": "Stage 1 — 车辆部件实例分割",
+  "caseStudy.s2.title": "Stage 1: 车辆部件实例分割",
   "caseStudy.s2.summary": "在视频帧与高清照片中精准分割并标识各个外部车身组件。",
   "caseStudy.s2.detail": "准确裁决的前提是清楚画面中的具体部件。微调后的 YOLO26n-seg 跨角度输出像素级掩码，让后续损伤自动归属到明确部件上。",
 
   "caseStudy.s3.num": "03",
   "caseStudy.s3.badge": "YOLO26n + OpenCV · 65% mAP@0.5",
-  "caseStudy.s3.title": "Stage 2 — 部件级损伤检测",
+  "caseStudy.s3.title": "Stage 2: 部件级损伤检测",
   "caseStudy.s3.summary": "在分割出的组件区域内识别破损件、结构断裂、凹陷和表面不平整变形。",
   "caseStudy.s3.detail": "将损伤检测约束在部件掩码内并结合 OpenCV 几何校验，可有效区分真实凹陷断裂与表面反光，实现精准缺陷映射。",
 
   "caseStudy.s4.num": "04",
   "caseStudy.s4.badge": "安全 VLM · 跨模态核对",
-  "caseStudy.s4.title": "Stage 3 — 多模态验证与报案对齐",
+  "caseStudy.s4.title": "Stage 3: 多模态验证与报案对齐",
   "caseStudy.s4.summary": "将图像帧与原始检测结果送入安全 VLM，过滤误检并与报案描述及补充损伤申请进行核对。",
   "caseStudy.s4.detail": "轻量检测器有时会将水渍、阴影或贴纸误判为损伤。安全 VLM 结合图像证据与事故文字逻辑剔除误报。",
 
   "caseStudy.s5.num": "05",
   "caseStudy.s5.badge": "JSON API · Flask · PDF",
-  "caseStudy.s5.title": "Stage 4 — 结构化裁决与报告生成",
+  "caseStudy.s5.title": "Stage 4: 结构化裁决与报告生成",
   "caseStudy.s5.summary": "生成包含逐部件 Approved / Not Approved 决定与详细理由的 JSON，并渲染为 Flask 看板和可打印 PDF 报告。",
   "caseStudy.s5.detail": "每个部件都拥有可追溯的视觉依据与文字理由，直接对接 Flask 审核页面及标准化打印 PDF 输出。",
 
   "caseStudy.s6.num": "06",
   "caseStudy.s6.badge": "HITL · Google Gemini",
-  "caseStudy.s6.title": "Stage 5 — 人机协同与 Gemini 深度升级",
+  "caseStudy.s6.title": "Stage 5: 人机协同与 Gemini 深度升级",
   "caseStudy.s6.summary": "保留客户/专员初始评估并交叉验证；高复杂度或异常案件升级至 Google Gemini 进行历史天气与多角度核查。",
   "caseStudy.s6.detail": "高置信度常规理赔无需额外 API 开销即可通过；触发异常阈值或与 HITL 初始记录冲突时，升级给 Google Gemini 核查报案时间历史天气及多视角物理真实性。",
 
@@ -246,7 +246,7 @@ window.PORTFOLIO_I18N.zh = {
   "exp5.b1Text": "负责 Java 后端服务开发、模块实现与单元测试编写。",
 
   "work.title": "精选项目",
-  "work.subtitle": "以生产可用性为导向的核心系统与深度工程作品——点击任意项目展开架构笔记与性能指标。",
+  "work.subtitle": "精选生产级系统与工程项目，展开任意卡片即可查看架构笔记与性能指标。",
   "work.filterAll": "全部项目 (12)",
   "work.filterCV": "计算机视觉、3D与边缘 (7)",
   "work.filterML": "GenAI、RAG与智能体 (5)",
@@ -343,8 +343,8 @@ window.PORTFOLIO_I18N.zh = {
   "p10.dd1": "风格微调：针对个人表达习惯与语气微调 GPT-2 模型权重。",
   "p10.dd2": "交互前端：支持多轮上下文管理与采样调节的 Streamlit UI。",
   "p10.vizTitle": "微调 GPT-2 对话流预览",
-  "p10.vizUser": "嗨！今晚还发布 ONNX 导出版本吗？",
-  "p10.vizBot": "嗯，权重已经量化好了，推代码前先测一下 CPU 回退帧率。",
+  "p10.vizUser": "今晚发布 ONNX 导出版本吗？",
+  "p10.vizBot": "量化权重已就绪，推送前正在确认 CPU 回退帧率。",
 
   "p11.type": "计算机视觉 · 姿态与视线分析",
   "p11.title": "AI 在线监考系统",
@@ -373,11 +373,11 @@ window.PORTFOLIO_I18N.zh = {
   "writing.a1.tag": "Medium · 深度学习 · DDPM",
   "writing.a1.title": "My Journey: Building a Diffusion Model from Scratch",
   "writing.a1.meta": "PyTorch · V1.0–V3.0 迭代 · 正弦位置 U-Net",
-  "writing.a1.desc": "记录 V1.0–V3.0 从零实现 DDPM 的全过程——涵盖正弦 U-Net 嵌入、分辨率陷阱、归一化冲突与 BatchNorm 排错。",
+  "writing.a1.desc": "记录 V1.0–V3.0 从零实现 DDPM 的过程: 正弦 U-Net 嵌入、分辨率问题、归一化冲突与 BatchNorm 排错。",
   "writing.a2.tag": "Medium · 计算机视觉 · OpenCV",
   "writing.a2.title": "10 Image Processing Techniques for Computer Vision",
   "writing.a2.meta": "OpenCV · CLAHE · 运动模糊与光照 · QRReader",
-  "writing.a2.desc": "针对变光照、噪声、阴影与运动模糊场景的实用图像预处理指南——与开源 QRReader 仓库直接配套。",
+  "writing.a2.desc": "针对变光照、噪声、阴影与运动模糊场景的图像预处理指南（与开源 QRReader 仓库配套）。",
   "writing.c1.tag": "Kaggle · 数据集与笔记本",
   "writing.c1.title": "Kaggle 社区主页 (@akshaysatyam2)",
   "writing.c1.meta": "公开发布数据集与 ML 笔记本",
@@ -396,9 +396,9 @@ window.PORTFOLIO_I18N.zh = {
   "edu.grade": "CGPA: 8.41 / 10",
   "edu.desc": "系统学习计算机科学、网络与系统编程及网络安全基础，为部署边缘摄像头、人脸门禁与安全 VLM 流程打下安全思维基础。",
 
-  "footer.eyebrow": "一起打造可靠产品",
-  "footer.title": "准备将计算机视觉或多模态 AI 推向生产吗？",
-  "footer.subtitle": "无论是压榨边缘硬件实时帧率、构建 HITL VLM 审校流水线，还是打造低幻觉 RAG——欢迎随时联系。",
+  "footer.eyebrow": "联系方式",
+  "footer.title": "开放计算机视觉与 AI 工程合作",
+  "footer.subtitle": "专注于实时边缘视觉、多模态 VLM 流水线与生产级 RAG 系统构建。",
   "footer.copyEmail": "复制邮箱",
   "footer.emailBtn": "发送邮件",
   "footer.linkedinBtn": "LinkedIn",
@@ -406,7 +406,7 @@ window.PORTFOLIO_I18N.zh = {
   "footer.kaggleBtn": "Kaggle",
   "footer.hfBtn": "Hugging Face",
   "footer.mediumBtn": "Medium",
-  "footer.copyright": "© 2026 Akshay Kumar · 兼顾清晰度与极致性能。",
+  "footer.copyright": "© 2026 Akshay Kumar.",
   "footer.tagline": "Code. Vision. Scale.",
 
   "tag.securedVlm": "安全 VLM",

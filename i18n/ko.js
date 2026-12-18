@@ -2,7 +2,7 @@ window.PORTFOLIO_I18N = window.PORTFOLIO_I18N || {};
 
 window.PORTFOLIO_I18N.ko = {
   "meta.title": "Akshay Kumar • 컴퓨터 비전 & AI 엔지니어",
-  "meta.description": "Akshay Kumar 포트폴리오 — 실시간 엣지 비전 파이프라인, 멀티모달 VLM 워크플로우, DeepStream 분석 및 하이브리드 RAG 시스템을 구축하는 컴퓨터 비전 및 AI/ML 엔지니어.",
+  "meta.description": "Akshay Kumar 포트폴리오: 실시간 엣지 비전 파이프라인, 멀티모달 VLM 워크플로우, DeepStream 분석 및 하이브리드 RAG 시스템을 구축하는 컴퓨터 비전 및 AI/ML 엔지니어.",
 
   "a11y.skipToContent": "본문으로 건너뛰기",
   "a11y.toggleMenu": "내비게이션 메뉴 열기/닫기",
@@ -32,7 +32,7 @@ window.PORTFOLIO_I18N.ko = {
   "nav.education": "학력",
   "nav.contact": "연락처",
 
-  "hero.status": "컴퓨터 비전 & 프로덕션 AI 엔지니어 · 임팩트 있는 엔지니어링 협업 가능",
+  "hero.status": "컴퓨터 비전 & AI/ML 엔지니어 · 협업 가능",
   "hero.greeting": "안녕하세요,",
   "hero.name": "Akshay Kumar입니다.",
   "hero.typePrefix": "제가 구축하는 시스템:",
@@ -42,7 +42,7 @@ window.PORTFOLIO_I18N.ko = {
     "고성능 DeepStream & ONNX 워크플로우.",
     "하이브리드 GraphRAG & GenAI 에이전트."
   ],
-  "hero.description": "컴퓨터 비전과 멀티모달 AI를 실험실 노트북 밖으로 꺼내 가려짐(occlusion), 변화하는 조명, 제한된 엣지 하드웨어, 다중 카메라 스트림 등 실제 현장 제약 속에서 안정적으로 동작하게 만듭니다. 정확도 >99% PPE 안전 감지와 자동차 보험 손상 판정 시스템부터 WebRTC 세그멘테이션과 GraphRAG 엔진까지 프로덕션 신뢰성에 집중합니다.",
+  "hero.description": "프로덕션 환경에서 실시간 탐지, 세그멘테이션, 추적 및 멀티모달 파이프라인을 배포하는 컴퓨터 비전 및 AI/ML 엔지니어입니다. YOLO, ONNX Runtime, NVIDIA DeepStream, WebRTC, VLM, 하이브리드 RAG를 활용하여 가려짐, 조명 변화, 제한된 엣지 하드웨어 환경에 대응합니다.",
   "hero.ctaPrimary": "보험 AI 사례 연구 읽기",
   "hero.ctaSecondary": "프로젝트 살펴보기",
   "hero.copyEmail": "이메일 복사",
@@ -63,7 +63,7 @@ window.PORTFOLIO_I18N.ko = {
 
   "caseStudy.eyebrow": "주요 클라이언트 사례 연구",
   "caseStudy.title": "자동화 차량 손상 평가 & AI 보험 청구 검증 시스템",
-  "caseStudy.subtitle": "실제 자동차 보험 청구를 위해 구축한 엔드투엔드 컴퓨터 비전 및 멀티모달 HITL 판정 플랫폼—2단계 YOLO26 검사, 보안 VLM 교차 검증, Google Gemini 심층 에스컬레이션을 결합했습니다.",
+  "caseStudy.subtitle": "자동차 보험 청구를 위한 컴퓨터 비전 및 멀티모달 HITL 판정 플랫폼으로, 2단계 YOLO26 검사, 보안 VLM 검증, Google Gemini 에스컬레이션을 결합했습니다.",
   "caseStudy.metaRoleLabel": "역할",
   "caseStudy.metaRole": "프리랜서 AI / 컴퓨터 비전 엔지니어 (클라이언트 계약)",
   "caseStudy.metaDomainLabel": "도메인",
@@ -78,10 +78,10 @@ window.PORTFOLIO_I18N.ko = {
 
   "caseStudy.kpisTitle": "핵심 지표 및 산출물",
   "caseStudy.kpi1Val": "72%",
-  "caseStudy.kpi1Title": "Mask mAP@0.5 — 부품 세그멘테이션",
+  "caseStudy.kpi1Title": "Mask mAP@0.5: 부품 세그멘테이션",
   "caseStudy.kpi1Desc": "YOLO26n-seg로 워크어라운드 프레임 및 정지 이미지에서 개별 외장 부품 분리.",
   "caseStudy.kpi2Val": "65%",
-  "caseStudy.kpi2Title": "mAP@0.5 — 손상 위치 탐지",
+  "caseStudy.kpi2Title": "mAP@0.5: 손상 위치 탐지",
   "caseStudy.kpi2Desc": "YOLO26n + OpenCV로 파손 부품, 구조 균열, 찌그러짐 및 표면 변형을 부품별로 매핑.",
   "caseStudy.kpi3Val": "360° + 6–7",
   "caseStudy.kpi3Title": "표준 미디어 촬영 프로토콜",
@@ -137,31 +137,31 @@ window.PORTFOLIO_I18N.ko = {
 
   "caseStudy.s2.num": "02",
   "caseStudy.s2.badge": "YOLO26n-seg · 72% Mask mAP@0.5",
-  "caseStudy.s2.title": "Stage 1 — 차량 부품 인스턴스 분할",
+  "caseStudy.s2.title": "Stage 1: 차량 부품 인스턴스 분할",
   "caseStudy.s2.summary": "영상 프레임과 고해상도 사진에서 차량 외부 패널을 부품 단위로 분리합니다.",
   "caseStudy.s2.detail": "정확한 판정은 현재 어떤 부품이 촬영되었는지 아는 데서 출발합니다. YOLO26n-seg 파인튜닝으로 다양한 각도에서 정밀 부품 마스크를 생성합니다.",
 
   "caseStudy.s3.num": "03",
   "caseStudy.s3.badge": "YOLO26n + OpenCV · 65% mAP@0.5",
-  "caseStudy.s3.title": "Stage 2 — 부품 단위 손상 탐지",
+  "caseStudy.s3.title": "Stage 2: 부품 단위 손상 탐지",
   "caseStudy.s3.summary": "분할된 부품 영역 내에서 파손, 구조 균열, 찌그러짐 및 표면 변형을 탐지합니다.",
   "caseStudy.s3.detail": "부품 마스크 범위로 탐지를 제한하고 OpenCV 기하 보정을 결합해 단순 빛 반사가 아닌 실제 손상만 해당 부품에 매핑합니다.",
 
   "caseStudy.s4.num": "04",
   "caseStudy.s4.badge": "보안 VLM · 크로스모달",
-  "caseStudy.s4.title": "Stage 3 — 멀티모달 검증 및 사건 매핑",
+  "caseStudy.s4.title": "Stage 3: 멀티모달 검증 및 사건 매핑",
   "caseStudy.s4.summary": "프레임과 1차 탐지 결과를 보안 VLM으로 검증하여 오탐을 거르고 사고 경위서와 정합성을 대조합니다.",
   "caseStudy.s4.detail": "경량 모델은 물방울이나 그림자를 손상으로 오인할 수 있습니다. 보안 VLM이 시각 근거와 텍스트 내역을 대조해 정확도를 높입니다.",
 
   "caseStudy.s5.num": "05",
   "caseStudy.s5.badge": "JSON API · Flask · PDF",
-  "caseStudy.s5.title": "Stage 4 — 구조화 판정 및 보고서 생성",
+  "caseStudy.s5.title": "Stage 4: 구조화 판정 및 보고서 생성",
   "caseStudy.s5.summary": "부품별 Approved / Not Approved 판정과 근거가 담긴 JSON을 생성하고 Flask UI와 인쇄용 PDF로 렌더링합니다.",
   "caseStudy.s5.detail": "모든 검사 부품에 시각 근거가 연결된 감사 가능한 판정을 부여하고 심사자가 즉시 출력할 수 있는 PDF 리포트를 제공합니다.",
 
   "caseStudy.s6.num": "06",
   "caseStudy.s6.badge": "HITL · Google Gemini",
-  "caseStudy.s6.title": "Stage 5 — Human-in-the-Loop 및 심층 에스컬레이션",
+  "caseStudy.s6.title": "Stage 5: Human-in-the-Loop 및 심층 에스컬레이션",
   "caseStudy.s6.summary": "초기 고객/담당자 평가를 보존하며 이상 임계치를 넘긴 사례를 Google Gemini로 보내 과거 기상 및 다각도 검증을 수행합니다.",
   "caseStudy.s6.detail": "명확한 표준 건은 추가 API 비용 없이 처리되고, 복합·이상 사례만 Google Gemini가 신고 일시의 과거 날씨와 다각도 물리적 일관성을 검증합니다.",
 
@@ -246,7 +246,7 @@ window.PORTFOLIO_I18N.ko = {
   "exp5.b1Text": "Java 백엔드 서비스 구현, 모듈 개발 및 단위 테스트 기여.",
 
   "work.title": "주요 프로젝트",
-  "work.subtitle": "실전 지향 시스템과 심층 엔지니어링 프로젝트—카드를 펼쳐 아키텍처와 성능 지표를 확인하세요.",
+  "work.subtitle": "프로덕션 시스템 및 주요 엔지니어링 프로젝트입니다. 카드를 펼쳐 아키텍처와 성능 지표를 확인하세요.",
   "work.filterAll": "전체 프로젝트 (12)",
   "work.filterCV": "비전, 3D & 엣지 (7)",
   "work.filterML": "GenAI, RAG & 에이전트 (5)",
@@ -283,7 +283,7 @@ window.PORTFOLIO_I18N.ko = {
   "p4.type": "엣지 AI · 탐지, Re-ID & 자세",
   "p4.title": "PupsN Edge 비전 파이프라인",
   "p4.metric": "30 FPS 스트림 · 서브초 추론 · OSNet Re-ID",
-  "p4.desc": "실시간 반려동물 탐지, 품종 인식, 자세 분류를 수행하는 다단계 엣지 비전 파이프라인—스레드 분리 설계로 CPU 추론 중에도 30 FPS 영상을 유지합니다.",
+  "p4.desc": "실시간 반려동물 탐지, 품종 인식, 자세 분류를 수행하는 다단계 엣지 비전 파이프라인으로, 스레드 분리 설계로 CPU 추론 중에도 30 FPS 영상을 유지합니다.",
   "p4.dd1": "비동기 스레드: stream_worker (30 FPS Canvas)와 ai_worker (YOLO26n→IoU→OSNet→MobileNetV2) 분리.",
   "p4.dd2": "RAM 캐시 Re-ID: 512차원 OSNet 벡터를 메모리에 상주시켜 코사인 유사도(>=0.65) 매칭.",
   "p4.dd3": "엣지 최적화 & 분석: 명시적 GC 제어, 캡처 큐 분리 및 Sit/Stand/Lie 행동 통계 차트.",
@@ -343,8 +343,8 @@ window.PORTFOLIO_I18N.ko = {
   "p10.dd1": "스타일 적응: 개인 대화 로그 기반 GPT-2 파인튜닝.",
   "p10.dd2": "대화 UI: 턴 히스토리 및 샘플링 제어가 가능한 Streamlit 앱.",
   "p10.vizTitle": "파인튜닝 GPT-2 대화 미리보기",
-  "p10.vizUser": "오늘 밤 ONNX 내보내기 배포할 수 있을까?",
-  "p10.vizBot": "응, 가중치 양자화는 끝났고 푸시 전에 CPU 폴백 FPS만 확인 중이야.",
+  "p10.vizUser": "오늘 밤 ONNX 내보내기를 배포하나요?",
+  "p10.vizBot": "양자화 가중치가 준비되었습니다. 푸시 전 CPU 폴백 FPS를 확인 중입니다.",
 
   "p11.type": "컴퓨터 비전 · 자세 & 시선 분석",
   "p11.title": "AI 시험 감독 시스템",
@@ -373,7 +373,7 @@ window.PORTFOLIO_I18N.ko = {
   "writing.a1.tag": "Medium · 딥러닝 · DDPM",
   "writing.a1.title": "My Journey: Building a Diffusion Model from Scratch",
   "writing.a1.meta": "PyTorch · V1.0–V3.0 반복 · 사인파 U-Net",
-  "writing.a1.desc": "V1.0–V3.0에 걸친 DDPM 직접 구현 심층 기록—사인파 U-Net 임베딩, 해상도 함정, 정규화 충돌, BatchNorm 트러블슈팅.",
+  "writing.a1.desc": "V1.0–V3.0에 걸친 DDPM 직접 구현 기록: 사인파 U-Net 임베딩, 해상도 문제, 정규화 충돌, BatchNorm 트러블슈팅.",
   "writing.a2.tag": "Medium · 컴퓨터 비전 · OpenCV",
   "writing.a2.title": "10 Image Processing Techniques for Computer Vision",
   "writing.a2.meta": "OpenCV · CLAHE · 모션 블러 & 조도 · QRReader",
@@ -396,9 +396,9 @@ window.PORTFOLIO_I18N.ko = {
   "edu.grade": "CGPA: 8.41 / 10",
   "edu.desc": "컴퓨터 공학·네트워크·시스템 프로그래밍과 사이버 보안 기초를 결합하여 안전한 엣지 카메라, FRS 및 VLM 시스템 구축 기반을 다졌습니다.",
 
-  "footer.eyebrow": "실제 제품을 함께 만듭시다",
-  "footer.title": "컴퓨터 비전 또는 멀티모달 AI를 프로덕션에 적용하고 싶으신가요?",
-  "footer.subtitle": "엣지 하드웨어 FPS 최적화, HITL VLM 파이프라인 구축, 환각 없는 RAG 시스템까지 편하게 연락주세요.",
+  "footer.eyebrow": "연락처",
+  "footer.title": "컴퓨터 비전 & AI 엔지니어링 협업 문의",
+  "footer.subtitle": "실시간 엣지 비전, 멀티모달 VLM 파이프라인, 프로덕션 RAG 시스템 구축을 지원합니다.",
   "footer.copyEmail": "이메일 복사",
   "footer.emailBtn": "이메일 보내기",
   "footer.linkedinBtn": "LinkedIn",
@@ -406,7 +406,7 @@ window.PORTFOLIO_I18N.ko = {
   "footer.kaggleBtn": "Kaggle",
   "footer.hfBtn": "Hugging Face",
   "footer.mediumBtn": "Medium",
-  "footer.copyright": "© 2026 Akshay Kumar · 명확성과 속도를 위해 설계됨.",
+  "footer.copyright": "© 2026 Akshay Kumar.",
   "footer.tagline": "Code. Vision. Scale.",
 
   "tag.securedVlm": "보안 VLM",

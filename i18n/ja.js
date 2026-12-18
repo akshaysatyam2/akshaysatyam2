@@ -2,7 +2,7 @@ window.PORTFOLIO_I18N = window.PORTFOLIO_I18N || {};
 
 window.PORTFOLIO_I18N.ja = {
   "meta.title": "Akshay Kumar • コンピュータビジョン & AIエンジニア",
-  "meta.description": "Akshay Kumar のポートフォリオ — リアルタイムエッジビジョンパイプライン、マルチモーダルVLMシステム、DeepStream分析、RAGエンジンを構築するコンピュータビジョン & AI/MLエンジニア。",
+  "meta.description": "Akshay Kumar のポートフォリオ: リアルタイムエッジビジョンパイプライン、マルチモーダルVLMシステム、DeepStream分析、RAGエンジンを構築するコンピュータビジョン & AI/MLエンジニア。",
 
   "a11y.skipToContent": "メインコンテンツへスキップ",
   "a11y.toggleMenu": "ナビゲーションメニューを切り替え",
@@ -32,7 +32,7 @@ window.PORTFOLIO_I18N.ja = {
   "nav.education": "学歴",
   "nav.contact": "連絡先",
 
-  "hero.status": "コンピュータビジョン & プロダクションAIエンジニア · 実践的な開発案件に対応可能",
+  "hero.status": "コンピュータビジョン & AI/MLエンジニア · 案件対応可能",
   "hero.greeting": "こんにちは、",
   "hero.name": "Akshay Kumar です。",
   "hero.typePrefix": "構築領域：",
@@ -42,7 +42,7 @@ window.PORTFOLIO_I18N.ja = {
     "高スループット DeepStream & ONNX ワークフロー。",
     "ハイブリッド GraphRAG & GenAI エージェント。"
   ],
-  "hero.description": "コンピュータビジョンとマルチモーダルAIを実験用ノートブックから取り出し、遮蔽・変動する照明・限られたエッジ機器・複数カメラストリームといった実世界の制約下で安定稼働させています。精度99%超のPPE検査や自動車保険のAI損害査定システムから、ネイティブWebRTCセグメンテーションやGraphRAGエンジンまで、本番環境で信頼できるシステムを設計します。",
+  "hero.description": "リアルタイムの物体検出・セグメンテーション・追跡とマルチモーダルAIパイプラインを本番運用向けに開発するコンピュータビジョン & AI/MLエンジニア。YOLO、ONNX Runtime、NVIDIA DeepStream、WebRTC、VLM、ハイブリッドRAGを用いて、遮蔽・照明変動・エッジ機器制約下での安定稼働を実現しています。",
   "hero.ctaPrimary": "保険AIケーススタディを読む",
   "hero.ctaSecondary": "プロジェクト一覧を見る",
   "hero.copyEmail": "メールをコピー",
@@ -78,10 +78,10 @@ window.PORTFOLIO_I18N.ja = {
 
   "caseStudy.kpisTitle": "主要指標と成果物",
   "caseStudy.kpi1Val": "72%",
-  "caseStudy.kpi1Title": "Mask mAP@0.5 — 部品セグメンテーション",
+  "caseStudy.kpi1Title": "Mask mAP@0.5: 部品セグメンテーション",
   "caseStudy.kpi1Desc": "YOLO26n-segにより動画フレームおよび静止画から個々の外装パネルを高精度に抽出。",
   "caseStudy.kpi2Val": "65%",
-  "caseStudy.kpi2Title": "mAP@0.5 — 損傷位置特定",
+  "caseStudy.kpi2Title": "mAP@0.5: 損傷位置特定",
   "caseStudy.kpi2Desc": "YOLO26n + OpenCVにより破損部品・構造破断・凹み・表面変形を各部品に紐づけて検出。",
   "caseStudy.kpi3Val": "360° + 6–7",
   "caseStudy.kpi3Title": "標準化メディアプロトコル",
@@ -137,31 +137,31 @@ window.PORTFOLIO_I18N.ja = {
 
   "caseStudy.s2.num": "02",
   "caseStudy.s2.badge": "YOLO26n-seg · 72% Mask mAP@0.5",
-  "caseStudy.s2.title": "Stage 1 — 車両部品セグメンテーション",
+  "caseStudy.s2.title": "Stage 1: 車両部品セグメンテーション",
   "caseStudy.s2.summary": "動画フレームおよび静止画全体から車両の個々の外装部品を分離・識別します。",
   "caseStudy.s2.detail": "正確な審査は画面内の部品特定から始まります。YOLO26n-segをファインチューニングして多角度のピクセル単位マスクを生成し、後段の損傷を特定部品へ厳密に紐づけます。",
 
   "caseStudy.s3.num": "03",
   "caseStudy.s3.badge": "YOLO26n + OpenCV · 65% mAP@0.5",
-  "caseStudy.s3.title": "Stage 2 — 部品レベル損傷検出",
+  "caseStudy.s3.title": "Stage 2: 部品レベル損傷検出",
   "caseStudy.s3.summary": "セグメント化された部品領域を評価し、破損・構造破断・凹み・表面の歪みを特定します。",
   "caseStudy.s3.detail": "推論範囲を部品マスク内に限定しOpenCVで形状補正することで、水滴や反射光ではなく実際の破断や凹みを部品単位で正確に抽出します。",
 
   "caseStudy.s4.num": "04",
   "caseStudy.s4.badge": "セキュアVLM · クロスモーダル",
-  "caseStudy.s4.title": "Stage 3 — マルチモーダル検証 & 事故内容照合",
+  "caseStudy.s4.title": "Stage 3: マルチモーダル検証 & 事故内容照合",
   "caseStudy.s4.summary": "画像と生の検出結果をセキュアVLMに通し、誤検出を除外して事故報告や追加申請と突合します。",
   "caseStudy.s4.detail": "軽量検出器は影やステッカーを損傷と誤認することがあります。VLMが視覚的証拠とテキスト申請を同時に評価し、誤判定を抑止します。",
 
   "caseStudy.s5.num": "05",
   "caseStudy.s5.badge": "JSON API · Flask · PDF",
-  "caseStudy.s5.title": "Stage 4 — 構造化判定 & レポート生成",
+  "caseStudy.s5.title": "Stage 4: 構造化判定 & レポート生成",
   "caseStudy.s5.summary": "部品別のApproved / Not Approved判定と根拠を含むJSONを生成し、Flask画面と印刷用PDFに出力します。",
   "caseStudy.s5.detail": "各部品に視覚的根拠付きの監査可能な判定結果を付与し、査定員向けFlaskダッシュボードと保険業務向けの印刷対応PDFを出力します。",
 
   "caseStudy.s6.num": "06",
   "caseStudy.s6.badge": "HITL · Google Gemini",
-  "caseStudy.s6.title": "Stage 5 — Human-in-the-Loop & Geminiエスカレーション",
+  "caseStudy.s6.title": "Stage 5: Human-in-the-Loop & Geminiエスカレーション",
   "caseStudy.s6.summary": "初期の顧客・担当者評価を保持し、異常やしきい値超過事案をGoogle Geminiで気象履歴・多角検証します。",
   "caseStudy.s6.detail": "標準事案は低コストに完結し、複雑・矛盾事案のみGoogle Geminiへ送って申告日時の過去天気データ照会と多角的な物理的整合性チェックを行います。",
 
@@ -246,7 +246,7 @@ window.PORTFOLIO_I18N.ja = {
   "exp5.b1Text": "Javaでのバックエンド機能開発、モジュール実装、単体テストを担当。",
 
   "work.title": "主要プロジェクト",
-  "work.subtitle": "本番運用を見据えたシステムと深掘りエンジニアリング作品—各カードの技術詳細を展開できます。",
+  "work.subtitle": "本番システムと技術プロジェクト一覧。各カードを展開して設計メモとベンチマークを確認できます。",
   "work.filterAll": "すべて (12)",
   "work.filterCV": "ビジョン・3D・エッジ (7)",
   "work.filterML": "GenAI・RAG・エージェント (5)",
@@ -343,8 +343,8 @@ window.PORTFOLIO_I18N.ja = {
   "p10.dd1": "文体適応: 個人チャット履歴でのGPT-2ファインチューニング。",
   "p10.dd2": "対話UI: 履歴管理とサンプリング調整が可能なStreamlit画面。",
   "p10.vizTitle": "ファインチューニングGPT-2対話例",
-  "p10.vizUser": "今夜ONNXエクスポートをプッシュできそう？",
-  "p10.vizBot": "うん、量子化は完了済み。プッシュ前にCPUフォールバックのFPSだけ確認してる。",
+  "p10.vizUser": "今夜ONNXエクスポートをプッシュしますか？",
+  "p10.vizBot": "量子化済みウェイトの準備完了。プッシュ前にCPUフォールバックのFPSを確認中。",
 
   "p11.type": "コンピュータビジョン · 姿勢・視線解析",
   "p11.title": "AI試験監督システム",
@@ -373,7 +373,7 @@ window.PORTFOLIO_I18N.ja = {
   "writing.a1.tag": "Medium · ディープラーニング · DDPM",
   "writing.a1.title": "My Journey: Building a Diffusion Model from Scratch",
   "writing.a1.meta": "PyTorch · V1.0–V3.0 反復 · サイン波U-Net",
-  "writing.a1.desc": "V1.0〜V3.0にわたるDDPMゼロ実装の詳細—サイン波U-Net埋め込み、解像度の罠、正規化衝突、BatchNormのトラブルシュート。",
+  "writing.a1.desc": "V1.0〜V3.0にわたるDDPMゼロ実装の解説: サイン波U-Net埋め込み、解像度の課題、正規化衝突、BatchNormのトラブルシュート。",
   "writing.a2.tag": "Medium · コンピュータビジョン · OpenCV",
   "writing.a2.title": "10 Image Processing Techniques for Computer Vision",
   "writing.a2.meta": "OpenCV · CLAHE · ブレと照明 · QRReader",
@@ -396,9 +396,9 @@ window.PORTFOLIO_I18N.ja = {
   "edu.grade": "CGPA: 8.41 / 10",
   "edu.desc": "計算機科学・ネットワーク・システムプログラミングとサイバーセキュリティを統合し、安全なエッジカメラ・FRS・VLM構築の基盤を形成。",
 
-  "footer.eyebrow": "実践的なシステムを共に",
-  "footer.title": "ビジョンやマルチモーダルAIを本番環境へ届けませんか？",
-  "footer.subtitle": "エッジ機器での安定FPS達成、HITL対応VLMパイプライン設計、低ハルシネーションRAG構築などお気軽にご相談ください。",
+  "footer.eyebrow": "お問い合わせ",
+  "footer.title": "コンピュータビジョン・AI開発のご相談",
+  "footer.subtitle": "リアルタイムエッジビジョン、マルチモーダルVLMパイプライン、本番RAGシステムの構築に対応しています。",
   "footer.copyEmail": "メールをコピー",
   "footer.emailBtn": "メールを送る",
   "footer.linkedinBtn": "LinkedIn",
@@ -406,7 +406,7 @@ window.PORTFOLIO_I18N.ja = {
   "footer.kaggleBtn": "Kaggle",
   "footer.hfBtn": "Hugging Face",
   "footer.mediumBtn": "Medium",
-  "footer.copyright": "© 2026 Akshay Kumar · 明快さと高速性を追求して設計。",
+  "footer.copyright": "© 2026 Akshay Kumar.",
   "footer.tagline": "Code. Vision. Scale.",
 
   "tag.securedVlm": "セキュアVLM",
