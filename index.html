@@ -1,1537 +1,1490 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akshay Kumar • Computer Vision & Machine Learning Engineer</title>
+  <title>Akshay Kumar • Computer Vision &amp; AI Engineer</title>
+  <meta name="description" content="Portfolio of Akshay Kumar — Computer Vision and AI/ML Engineer building production edge vision pipelines, multimodal VLM workflows, DeepStream analytics, and RAG systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Akshay Kumar • Computer Vision &amp; AI Engineer">
+  <meta property="og:description" content="Production real-time computer vision, multimodal VLM verification, DeepStream streaming, and hybrid GraphRAG engineering.">
+  <meta property="og:url" content="https://akshaysatyam2.github.io/akshaysatyam2/">
+  <meta property="og:image" content="https://akshaysatyam2.github.io/akshaysatyam2/media/images/app_screenshot.png">
+  <meta id="theme-color-meta" name="theme-color" content="#06090f">
+  <link rel="canonical" href="https://akshaysatyam2.github.io/akshaysatyam2/">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        var theme = (savedTheme === 'light' || savedTheme === 'dark')
+          ? savedTheme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        var metaTheme = document.getElementById('theme-color-meta');
+        if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f8fafc' : '#06090f');
+
+        var supported = ['en', 'hi', 'es', 'fr', 'de', 'pt', 'ja', 'zh', 'ko', 'ar'];
+        var params = new URLSearchParams(window.location.search);
+        var qLang = (params.get('lang') || '').toLowerCase().split('-')[0];
+        var sLang = localStorage.getItem('portfolio_lang');
+        var bLang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().split('-')[0];
+        var initLang = supported.indexOf(qLang) !== -1 ? qLang : (supported.indexOf(sLang) !== -1 ? sLang : (supported.indexOf(bLang) !== -1 ? bLang : 'en'));
+        document.documentElement.lang = initLang;
+        document.documentElement.dir = initLang === 'ar' ? 'rtl' : 'ltr';
+      } catch (_e) {}
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306090f'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%2300f0ff' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23f1f5f9'%3EAK%3C/text%3E%3C/svg%3E">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
   <!-- FontAwesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  
-  <style>
-    :root, [data-theme="dark"] {
-      --bg: #050505;
-      --bg-surface: #111111;
-      --bg-surface-hover: #1a1a1a;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --accent-cv: #00f0ff;      /* Cyan for CV */
-      --accent-ml: #b026ff;      /* Purple for ML */
-      --border-color: #262626;
-      --nav-bg: rgba(5, 5, 5, 0.85);
-      --particle-rgb: 255, 255, 255;
-      --font-body: 'Inter', sans-serif;
-      --font-heading: 'Outfit', sans-serif;
-      --font-mono: 'Fira Code', monospace;
-    }
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-surface-hover: #f1f5f9;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --accent-cv: #0284c7;      /* Sky Blue for CV in light mode */
-      --accent-ml: #7c3aed;      /* Deep Violet for ML in light mode */
-      --border-color: #e2e8f0;
-      --nav-bg: rgba(248, 250, 252, 0.85);
-      --particle-rgb: 15, 23, 42;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    /* Custom Cursor (visible on non-touch devices) */
-    @media (hover: hover) and (pointer: fine) {
-      body { cursor: none; }
-      .cursor {
-        position: fixed;
-        width: 24px;
-        height: 24px;
-        border: 2px solid var(--accent-cv);
-        border-radius: 50%;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-        z-index: 9999;
-        transition: width 0.2s, height 0.2s, border-color 0.2s, border-radius 0.2s;
-      }
-      
-      .cursor-dot {
-        position: fixed;
-        width: 4px;
-        height: 4px;
-        background-color: var(--accent-cv);
-        border-radius: 50%;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
-        z-index: 9999;
-      }
-
-      .cursor.hover-mode {
-        width: 40px;
-        height: 40px;
-        border-radius: 4px;
-        border: 2px dashed var(--accent-ml);
-        animation: scan 2s infinite linear;
-      }
-    }
-
-    @media (hover: none) or (pointer: coarse) {
-      .cursor, .cursor-dot { display: none !important; }
-    }
-    
-    @keyframes scan {
-      0% { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(90deg); }
-    }
-
-    /* Background Animation */
-    #bg-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      opacity: 0.35;
-    }
-
-    /* Layout */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    section {
-      padding: 90px 0;
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Typography */
-    h1, h2, h3, h4 {
-      font-family: var(--font-heading);
-      font-weight: 700;
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 5vw, 3rem);
-      margin-bottom: 3rem;
-      position: relative;
-      display: inline-block;
-    }
-    
-    .section-title::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -10px;
-      width: 40%;
-      height: 4px;
-      background: var(--accent-cv);
-      border-radius: 2px;
-    }
-
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      padding: 1.2rem 0;
-      background: var(--nav-bg);
-      backdrop-filter: blur(10px);
-      z-index: 100;
-      border-bottom: 1px solid var(--border-color);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .nav-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: var(--font-heading);
-      font-weight: 900;
-      font-size: 1.5rem;
-      letter-spacing: 2px;
-      color: var(--text-main);
-      text-decoration: none;
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent-cv);
-    }
-
-    .control-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 0.5rem 0.8rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: all 0.3s ease;
-    }
-
-    .control-btn:hover {
-      border-color: var(--accent-cv);
-      color: var(--accent-cv);
-      transform: translateY(-2px);
-    }
-
-    /* Hero */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      padding-top: 120px;
-      padding-bottom: 60px;
-    }
-
-    .hero-greeting {
-      font-family: var(--font-mono);
-      color: var(--accent-cv);
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-      display: block;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.8rem, 8vw, 5.5rem);
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      letter-spacing: -2px;
-    }
-
-    .typewriter-container {
-      font-size: clamp(1.4rem, 4vw, 2.3rem);
-      font-family: var(--font-heading);
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      min-height: 3rem;
-    }
-
-    .typewriter-text {
-      color: var(--accent-cv);
-      border-right: 2px solid var(--accent-cv);
-      padding-right: 5px;
-      animation: blink 0.75s step-end infinite;
-    }
-
-    @keyframes blink {
-      from, to { border-color: transparent }
-      50% { border-color: var(--accent-cv); }
-    }
-
-    .hero p {
-      max-width: 650px;
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      margin-bottom: 2.5rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.9rem 1.8rem;
-      background: transparent;
-      border: 1px solid var(--accent-cv);
-      color: var(--accent-cv);
-      font-family: var(--font-mono);
-      font-weight: 500;
-      text-decoration: none;
-      border-radius: 4px;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s;
-      z-index: 10;
-    }
-
-    .btn:hover {
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
-      background: rgba(0, 240, 255, 0.1);
-    }
-
-    .social-links {
-      display: flex;
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-      z-index: 10;
-    }
-
-    .social-links a {
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      transition: color 0.3s, transform 0.3s;
-    }
-
-    .social-links a:hover {
-      color: var(--accent-cv);
-      transform: translateY(-3px);
-    }
-
-    /* Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-
-    .skill-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      padding: 2.2rem;
-      border-radius: 8px;
-      transition: transform 0.3s, border-color 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .skill-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: var(--accent-cv);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
-
-    .skill-card.ml::before { background: var(--accent-ml); }
-
-    .skill-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent-cv);
-    }
-
-    .skill-card.ml:hover {
-      border-color: var(--accent-ml);
-    }
-    
-    .skill-card:hover::before {
-      transform: scaleX(1);
-    }
-
-    .skill-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1.5rem;
-      color: var(--text-main);
-    }
-    
-    .skill-card.cv .skill-icon { color: var(--accent-cv); }
-    .skill-card.ml .skill-icon { color: var(--accent-ml); }
-
-    .skill-card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 1rem;
-    }
-
-    .skill-card p {
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      font-size: 0.95rem;
-    }
-
-    /* Projects */
-    .projects-container {
-      display: flex;
-      flex-direction: column;
-      gap: 3.5rem;
-    }
-
-    .project-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    @media (min-width: 900px) {
-      .project-row {
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-      }
-      .project-row:nth-child(even) .project-content {
-        order: -1;
-      }
-    }
-
-    .project-visual {
-      position: relative;
-      border-radius: 8px;
-      overflow: hidden;
-      aspect-ratio: 16/9;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .project-visual video, .project-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    .project-visual::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(0,240,255,0.08);
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .project-row.ml .project-visual::after { background: rgba(176,38,255,0.08); }
-
-    .project-visual:hover::after { opacity: 1; }
-
-    .bounding-box {
-      position: absolute;
-      border: 2px solid var(--accent-cv);
-      top: 10%;
-      left: 10%;
-      width: 80%;
-      height: 80%;
-      opacity: 0;
-      transition: all 0.3s;
-      pointer-events: none;
-      z-index: 3;
-    }
-    
-    .project-visual:hover .bounding-box {
-      opacity: 1;
-      width: 60%;
-      height: 60%;
-      top: 20%;
-      left: 20%;
-    }
-
-    .project-content h3 {
-      font-size: 1.8rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .project-type {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      margin-bottom: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .project-row.cv .project-type { color: var(--accent-cv); }
-    .project-row.ml .project-type { color: var(--accent-ml); }
-
-    .project-desc {
-      background: var(--bg-surface);
-      padding: 1.3rem;
-      border-radius: 8px;
-      color: var(--text-muted);
-      margin-bottom: 1.2rem;
-      border: 1px solid var(--border-color);
-      position: relative;
-      z-index: 2;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 1.2rem;
-      margin-top: 1rem;
-      z-index: 10;
-      position: relative;
-    }
-    
-    .project-links a {
-      color: var(--text-main);
-      font-size: 1.25rem;
-      transition: color 0.3s;
-    }
-    
-    .project-row.cv .project-links a:hover { color: var(--accent-cv); }
-    .project-row.ml .project-links a:hover { color: var(--accent-ml); }
-
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      width: 100%;
-      height: 100%;
-      padding: 4px;
-    }
-    .media-grid img {
-      border-radius: 4px;
-    }
-
-    /* Experience Timeline */
-    .experience-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 3rem;
-      position: relative;
-      padding-left: 2rem;
-    }
-
-    .experience-timeline::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--accent-cv), var(--accent-ml));
-    }
-
-    .experience-entry {
-      position: relative;
-    }
-
-    .experience-entry::before {
-      content: '';
-      position: absolute;
-      left: -2rem;
-      top: 0.5rem;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-cv);
-      background: var(--bg);
-      transform: translateX(-5px);
-      transition: background-color 0.3s, border-color 0.3s;
-    }
-
-    .experience-entry:hover::before {
-      background: var(--accent-cv);
-    }
-
-    .experience-entry.ml-role::before {
-      border-color: var(--accent-ml);
-    }
-
-    .experience-entry.ml-role:hover::before {
-      background: var(--accent-ml);
-    }
-
-    .experience-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .experience-role {
-      font-family: var(--font-heading);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .experience-date {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent-cv);
-      white-space: nowrap;
-    }
-
-    .experience-entry.ml-role .experience-date {
-      color: var(--accent-ml);
-    }
-
-    .experience-org {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.2rem;
-    }
-
-    .experience-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .experience-bullets li {
-      position: relative;
-      padding-left: 1.5rem;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .experience-bullets li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: var(--accent-cv);
-      font-size: 1rem;
-    }
-
-    .experience-entry.ml-role .experience-bullets li::before {
-      color: var(--accent-ml);
-    }
-
-    @media (max-width: 640px) {
-      .experience-timeline {
-        padding-left: 1.5rem;
-      }
-      .experience-entry::before {
-        left: -1.5rem;
-      }
-      .experience-role {
-        font-size: 1.2rem;
-      }
-      .experience-header {
-        flex-direction: column;
-        gap: 0.2rem;
-      }
-    }
-
-    /* Skill Badges / Tags */
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-    .skill-tag {
-      background: var(--bg);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      transition: border-color 0.3s;
-    }
-    .skill-card:hover .skill-tag {
-      border-color: var(--border-color);
-    }
-
-    /* Education Card */
-    .education-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-left: 4px solid var(--accent-cv);
-      padding: 1.8rem;
-      border-radius: 8px;
-      transition: transform 0.3s, border-color 0.3s;
-    }
-    .education-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-cv);
-    }
-    .education-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-    .education-degree {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-    .education-year {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent-cv);
-    }
-    .education-inst {
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      margin-bottom: 0.5rem;
-    }
-    .education-grade {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent-ml);
-      font-weight: 600;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 3rem 0;
-      border-top: 1px solid var(--border-color);
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 640px) {
-      .nav-links { gap: 0.8rem; }
-      .nav-links a { font-size: 0.8rem; }
-      section { padding: 60px 0; }
-      .project-content h3 { font-size: 1.5rem; }
-    }
-  </style>
+  <!-- Portfolio Styles -->
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- Custom Cursor -->
-  <div class="cursor"></div>
-  <div class="cursor-dot"></div>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+  <!-- Subtle CV Reticle -->
+  <div class="cursor-reticle" aria-hidden="true"></div>
 
   <!-- Interactive Background Canvas -->
-  <canvas id="bg-canvas"></canvas>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <nav>
+  <!-- Sticky Navigation -->
+  <nav class="site-nav" data-i18n-aria="a11y.primaryNav">
     <div class="container nav-content">
-      <a href="#" class="logo">AKSHAY.</a>
+      <a href="#top" class="logo">AKSHAY<span>.</span></a>
+
       <div class="nav-controls">
         <div class="nav-links">
-          <a href="#expertise" class="hover-target" data-i18n="nav.expertise">Expertise</a>
-          <a href="#experience" class="hover-target" data-i18n="nav.experience">Experience</a>
-          <a href="#work" class="hover-target" data-i18n="nav.work">Work</a>
-          <a href="#education" class="hover-target" data-i18n="nav.education">Education</a>
+          <a href="#case-study" data-i18n="nav.caseStudy">Case Study</a>
+          <a href="#expertise" data-i18n="nav.expertise">Expertise</a>
+          <a href="#experience" data-i18n="nav.experience">Experience</a>
+          <a href="#work" data-i18n="nav.work">Projects</a>
+          <a href="#writing" data-i18n="nav.writing">Articles</a>
+          <a href="#education" data-i18n="nav.education">Education</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
         </div>
-        <!-- Language Switcher (i18n) -->
-        <button id="lang-toggle" class="control-btn hover-target" aria-label="Toggle language">
-          <i class="fas fa-globe"></i> <span id="current-lang">EN</span>
-        </button>
-        <!-- Dark / Light Theme Toggle -->
-        <button id="theme-toggle" class="control-btn hover-target" aria-label="Toggle theme">
-          <i class="fas fa-sun" id="theme-icon"></i>
-        </button>
+
+        <div class="nav-actions">
+          <!-- Multilingual Selector (10 Global IT Languages) -->
+          <div class="lang-switcher">
+            <button id="lang-toggle" class="control-btn hover-target" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="a11y.toggleLang">
+              <i class="fas fa-globe" aria-hidden="true"></i>
+              <span id="current-lang">EN</span>
+              <i class="fas fa-chevron-down" style="font-size: 0.7rem;" aria-hidden="true"></i>
+            </button>
+            <div id="lang-menu" class="lang-menu" role="listbox" data-i18n-aria="a11y.langMenu">
+              <button type="button" class="lang-option active" role="option" aria-selected="true" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="hi"><span>हिन्दी</span><span class="lang-code">HI</span></button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es"><span>Español</span><span class="lang-code">ES</span></button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="fr"><span>Français</span><span class="lang-code">FR</span></button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="de"><span>Deutsch</span><span class="lang-code">DE</span></button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="pt"><span>Português</span><span class="lang-code">PT</span></button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ja"><span>日本語</span><span class="lang-code">JA</span></button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="zh"><span>简体中文</span><span class="lang-code">ZH</span></button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ko"><span>한국어</span><span class="lang-code">KO</span></button>
+              <button type="button" class="lang-option" role="option" aria-selected="false" data-lang="ar"><span>العربية</span><span class="lang-code">AR</span></button>
+            </div>
+          </div>
+
+          <!-- Dark / Light Theme Toggle -->
+          <button id="theme-toggle" class="control-btn hover-target" type="button" data-i18n-aria="a11y.toggleTheme">
+            <i class="fas fa-sun" id="theme-icon" aria-hidden="true"></i>
+          </button>
+
+          <!-- Mobile / Tablet Menu Button -->
+          <button id="menu-toggle" class="control-btn menu-toggle-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="a11y.toggleMenu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
     </div>
   </nav>
 
-  <div class="container">
-    <section class="hero visible">
+  <!-- Mobile & Tablet Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" role="region" data-i18n-aria="a11y.mobileNav">
+    <a href="#case-study" data-i18n="nav.caseStudy">Case Study</a>
+    <a href="#expertise" data-i18n="nav.expertise">Expertise</a>
+    <a href="#experience" data-i18n="nav.experience">Experience</a>
+    <a href="#work" data-i18n="nav.work">Projects</a>
+    <a href="#writing" data-i18n="nav.writing">Articles</a>
+    <a href="#education" data-i18n="nav.education">Education</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </div>
+
+  <main id="main-content" class="container">
+
+    <!-- HERO SECTION -->
+    <section id="top" class="hero visible">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="hero.status">Computer Vision &amp; Production AI Engineer · Open to Impactful Engineering Work</span>
+      </div>
+
       <span class="hero-greeting" data-i18n="hero.greeting">Hi, I'm</span>
       <h1 data-i18n="hero.name">Akshay Kumar.</h1>
+
       <div class="typewriter-container">
-        <span data-i18n="hero.typePrefix">I build</span> <span class="typewriter-text" id="typewriter"></span>
+        <span data-i18n="hero.typePrefix">I engineer</span>
+        <span class="typewriter-text" id="typewriter">real-time edge vision pipelines.</span>
       </div>
-      <p data-i18n="hero.description">
-        Computer Vision Engineer with production experience deploying real-time detection, recognition, and tracking systems on client edge sites. Specialized in YOLO-family architectures, video analytics pipelines, and high-throughput streaming inference using DeepStream, Kafka, and MQTT.
+
+      <p class="hero-bio" data-i18n="hero.description">
+        I take computer vision and multimodal AI out of clean notebooks and make them hold up under real-world constraints—occlusion, harsh lighting, strict edge hardware budgets, and multi-camera video streams. From deploying &gt;99% accuracy PPE inspection and insurance claim adjudication pipelines to building native WebRTC segmentation and hybrid GraphRAG engines, I focus on systems people can actually rely on in production.
       </p>
-      <div>
-        <a href="#work" class="btn hover-target" data-i18n="hero.cta">See What I've Built</a>
+
+      <div class="hero-actions">
+        <a href="#case-study" class="btn btn-primary hover-target">
+          <i class="fas fa-car-burst" aria-hidden="true"></i>
+          <span data-i18n="hero.ctaPrimary">Read Insurance AI Case Study</span>
+        </a>
+        <a href="#work" class="btn btn-outline hover-target">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span data-i18n="hero.ctaSecondary">Explore Projects</span>
+        </a>
+        <button type="button" class="btn btn-ghost copy-email-btn hover-target">
+          <i class="fas fa-copy" aria-hidden="true"></i>
+          <span data-i18n="hero.copyEmail">Copy Email</span>
+        </button>
       </div>
+
       <div class="social-links">
-        <a href="https://github.com/akshaysatyam2" target="_blank" class="hover-target" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/akshaysatyam2/" target="_blank" class="hover-target" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="mailto:akshaysatyam2003@gmail.com" class="hover-target" aria-label="Email"><i class="fas fa-envelope"></i></a>
-        <a href="tel:+917488269891" class="hover-target" aria-label="Phone"><i class="fas fa-phone"></i></a>
+        <a href="https://github.com/akshaysatyam2" target="_blank" rel="noopener noreferrer" class="hover-target" data-i18n-aria="a11y.github" data-i18n-title="a11y.github"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/akshaysatyam2/" target="_blank" rel="noopener noreferrer" class="hover-target" data-i18n-aria="a11y.linkedin" data-i18n-title="a11y.linkedin"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+        <a href="https://www.kaggle.com/akshaysatyam2" target="_blank" rel="noopener noreferrer" class="hover-target" data-i18n-aria="a11y.kaggle" data-i18n-title="a11y.kaggle"><i class="fab fa-kaggle" aria-hidden="true"></i></a>
+        <a href="https://huggingface.co/akshaysatyam2" target="_blank" rel="noopener noreferrer" class="hover-target" data-i18n-aria="a11y.huggingface" data-i18n-title="a11y.huggingface"><i class="fas fa-face-smile" aria-hidden="true"></i></a>
+        <a href="https://medium.com/@akshaysatyam2/my-journey-building-a-diffusion-model-from-scratch-21dfe2fd98e5" target="_blank" rel="noopener noreferrer" class="hover-target" data-i18n-aria="a11y.medium" data-i18n-title="a11y.medium"><i class="fab fa-medium" aria-hidden="true"></i></a>
+        <a href="mailto:akshaysatyam2003@gmail.com" class="hover-target" data-i18n-aria="a11y.email" data-i18n-title="a11y.email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        <a href="tel:+917488269891" class="hover-target" data-i18n-aria="a11y.phone" data-i18n-title="a11y.phone"><i class="fas fa-phone" aria-hidden="true"></i></a>
+      </div>
+
+      <!-- Verified Production Metrics Strip -->
+      <div class="metrics-strip">
+        <div class="metric-card">
+          <div class="metric-val" data-i18n="metrics.m1Val">&gt;99%</div>
+          <div class="metric-label" data-i18n="metrics.m1Label">Edge PPE Accuracy</div>
+          <div class="metric-sub" data-i18n="metrics.m1Sub">YOLOv11n fine-tuned from 70% baseline (mAP50: 0.87)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" data-i18n="metrics.m2Val">72% / 65%</div>
+          <div class="metric-label" data-i18n="metrics.m2Label">Vehicle Seg &amp; Damage mAP@0.5</div>
+          <div class="metric-sub" data-i18n="metrics.m2Sub">Dual-stage YOLO26n-seg + YOLO26n claim inspection</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" data-i18n="metrics.m3Val">30–60 FPS</div>
+          <div class="metric-label" data-i18n="metrics.m3Label">Real-Time Inference</div>
+          <div class="metric-sub" data-i18n="metrics.m3Sub">ONNX Runtime (CUDA/OpenVINO), DeepStream &amp; decoupled threads</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" data-i18n="metrics.m4Val">75%</div>
+          <div class="metric-label" data-i18n="metrics.m4Label">Faster NLP Parsing</div>
+          <div class="metric-sub" data-i18n="metrics.m4Sub">Vector-embedding resume extraction &amp; hybrid RAG retrieval</div>
+        </div>
       </div>
     </section>
 
+    <!-- FEATURED CASE STUDY SECTION -->
+    <section id="case-study">
+      <div class="section-header">
+        <span class="section-eyebrow">
+          <i class="fas fa-shield-halved" aria-hidden="true"></i>
+          <span data-i18n="caseStudy.eyebrow">Featured Client Case Study</span>
+        </span>
+        <h2 class="section-title" data-i18n="caseStudy.title">Automated Vehicle Damage Assessment &amp; AI Insurance Claim Verification</h2>
+        <p class="section-subtitle" data-i18n="caseStudy.subtitle">
+          An end-to-end multimodal computer vision and human-in-the-loop adjudication platform built for real automotive insurance claims—combining dual-stage YOLO26 inspection, secured VLM reconciliation, and Gemini escalation.
+        </p>
+      </div>
+
+      <div class="case-study-shell">
+        <div class="case-meta-grid">
+          <div class="case-meta-box">
+            <span class="case-meta-label" data-i18n="caseStudy.metaRoleLabel">Role</span>
+            <div class="case-meta-value" data-i18n="caseStudy.metaRole">Freelance AI / Computer Vision Engineer (Client Contract)</div>
+          </div>
+          <div class="case-meta-box">
+            <span class="case-meta-label" data-i18n="caseStudy.metaDomainLabel">Domain</span>
+            <div class="case-meta-value" data-i18n="caseStudy.metaDomain">Automotive Insurance Tech · Computer Vision · Multimodal AI · HITL Automation</div>
+          </div>
+          <div class="case-meta-box">
+            <span class="case-meta-label" data-i18n="caseStudy.metaScopeLabel">Delivery &amp; Handover</span>
+            <div class="case-meta-value" data-i18n="caseStudy.metaScope">Validated 1-Model Production Pipeline + Paid Engineer Training &amp; Handover</div>
+          </div>
+        </div>
+
+        <div class="case-stack-row">
+          <span class="case-meta-label" data-i18n="caseStudy.metaStackLabel">Core Stack</span>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Ultralytics YOLO26n-seg</span>
+            <span class="skill-tag">YOLO26n</span>
+            <span class="skill-tag" data-i18n="tag.securedVlm">Secured VLM</span>
+            <span class="skill-tag">Google Gemini</span>
+            <span class="skill-tag">OpenCV</span>
+            <span class="skill-tag">Flask</span>
+            <span class="skill-tag">JSON API</span>
+            <span class="skill-tag" data-i18n="tag.pdfReport">PDF Report Generation</span>
+          </div>
+        </div>
+
+        <div class="case-overview">
+          <h3 data-i18n="caseStudy.overviewTitle">Engineering Problem &amp; Production Overview</h3>
+          <p data-i18n="caseStudy.overviewP1">
+            Manual insurance claim inspection is slow, inconsistent across adjusters, and vulnerable to ambiguous photos or mismatched incident narratives. I built an end-to-end computer vision and multimodal verification pipeline that transforms standardized walkaround media and claimant documents into structured, evidence-backed part-level claim decisions inside a Flask portal.
+          </p>
+          <p data-i18n="caseStudy.overviewP2">
+            Rather than relying on a single brittle detector, the system separates exterior part isolation from fine-grained damage localization, cross-checks detections with a secured Vision-Language Model (VLM), preserves human-in-the-loop (HITL) evaluations, and escalates ambiguous claims to Google Gemini for historical weather and multi-angle plausibility checks. After validating production performance on a primary target vehicle model, I completed a separate paid technical handover training the client's internal engineer to replicate and scale the workflow across additional vehicle types.
+          </p>
+        </div>
+
+        <h3 class="case-subheading"><i class="fas fa-chart-line" aria-hidden="true"></i> <span data-i18n="caseStudy.kpisTitle">Key Metrics &amp; Deliverables</span></h3>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val" data-i18n="caseStudy.kpi1Val">72%</div>
+            <div class="kpi-title" data-i18n="caseStudy.kpi1Title">Mask mAP@0.5 — Part Segmentation</div>
+            <div class="kpi-desc" data-i18n="caseStudy.kpi1Desc">YOLO26n-seg isolating individual exterior vehicle panels across walkaround frames and stills.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-i18n="caseStudy.kpi2Val">65%</div>
+            <div class="kpi-title" data-i18n="caseStudy.kpi2Title">mAP@0.5 — Damage Localization</div>
+            <div class="kpi-desc" data-i18n="caseStudy.kpi2Desc">YOLO26n + OpenCV detecting broken parts, structural breaks, dents, and surface deformation.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-i18n="caseStudy.kpi3Val">360° + 6–7</div>
+            <div class="kpi-title" data-i18n="caseStudy.kpi3Title">Standardized Media Protocol</div>
+            <div class="kpi-desc" data-i18n="caseStudy.kpi3Desc">1 clockwise 360° video (starting center) + 6–7 high-res stills + optional Additional Damage uploads.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-i18n="caseStudy.kpi4Val">JSON → PDF</div>
+            <div class="kpi-title" data-i18n="caseStudy.kpi4Title">Auditable Claim Reporting</div>
+            <div class="kpi-desc" data-i18n="caseStudy.kpi4Desc">Flask UI rendering structured Approved / Not Approved JSON verdicts and printable PDF reports.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-i18n="caseStudy.kpi5Val">1 → N Models</div>
+            <div class="kpi-title" data-i18n="caseStudy.kpi5Title">Paid Technical Handover</div>
+            <div class="kpi-desc" data-i18n="caseStudy.kpi5Desc">Production reference validated on 1 model + full training enabling the client team to scale.</div>
+          </div>
+        </div>
+
+        <!-- Interactive Architecture Pipeline -->
+        <div class="arch-flow-wrapper">
+          <div class="arch-flow-head">
+            <h3 class="case-subheading" style="margin-bottom: 0;"><i class="fas fa-diagram-project" aria-hidden="true"></i> <span data-i18n="caseStudy.flowTitle">End-to-End Architecture Flow</span></h3>
+            <span class="arch-hint" data-i18n="caseStudy.flowHint">Click any stage below to jump to its detailed engineering breakdown.</span>
+          </div>
+
+          <div class="arch-diagram">
+            <div class="arch-linear-row">
+              <button type="button" class="arch-node active" data-stage-target="cs-stage-1">
+                <span class="arch-tag" data-i18n="caseStudy.nodeA.tag">Ingress · Flask Portal</span>
+                <span class="arch-title" data-i18n="caseStudy.nodeA.title">Standardized Claim Capture</span>
+                <span class="arch-sub" data-i18n="caseStudy.nodeA.sub">360° Clockwise Video + 6–7 High-Res Stills + Incident Docs + Additional Damage</span>
+              </button>
+              <div class="arch-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+
+              <button type="button" class="arch-node" data-stage-target="cs-stage-2">
+                <span class="arch-tag" data-i18n="caseStudy.nodeB.tag">Stage 1 · 72% Mask mAP@0.5</span>
+                <span class="arch-title" data-i18n="caseStudy.nodeB.title">Part Instance Segmentation</span>
+                <span class="arch-sub" data-i18n="caseStudy.nodeB.sub">YOLO26n-seg isolates individual exterior vehicle panels</span>
+              </button>
+              <div class="arch-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+
+              <button type="button" class="arch-node" data-stage-target="cs-stage-3">
+                <span class="arch-tag" data-i18n="caseStudy.nodeC.tag">Stage 2 · 65% mAP@0.5</span>
+                <span class="arch-title" data-i18n="caseStudy.nodeC.title">Part-Level Damage Detection</span>
+                <span class="arch-sub" data-i18n="caseStudy.nodeC.sub">YOLO26n + OpenCV localizes breaks, dents &amp; deformations per part</span>
+              </button>
+              <div class="arch-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+
+              <button type="button" class="arch-node ml-node" data-stage-target="cs-stage-4">
+                <span class="arch-tag" data-i18n="caseStudy.nodeD.tag">Stage 3 · Multimodal Check</span>
+                <span class="arch-title" data-i18n="caseStudy.nodeD.title">Secured VLM Verification &amp; Reconciliation</span>
+                <span class="arch-sub" data-i18n="caseStudy.nodeD.sub">Filters false positives &amp; aligns physical evidence with incident narrative</span>
+              </button>
+            </div>
+
+            <div class="arch-connector-down" aria-hidden="true"><i class="fas fa-arrow-down"></i></div>
+
+            <div class="arch-decision-grid">
+              <div class="arch-branch-col">
+                <span class="branch-pill hitl" data-i18n="caseStudy.nodeH.tag">Human-in-the-Loop</span>
+                <button type="button" class="arch-node ml-node" data-stage-target="cs-stage-6">
+                  <span class="arch-title" data-i18n="caseStudy.nodeH.title">Initial Customer / Agent Evaluation</span>
+                  <span class="arch-sub" data-i18n="caseStudy.nodeH.sub">Baseline human inspection preserved &amp; cross-checked</span>
+                </button>
+              </div>
+
+              <div class="arch-branch-col">
+                <span class="branch-pill std" data-i18n="caseStudy.branchStd">Standard Claim</span>
+                <button type="button" class="arch-node ok-node" data-stage-target="cs-stage-5">
+                  <span class="arch-tag" data-i18n="caseStudy.nodeE.tag">Decision Gate</span>
+                  <span class="arch-title" data-i18n="caseStudy.nodeE.title">Confidence / Anomaly Threshold Check</span>
+                </button>
+              </div>
+
+              <div class="arch-branch-col">
+                <span class="branch-pill flagged" data-i18n="caseStudy.branchFlagged">Complex / Flagged Claim</span>
+                <button type="button" class="arch-node warn-node" data-stage-target="cs-stage-6">
+                  <span class="arch-tag" data-i18n="caseStudy.nodeG.tag">Stage 5 · Deep Escalation</span>
+                  <span class="arch-title" data-i18n="caseStudy.nodeG.title">Google Gemini Context &amp; Plausibility</span>
+                  <span class="arch-sub" data-i18n="caseStudy.nodeG.sub">Historical weather lookup at claimed date/time + multi-angle physical verification</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-connector-down" aria-hidden="true"><i class="fas fa-arrow-down"></i></div>
+
+            <div class="arch-output-row">
+              <button type="button" class="arch-node ml-node" data-stage-target="cs-stage-5">
+                <span class="arch-tag" data-i18n="caseStudy.nodeF.tag">Stage 4 · Adjudication</span>
+                <span class="arch-title" data-i18n="caseStudy.nodeF.title">Structured JSON Decisions</span>
+                <span class="arch-sub" data-i18n="caseStudy.nodeF.sub">Part-level Approved / Not Approved verdicts + explicit rationales</span>
+              </button>
+              <div class="arch-connector" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+              <button type="button" class="arch-node ok-node" data-stage-target="cs-stage-5">
+                <span class="arch-tag" data-i18n="caseStudy.nodeI.tag">Output · Delivery</span>
+                <span class="arch-title" data-i18n="caseStudy.nodeI.title">Flask Inspection Dashboard &amp; Printable PDF Report</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Stage Breakdown -->
+        <div class="breakdown-header">
+          <h3 class="case-subheading" style="margin-bottom: 0;"><i class="fas fa-list-check" aria-hidden="true"></i> <span data-i18n="caseStudy.breakdownTitle">Detailed 7-Stage System Breakdown</span></h3>
+          <button id="expand-all-stages" type="button" class="control-btn" aria-expanded="false">
+            <i class="fas fa-sliders" aria-hidden="true"></i>
+            <span class="expand-label" data-i18n="caseStudy.expandAll">Expand Technical Notes</span>
+          </button>
+        </div>
+
+        <div class="stages-grid">
+          <article id="cs-stage-1" class="stage-card">
+            <div class="stage-top">
+              <span class="stage-num" data-i18n="caseStudy.s1.num">01</span>
+              <span class="stage-badge" data-i18n="caseStudy.s1.badge">Flask · Capture Protocol</span>
+            </div>
+            <h4 data-i18n="caseStudy.s1.title">Standardized Media &amp; Claim Capture</h4>
+            <p class="stage-summary" data-i18n="caseStudy.s1.summary">Ingests a deterministic 360° clockwise walkaround video paired with 6–7 high-resolution stills, incident narratives, and optional Additional Damage uploads.</p>
+            <p class="stage-detail" data-i18n="caseStudy.s1.detail">Video compression often blurs hairline cracks and subtle panel creases. Requiring a standardized clockwise 360° video (starting from center) alongside 6–7 synchronized high-resolution stills guarantees continuous spatial coverage without sacrificing fine fracture detail.</p>
+            <button type="button" class="stage-toggle-btn" aria-expanded="false" data-i18n-aria="a11y.toggleStageDetail">
+              <span class="stage-toggle-label" data-i18n="caseStudy.stageShow">Technical Notes</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article id="cs-stage-2" class="stage-card">
+            <div class="stage-top">
+              <span class="stage-num" data-i18n="caseStudy.s2.num">02</span>
+              <span class="stage-badge" data-i18n="caseStudy.s2.badge">YOLO26n-seg · 72% Mask mAP@0.5</span>
+            </div>
+            <h4 data-i18n="caseStudy.s2.title">Stage 1 — Vehicle Part Instance Segmentation</h4>
+            <p class="stage-summary" data-i18n="caseStudy.s2.summary">Isolates and labels individual exterior vehicle components across walkaround video frames and high-resolution stills.</p>
+            <p class="stage-detail" data-i18n="caseStudy.s2.detail">Accurate adjudication starts with knowing exactly which panel is in view. Fine-tuning YOLO26n-seg produces pixel-level component masks across angles so downstream damage detections map cleanly onto distinct vehicle parts.</p>
+            <button type="button" class="stage-toggle-btn" aria-expanded="false" data-i18n-aria="a11y.toggleStageDetail">
+              <span class="stage-toggle-label" data-i18n="caseStudy.stageShow">Technical Notes</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article id="cs-stage-3" class="stage-card">
+            <div class="stage-top">
+              <span class="stage-num" data-i18n="caseStudy.s3.num">03</span>
+              <span class="stage-badge" data-i18n="caseStudy.s3.badge">YOLO26n + OpenCV · 65% mAP@0.5</span>
+            </div>
+            <h4 data-i18n="caseStudy.s3.title">Stage 2 — Part-Level Damage Detection</h4>
+            <p class="stage-summary" data-i18n="caseStudy.s3.summary">Inspects segmented component regions to localize broken parts, structural breaks, dents, and uneven or deformed surfaces mapped to each part.</p>
+            <p class="stage-detail" data-i18n="caseStudy.s3.detail">By constraining damage inference to segmented part masks and refining geometry with OpenCV, the pipeline distinguishes actionable structural breaks, missing/shattered components, and panel dents from benign surface reflections.</p>
+            <button type="button" class="stage-toggle-btn" aria-expanded="false" data-i18n-aria="a11y.toggleStageDetail">
+              <span class="stage-toggle-label" data-i18n="caseStudy.stageShow">Technical Notes</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article id="cs-stage-4" class="stage-card">
+            <div class="stage-top">
+              <span class="stage-num" data-i18n="caseStudy.s4.num">04</span>
+              <span class="stage-badge" data-i18n="caseStudy.s4.badge">Secured VLM · Cross-Modal</span>
+            </div>
+            <h4 data-i18n="caseStudy.s4.title">Stage 3 — Multimodal Verification &amp; Incident Mapping</h4>
+            <p class="stage-summary" data-i18n="caseStudy.s4.summary">Passes visual frames and raw YOLO detections through a secured Vision-Language Model to suppress false positives and reconcile damage against claim text.</p>
+            <p class="stage-detail" data-i18n="caseStudy.s4.detail">Lightweight detectors occasionally confuse water streaks, shadows, or stickers with damage. The secured VLM inspects visual evidence alongside raw outputs, filters false detections, and checks whether physical impacts match the incident narrative.</p>
+            <button type="button" class="stage-toggle-btn" aria-expanded="false" data-i18n-aria="a11y.toggleStageDetail">
+              <span class="stage-toggle-label" data-i18n="caseStudy.stageShow">Technical Notes</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article id="cs-stage-5" class="stage-card">
+            <div class="stage-top">
+              <span class="stage-num" data-i18n="caseStudy.s5.num">05</span>
+              <span class="stage-badge" data-i18n="caseStudy.s5.badge">JSON API · Flask · PDF</span>
+            </div>
+            <h4 data-i18n="caseStudy.s5.title">Stage 4 — Structured Adjudication &amp; Reporting</h4>
+            <p class="stage-summary" data-i18n="caseStudy.s5.summary">Generates a structured JSON payload containing part-by-part Approved or Not Approved verdicts and explicit rationales, rendered into a Flask UI and printable PDF report.</p>
+            <p class="stage-detail" data-i18n="caseStudy.s5.detail">Every inspected vehicle component receives an auditable disposition tied to its visual detections and narrative rationale, formatted cleanly for adjusters inside Flask and printable PDF reports.</p>
+            <button type="button" class="stage-toggle-btn" aria-expanded="false" data-i18n-aria="a11y.toggleStageDetail">
+              <span class="stage-toggle-label" data-i18n="caseStudy.stageShow">Technical Notes</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article id="cs-stage-6" class="stage-card">
+            <div class="stage-top">
+              <span class="stage-num" data-i18n="caseStudy.s6.num">06</span>
+              <span class="stage-badge" data-i18n="caseStudy.s6.badge">HITL · Google Gemini</span>
+            </div>
+            <h4 data-i18n="caseStudy.s6.title">Stage 5 — Human-in-the-Loop &amp; Deep Escalation</h4>
+            <p class="stage-summary" data-i18n="caseStudy.s6.summary">Preserves initial customer/agent evaluations and escalates flagged or low-confidence claims to Google Gemini for historical weather and multi-angle verification.</p>
+            <p class="stage-detail" data-i18n="caseStudy.s6.detail">Routine claims resolve cleanly without extra API overhead; borderline or anomalous claims escalate to Google Gemini for multi-angle consistency checks and historical weather lookup at the claimed date and time.</p>
+            <button type="button" class="stage-toggle-btn" aria-expanded="false" data-i18n-aria="a11y.toggleStageDetail">
+              <span class="stage-toggle-label" data-i18n="caseStudy.stageShow">Technical Notes</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </article>
+
+          <article id="cs-stage-7" class="stage-card">
+            <div class="stage-top">
+              <span class="stage-num" data-i18n="caseStudy.s7.num">07</span>
+              <span class="stage-badge" data-i18n="caseStudy.s7.badge">Knowledge Transfer · Scaling</span>
+            </div>
+            <h4 data-i18n="caseStudy.s7.title">Paid Technical Handover &amp; Multi-Model Scalability</h4>
+            <p class="stage-summary" data-i18n="caseStudy.s7.summary">Delivered a production-validated pipeline on the target vehicle model and trained the client's internal engineer end-to-end to scale across new vehicle types.</p>
+            <p class="stage-detail" data-i18n="caseStudy.s7.detail">Because exterior panel geometry differs significantly across vehicle makes and body styles, scaling requires repeatable dataset discipline. Under a separate paid engagement, I delivered complete documentation and hands-on training covering annotation, retraining, and replication.</p>
+            <button type="button" class="stage-toggle-btn" aria-expanded="false" data-i18n-aria="a11y.toggleStageDetail">
+              <span class="stage-toggle-label" data-i18n="caseStudy.stageShow">Technical Notes</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AREAS OF EXPERTISE -->
     <section id="expertise">
-      <h2 class="section-title" data-i18n="expertise.title">Areas of Expertise</h2>
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="expertise.title">Areas of Expertise</h2>
+        <p class="section-subtitle" data-i18n="expertise.subtitle">End-to-end engineering capabilities spanning edge perception, multimodal reasoning, and resilient production infrastructure.</p>
+      </div>
+
       <div class="skills-grid">
-        
         <div class="skill-card cv hover-target">
-          <i class="fas fa-eye skill-icon"></i>
-          <h3 data-i18n="expertise.cvTitle">Computer Vision & Video Analytics</h3>
+          <i class="fas fa-eye skill-icon" aria-hidden="true"></i>
+          <h3 data-i18n="expertise.cvTitle">Computer Vision &amp; Video Analytics</h3>
           <p data-i18n="expertise.cvDesc">
-            Specialized in real-time object detection, multi-object tracking, pose estimation, OCR, facial recognition (FRS), and video analytics pipelines for client edge sites.
+            Building real-time detection, instance segmentation, multi-object tracking, pose estimation, ANPR/OCR, and multi-camera Facial Recognition (FRS) tuned for messy lighting, occlusion, and live edge feeds.
           </p>
           <div class="skill-tags">
-            <span class="skill-tag">YOLOv8 / YOLOv11</span>
+            <span class="skill-tag">YOLO26 / YOLOv11 / v8</span>
             <span class="skill-tag">RT-DETR</span>
             <span class="skill-tag">OpenCV</span>
             <span class="skill-tag">MediaPipe</span>
-            <span class="skill-tag">MobileNet</span>
+            <span class="skill-tag">OSNet / Re-ID</span>
+            <span class="skill-tag">MobileNetV2</span>
+            <span class="skill-tag">EasyOCR / SORT</span>
           </div>
         </div>
-        
+
         <div class="skill-card ml hover-target">
-          <i class="fas fa-brain skill-icon"></i>
-          <h3 data-i18n="expertise.mlTitle">Deep Learning & LLMs / RAG</h3>
+          <i class="fas fa-brain skill-icon" aria-hidden="true"></i>
+          <h3 data-i18n="expertise.mlTitle">Multimodal AI, LLMs &amp; Hybrid RAG</h3>
           <p data-i18n="expertise.mlDesc">
-            Building multimodal RAG document engines, fine-tuning LLMs & GPT models, neural text summarization (seq2seq, attention), and custom PyTorch architectures.
+            Combining Vision-Language Models (VLMs), Gemini/Claude workflows, and local embedding/reranking stacks (Qdrant, FAISS, BM25, LongLLMLingua) for grounded, auditable reasoning without runaway token cost.
           </p>
           <div class="skill-tags">
             <span class="skill-tag">PyTorch</span>
             <span class="skill-tag">TensorFlow</span>
-            <span class="skill-tag">Qdrant</span>
-            <span class="skill-tag">BM25</span>
-            <span class="skill-tag">Cross-Encoders</span>
+            <span class="skill-tag">VLMs &amp; Gemini</span>
+            <span class="skill-tag">Claude (Bedrock)</span>
+            <span class="skill-tag">Qdrant / FAISS</span>
+            <span class="skill-tag" data-i18n="tag.bm25Rerankers">BM25 &amp; Rerankers</span>
+            <span class="skill-tag">LongLLMLingua</span>
           </div>
         </div>
 
         <div class="skill-card cv hover-target">
-          <i class="fas fa-video skill-icon"></i>
-          <h3 data-i18n="expertise.inferTitle">Streaming & Edge Inference</h3>
+          <i class="fas fa-video skill-icon" aria-hidden="true"></i>
+          <h3 data-i18n="expertise.inferTitle">Streaming &amp; Edge Inference</h3>
           <p data-i18n="expertise.inferDesc">
-            High-throughput streaming video inference with DeepStream, ONNX Runtime, WebRTC, multi-threaded stream ingestion, and process pooling for zero-latency edge AI.
+            Keeping frame rates locked at 30–60 FPS by decoupling capture threads from AI workers across NVIDIA DeepStream, ONNX Runtime (CUDA/OpenVINO/CPU), WebRTC/PyAV, and Python process pools.
           </p>
           <div class="skill-tags">
-            <span class="skill-tag">DeepStream</span>
+            <span class="skill-tag">NVIDIA DeepStream</span>
             <span class="skill-tag">ONNX Runtime</span>
-            <span class="skill-tag">Process Pooling</span>
-            <span class="skill-tag">Multi-threading</span>
+            <span class="skill-tag">CUDA / OpenVINO</span>
+            <span class="skill-tag">WebRTC / PyAV</span>
+            <span class="skill-tag" data-i18n="tag.processPooling">Process Pooling</span>
+            <span class="skill-tag" data-i18n="tag.multiThreading">Multi-threading</span>
           </div>
         </div>
 
         <div class="skill-card ml hover-target">
-          <i class="fas fa-server skill-icon"></i>
-          <h3 data-i18n="expertise.infraTitle">Deployment & Cloud Infrastructure</h3>
+          <i class="fas fa-server skill-icon" aria-hidden="true"></i>
+          <h3 data-i18n="expertise.infraTitle">Deployment, Cloud &amp; Data Systems</h3>
           <p data-i18n="expertise.infraDesc">
-            Architecting production telemetry microservices with Kafka, MQTT (HiveMQ), FastAPI, SQL/PostgreSQL, and containerized Docker deployments across AWS, Azure & GCP.
+            Shipping maintainable telemetry and API backbones with Kafka, MQTT (HiveMQ), FastAPI, Flask, PostgreSQL/SQLite, Docker, and cloud services across AWS, Azure, and GCP.
           </p>
           <div class="skill-tags">
+            <span class="skill-tag">Python / SQL / Java</span>
+            <span class="skill-tag">FastAPI / Flask</span>
             <span class="skill-tag">Docker</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Kafka</span>
-            <span class="skill-tag">MQTT</span>
-            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">Kafka / MQTT</span>
+            <span class="skill-tag">PostgreSQL / SQLite</span>
             <span class="skill-tag">AWS / Azure / GCP</span>
           </div>
         </div>
-
       </div>
     </section>
 
+    <!-- WORK EXPERIENCE -->
     <section id="experience">
-      <h2 class="section-title" data-i18n="experience.title">Work Experience</h2>
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="experience.title">Work Experience</h2>
+        <p class="section-subtitle" data-i18n="experience.subtitle">Production roles and client deliveries across edge vision, enterprise AI platforms, and applied ML research.</p>
+      </div>
+
+      <div id="exp-filter-bar" class="filter-bar" role="group" data-i18n-aria="a11y.expFilter">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" data-i18n="experience.filterAll">All Roles (5)</button>
+        <button type="button" class="filter-btn" data-filter="cv" aria-pressed="false" data-i18n="experience.filterCV">CV &amp; Edge Focus</button>
+        <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false" data-i18n="experience.filterML">Multimodal, GenAI &amp; Backend</button>
+      </div>
+
       <div class="experience-timeline">
 
-        <!-- Role 1: Independent AI/ML Engineer -->
-        <div class="experience-entry">
+        <!-- Role 1 -->
+        <article class="experience-entry" data-category="cv">
           <div class="experience-header">
-            <h3 class="experience-role" data-i18n="exp1.role">Independent AI/ML Engineer</h3>
+            <h3 class="experience-role" data-i18n="exp1.role">Freelance AI &amp; Computer Vision Engineer</h3>
             <span class="experience-date" data-i18n="exp1.date">Sep 2025 – Present</span>
           </div>
-          <p class="experience-org" data-i18n="exp1.org">Freelance & PupsN</p>
+          <div class="experience-subrow">
+            <span class="experience-org" data-i18n="exp1.org">Client Contracts &amp; PupsN · Remote</span>
+            <span class="experience-badge" data-i18n="exp1.badge">Client Delivery &amp; Edge AI</span>
+          </div>
+          <p class="experience-summary" data-i18n="exp1.summary">Delivering turnkey computer vision, multimodal verification, and document-automation systems from architecture design through client engineering handover.</p>
           <ul class="experience-bullets">
-            <li data-i18n="exp1.bullet1">Engineered PupsN Edge, a multi-stage real-time vision pipeline for pet detection, recognition, and pose classification with sub-second inference under edge deployment constraints.</li>
-            <li data-i18n="exp1.bullet2">Consulted on optimization of an existing real-time detection, tracking, and monitoring pipeline, improving robustness under occlusion and variable lighting conditions.</li>
-            <li data-i18n="exp1.bullet3">Built an automated receipt-processing MVP with multiple extraction fallback mechanisms for heterogeneous receipt formats.</li>
-            <li data-i18n="exp1.bullet4">Prepared and annotated image datasets for body-mark detection, supporting supervised computer-vision model development.</li>
+            <li>
+              <strong data-i18n="exp1.b1Lead">Automated Vehicle Damage &amp; Insurance Claim AI:</strong>
+              <span data-i18n="exp1.b1Text">Architected and delivered an end-to-end claim verification platform combining YOLO26n-seg part segmentation (72% Mask mAP@0.5), YOLO26n damage detection (65% mAP@0.5), secured VLM reconciliation, Gemini historical-weather escalation, and Flask JSON/PDF adjudication, plus a paid handover training the client's engineer.</span>
+              <a href="#case-study" class="inline-jump-link" data-i18n="experience.viewCaseStudy">Read Full Case Study →</a>
+            </li>
+            <li>
+              <strong data-i18n="exp1.b2Lead">PupsN Edge Vision Pipeline:</strong>
+              <span data-i18n="exp1.b2Text">Engineered a 4-stage pet detection, tracking, OSNet Re-ID, and MobileNetV2 pose-classification engine running decoupled 30 FPS WebSocket streams alongside a PostgreSQL-backed multi-agent platform.</span>
+            </li>
+            <li>
+              <strong data-i18n="exp1.b3Lead">Agentic Error-Diagnosis Assistant:</strong>
+              <span data-i18n="exp1.b3Text">Built an intelligent diagnostic assistant that interprets cryptic system error codes and grounds remediation steps directly in technical product documentation.</span>
+            </li>
+            <li>
+              <strong data-i18n="exp1.b4Lead">Automated Receipt-Processing MVP:</strong>
+              <span data-i18n="exp1.b4Text">Designed a multi-fallback extraction pipeline handling noisy, heterogeneous receipt layouts to maximize structured field recovery with clean Excel export.</span>
+            </li>
+            <li>
+              <strong data-i18n="exp1.b5Lead">Real-Time CV Optimization &amp; Body-Mark Datasets:</strong>
+              <span data-i18n="exp1.b5Text">Consulted on stabilizing an existing real-time detection, tracking, and monitoring pipeline under occlusion and shifting illumination, and curated/annotated datasets for supervised body-mark detection.</span>
+            </li>
           </ul>
-        </div>
+          <div class="skill-tags">
+            <span class="skill-tag">YOLO26n-seg / YOLO26n</span>
+            <span class="skill-tag">VLM &amp; Gemini</span>
+            <span class="skill-tag">ONNX Runtime</span>
+            <span class="skill-tag">OSNet / MobileNetV2</span>
+            <span class="skill-tag">Flask &amp; PostgreSQL</span>
+          </div>
+        </article>
 
-        <!-- Role 2: Computer Vision Engineer -->
-        <div class="experience-entry">
+        <!-- Role 2 -->
+        <article class="experience-entry" data-category="cv">
           <div class="experience-header">
-            <h3 class="experience-role" data-i18n="exp2.role">Computer Vision Engineer</h3>
+            <h3 class="experience-role" data-i18n="exp2.role">Computer Vision / Machine Learning Engineer</h3>
             <span class="experience-date" data-i18n="exp2.date">Jan 2025 – Aug 2025</span>
           </div>
-          <p class="experience-org" data-i18n="exp2.org">Loksun.AI, Bengaluru, KA</p>
+          <div class="experience-subrow">
+            <span class="experience-org" data-i18n="exp2.org">Loksun.AI · Bengaluru, KA</span>
+            <span class="experience-badge" data-i18n="exp2.badge">Production Edge &amp; GenAI</span>
+          </div>
+          <p class="experience-summary" data-i18n="exp2.summary">Owned production edge vision deployments and multi-agent GenAI systems across industrial safety, physical security, and the Octopi platform.</p>
           <ul class="experience-bullets">
-            <li data-i18n="exp2.bullet1">Deployed a real-time PPE detection system to client edge sites by fine-tuning YOLOv11n on a heavily augmented custom dataset, elevating accuracy from 70% to >99% in production (mAP50: 0.87).</li>
-            <li data-i18n="exp2.bullet2">Architected a multi-source Facial Recognition System (FRS) for physical security access control, achieving >90% True Positive Rate via optimized process pooling and multi-threaded video stream ingestion.</li>
-            <li data-i18n="exp2.bullet3">Built a real-time voice/text chatbot for mental health classification and binary classification of Facial Action Units (FAUs) for continuous user state inference on the Octopi platform.</li>
+            <li>
+              <strong data-i18n="exp2.b1Lead">Industrial PPE Detection System:</strong>
+              <span data-i18n="exp2.b1Text">Fine-tuned YOLOv11n on a heavily augmented custom safety dataset and deployed to client edge sites, lifting production accuracy from a 70% baseline to &gt;99% (mAP50: 0.87).</span>
+            </li>
+            <li>
+              <strong data-i18n="exp2.b2Lead">Multi-Source Facial Recognition System (FRS):</strong>
+              <span data-i18n="exp2.b2Text">Built physical security access control achieving &gt;90% True Positive Rate using process pooling and multi-threaded video ingestion, paired with a live web monitoring dashboard for real-time alerts and email notifications.</span>
+            </li>
+            <li>
+              <strong data-i18n="exp2.b3Lead">Octopi Platform &amp; GenAI Automation:</strong>
+              <span data-i18n="exp2.b3Text">Deployed an autonomous SEO content agent powered by Claude on AWS Bedrock, led specialized RAG and agent workflows (document processing, LinkedIn/email generation, and BolBil voice-to-invoice), and built a real-time mental health voice/text chatbot alongside continuous Facial Action Unit (FAU) binary classification.</span>
+            </li>
           </ul>
-        </div>
+          <div class="skill-tags">
+            <span class="skill-tag">YOLOv11n</span>
+            <span class="skill-tag" data-i18n="tag.frsProcessPooling">FRS &amp; Process Pooling</span>
+            <span class="skill-tag">Claude / AWS Bedrock</span>
+            <span class="skill-tag" data-i18n="tag.ragAgents">RAG Agents</span>
+            <span class="skill-tag" data-i18n="tag.fauClassification">FAU Classification</span>
+          </div>
+        </article>
 
-        <!-- Role 3: AI/ML Intern -->
-        <div class="experience-entry">
+        <!-- Role 3 -->
+        <article class="experience-entry" data-category="cv">
           <div class="experience-header">
             <h3 class="experience-role" data-i18n="exp3.role">AI/ML Intern</h3>
             <span class="experience-date" data-i18n="exp3.date">Oct 2023 – Feb 2024</span>
           </div>
-          <p class="experience-org" data-i18n="exp3.org">Techdome Solutions, Indore, MP</p>
+          <div class="experience-subrow">
+            <span class="experience-org" data-i18n="exp3.org">Techdome Solutions · Indore, MP</span>
+            <span class="experience-badge" data-i18n="exp3.badge">DeepStream &amp; Applied NLP</span>
+          </div>
+          <p class="experience-summary" data-i18n="exp3.summary">Built high-throughput edge video telemetry pipelines and internal NLP productivity tools spanning streaming vision and structured data querying.</p>
           <ul class="experience-bullets">
-            <li data-i18n="exp3.bullet1">Engineered a high-throughput AzureEdge video processing pipeline (Catalyst) using DeepStream and YOLOv8, handling simultaneous video feeds and sensor data streams with sub-second inference latency.</li>
-            <li data-i18n="exp3.bullet2">Integrated Kafka and MQTT (HiveMQ) message brokers for real-time telemetry streaming, backed by a FastAPI service layer and SQL data persistence.</li>
+            <li>
+              <strong data-i18n="exp3.b1Lead">Catalyst (AzureEdge Video Analytics):</strong>
+              <span data-i18n="exp3.b1Text">Engineered a streaming pipeline with NVIDIA DeepStream, YOLOv8, Kafka, MQTT (HiveMQ), FastAPI, and SQL delivering sub-second inference across concurrent video feeds and IoT sensor streams.</span>
+            </li>
+            <li>
+              <strong data-i18n="exp3.b2Lead">RAG Resume Processor:</strong>
+              <span data-i18n="exp3.b2Text">Created a vector-embedding NLP extraction pipeline that streamlined candidate parsing and improved processing efficiency by 75%.</span>
+            </li>
+            <li>
+              <strong data-i18n="exp3.b3Lead">ChatWithData (NL-to-SQL):</strong>
+              <span data-i18n="exp3.b3Text">Developed a natural-language-to-SQL assistant enabling stakeholders to query relational datasets conversationally and receive automated insights and visualizations.</span>
+            </li>
           </ul>
-        </div>
+          <div class="skill-tags">
+            <span class="skill-tag">NVIDIA DeepStream</span>
+            <span class="skill-tag">YOLOv8</span>
+            <span class="skill-tag">Kafka &amp; MQTT</span>
+            <span class="skill-tag">FastAPI &amp; SQL</span>
+            <span class="skill-tag" data-i18n="tag.vectorNlpNl2sql">Vector NLP &amp; NL2SQL</span>
+          </div>
+        </article>
 
-        <!-- Role 4: ML Research Intern -->
-        <div class="experience-entry ml-role">
+        <!-- Role 4 -->
+        <article class="experience-entry ml-role" data-category="ml">
           <div class="experience-header">
             <h3 class="experience-role" data-i18n="exp4.role">Machine Learning Research Intern</h3>
             <span class="experience-date" data-i18n="exp4.date">Aug 2023 – Sep 2023</span>
           </div>
-          <p class="experience-org" data-i18n="exp4.org">Suvidha Foundation</p>
+          <div class="experience-subrow">
+            <span class="experience-org" data-i18n="exp4.org">Suvidha Foundation · Remote</span>
+            <span class="experience-badge" data-i18n="exp4.badge">NLP Research</span>
+          </div>
+          <p class="experience-summary" data-i18n="exp4.summary">Explored neural abstractive summarization architectures from academic foundations to empirical evaluation.</p>
           <ul class="experience-bullets">
-            <li data-i18n="exp4.bullet1">Implemented neural text summarization using seq2seq, bidirectional LSTMs, attention, Pointer-Generator Networks, and coverage mechanisms on the CNN/DailyMail dataset.</li>
+            <li>
+              <strong data-i18n="exp4.b1Lead">Neural Text Summarization (CNN/DailyMail):</strong>
+              <span data-i18n="exp4.b1Text">Implemented sequence-to-sequence models with bidirectional LSTMs, Bahdanau-style attention, Pointer-Generator Networks, and coverage loss to reduce factual repetition and handle out-of-vocabulary entities.</span>
+            </li>
           </ul>
-        </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Seq2Seq</span>
+            <span class="skill-tag" data-i18n="tag.biLstmAttention">Bi-LSTM &amp; Attention</span>
+            <span class="skill-tag" data-i18n="tag.pointerGenerator">Pointer-Generator</span>
+            <span class="skill-tag">CNN/DailyMail</span>
+          </div>
+        </article>
 
-        <!-- Role 5: Assoc. Solution Developer -->
-        <div class="experience-entry ml-role">
+        <!-- Role 5 -->
+        <article class="experience-entry ml-role" data-category="ml">
           <div class="experience-header">
             <h3 class="experience-role" data-i18n="exp5.role">Assoc. Solution Developer</h3>
             <span class="experience-date" data-i18n="exp5.date">Aug 2022 – Jan 2023</span>
           </div>
-          <p class="experience-org" data-i18n="exp5.org">Quadwave Consulting, Pune, MH</p>
+          <div class="experience-subrow">
+            <span class="experience-org" data-i18n="exp5.org">Quadwave Consulting · Pune, MH</span>
+            <span class="experience-badge" data-i18n="exp5.badge">Backend Foundation</span>
+          </div>
+          <p class="experience-summary" data-i18n="exp5.summary">Built core software engineering discipline in enterprise backend services prior to specializing in computer vision and AI.</p>
           <ul class="experience-bullets">
-            <li data-i18n="exp5.bullet1">Developed backend services in Java and contributed to unit testing and module implementation.</li>
+            <li>
+              <strong data-i18n="exp5.b1Lead">Enterprise Java Services:</strong>
+              <span data-i18n="exp5.b1Text">Developed backend application modules in Java, collaborated on feature implementation, and wrote unit tests for reliable service delivery.</span>
+            </li>
           </ul>
-        </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag" data-i18n="tag.backendModules">Backend Modules</span>
+            <span class="skill-tag" data-i18n="tag.unitTesting">Unit Testing</span>
+          </div>
+        </article>
 
       </div>
     </section>
 
+    <!-- FEATURED PROJECTS (12 VERIFIED BUILDS) -->
     <section id="work">
-      <h2 class="section-title" style="margin-bottom: 1rem;" data-i18n="work.title">Featured Projects</h2>
-      <p style="color: var(--text-muted); margin-bottom: 4rem;" data-i18n="work.subtitle">Ranked selection of flagship systems and open-source models.</p>
-      
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="work.title">Featured Projects</h2>
+        <p class="section-subtitle" data-i18n="work.subtitle">Selected production-minded builds and deep-dive engineering projects—expand any card for architecture notes, trade-offs, and benchmarks.</p>
+      </div>
+
+      <div id="work-filter-bar" class="filter-bar" role="group" data-i18n-aria="a11y.workFilter">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" data-i18n="work.filterAll">All Projects (12)</button>
+        <button type="button" class="filter-btn" data-filter="cv" aria-pressed="false" data-i18n="work.filterCV">Computer Vision, 3D &amp; Edge (7)</button>
+        <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false" data-i18n="work.filterML">GenAI, RAG &amp; Agents (5)</button>
+      </div>
+
       <div class="projects-container">
-        
-        <!-- Ranked Project 1: SegStream (CV Flagship) -->
-        <div class="project-row cv">
+
+        <!-- 1. SegStream -->
+        <article class="project-row cv" data-category="cv">
           <div class="project-content">
-            <span class="project-type" data-i18n="p1.type">Computer Vision / Video Engineering</span>
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p1.type">Computer Vision · Real-Time Video Engineering</span>
+              <span class="project-metric-pill" data-i18n="p1.metric">30–60 FPS · &lt;15ms GPU · ~12MB ONNX</span>
+            </div>
             <h3 data-i18n="p1.title">SegStream: Native AI Green Screen</h3>
-            <div class="project-desc">
-              <p data-i18n="p1.desc">A lightweight, fully native alternative to OBS Studio that eliminates physical green screens. Built with WebRTC, YOLO26 Nano Segmentation, and ONNX Runtime (CUDA/OpenVINO) for 30-60 FPS real-time alpha compositing.</p>
+            <p class="project-desc" data-i18n="p1.desc">
+              A lightweight, native alternative to bloated broadcast tools when all you want is crisp webcam background removal over a screen recording. Browser WebRTC/WebSocket streams capture your screen and camera simultaneously, while an async Python backend runs YOLO26n-seg on ONNX Runtime and composites the alpha cutout live.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">WebRTC / PyAV</span>
+              <span class="skill-tag">YOLO26n-seg</span>
+              <span class="skill-tag">ONNX Runtime</span>
+              <span class="skill-tag">CUDA / OpenVINO</span>
+              <span class="skill-tag">RTSP</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/SegStream" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p1.dd1">Automatic Hardware Fallback: Detects CUDAExecutionProvider → OpenVINOExecutionProvider → CPUExecutionProvider at startup with zero manual setup.</li>
+                <li data-i18n="p1.dd2">Solved PyAV/WebRTC Audio-Video Sync: Replaced rigid OpenCV VideoWriter with a non-blocking ProxyVideoStreamTrack that duplicates fresh frames at 30 FPS PTS so sparse CPU inference never corrupts MP4 timing.</li>
+                <li data-i18n="p1.dd3">Dual Output Modes: Saves hardware-synced local MP4 recordings (with browser DynamicsCompressor audio) and optionally pushes live RTSP feeds via mediamtx.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/SegStream" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
             </div>
           </div>
-          <div class="project-visual hover-target">
+          <div class="project-visual contain-media hover-target">
             <div class="bounding-box"></div>
-            <video src="media/videos/SegStream-Demo_and_Walkthrough.webm" autoplay loop muted playsinline controls style="pointer-events: auto;"></video>
+            <video class="smart-video" src="media/videos/SegStream-Demo_and_Walkthrough.webm" preload="metadata" loop muted playsinline controls></video>
           </div>
-        </div>
+        </article>
 
-        <!-- Ranked Project 2: 3DCV (CV Flagship) -->
-        <div class="project-row cv">
+        <!-- 2. 3DCV -->
+        <article class="project-row cv" data-category="cv">
           <div class="project-content">
-            <span class="project-type" data-i18n="p2.type">3D Computer Vision</span>
-            <h3 data-i18n="p2.title">3D Deep Learning & Multi-View Geometry</h3>
-            <div class="project-desc">
-              <p data-i18n="p2.desc">A comprehensive 3D vision journey spanning epipolar geometry, PointNet from scratch, LiDAR point clouds, and a production-ready YOLO26 2D-to-3D projection pipeline for real-time 4K video depth tracking.</p>
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p2.type">3D Computer Vision · Multi-View Geometry</span>
+              <span class="project-metric-pill" data-i18n="p2.metric">SE(3) · PointNet · Open3D · YOLO26 4K</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/3DCV" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            <h3 data-i18n="p2.title">3D Deep Learning &amp; Multi-View Geometry</h3>
+            <p class="project-desc" data-i18n="p2.desc">
+              A first-principles 5-stage 3D vision engineering repository bridging linear algebra and real-time 4K inference. Rather than treating 3D libraries as black boxes, each stage implements the underlying geometry, neural architecture, or LiDAR pipeline cleanly—culminating in a modular YOLO26 2D-to-3D projection engine.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">PyTorch</span>
+              <span class="skill-tag">Open3D</span>
+              <span class="skill-tag">PointNet</span>
+              <span class="skill-tag" data-i18n="tag.epipolarGeometry">Epipolar Geometry</span>
+              <span class="skill-tag">YOLO26 ONNX</span>
+              <span class="skill-tag">OpenCV</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p2.dd1">Multi-View Foundations: SE(3) rigid transforms, pinhole intrinsic/extrinsic camera projection, and stereo epipolar geometry via 8-point SVD.</li>
+                <li data-i18n="p2.dd2">3D Data &amp; PyTorch PointNet: Explores point clouds, voxels, meshes, and SDFs before training a PyTorch PointNet classifier that highlights critical edge/corner max-pool points.</li>
+                <li data-i18n="p2.dd3">LiDAR &amp; 4K Depth Projection: Open3D voxel downsampling → RANSAC road segmentation → DBSCAN clustering (with NumPy/scikit-learn AVX fallback), plus ONNX (1,300,6) 2D-to-3D video tracking.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/3DCV" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
             </div>
           </div>
-          <div class="project-visual hover-target">
+          <div class="project-visual contain-media hover-target">
             <div class="bounding-box"></div>
-            <video src="media/videos/3dcv-output.mp4" autoplay loop muted playsinline controls style="pointer-events: auto;"></video>
+            <video class="smart-video" src="media/videos/3dcv-output.mp4" preload="metadata" loop muted playsinline controls></video>
           </div>
-        </div>
+        </article>
 
-        <!-- Ranked Project 3: Multimodal GraphRAG (ML Flagship) -->
-        <div class="project-row ml">
+        <!-- 3. Multimodal GraphRAG -->
+        <article class="project-row ml" data-category="ml">
           <div class="project-content">
-            <span class="project-type" data-i18n="p3.type">Machine Learning & GraphRAG</span>
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p3.type">Machine Learning · Hybrid Search &amp; Compression</span>
+              <span class="project-metric-pill" data-i18n="p3.metric">Qdrant + BM25 · RRF (k=60) · 1.5x–1.7x Compression</span>
+            </div>
             <h3 data-i18n="p3.title">Multimodal GraphRAG System</h3>
-            <div class="project-desc">
-              <p data-i18n="p3.desc">A production-grade Retrieval-Augmented Generation system combining dense/sparse hybrid search (Qdrant + BM25), adaptive document-scale chunking, hierarchical section breadcrumbs, knowledge graph expansion, and cross-encoder re-ranking.</p>
+            <p class="project-desc" data-i18n="p3.desc">
+              A production-oriented RAG platform engineered to answer deep questions from dense technical books, research papers, and resumes without drowning the prompt in front-matter noise or losing facts in the middle of long contexts.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Qdrant</span>
+              <span class="skill-tag">BM25 &amp; RRF</span>
+              <span class="skill-tag">SQLite / Neo4j</span>
+              <span class="skill-tag" data-i18n="tag.crossEncoder">Cross-Encoder</span>
+              <span class="skill-tag">LongLLMLingua</span>
+              <span class="skill-tag">Flask &amp; Celery</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/RAG" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p3.dd1">Hybrid Retrieval + Graph Expansion: Combines all-MiniLM-L6-v2 dense ANN vectors with BM25 sparse search in Qdrant via Reciprocal Rank Fusion, expands context across an SQLite/Neo4j entity graph, and re-ranks with ms-marco-MiniLM-L-6-v2.</li>
+                <li data-i18n="p3.dd2">Structure-Aware Ingestion: Classifies BODY vs TOC/INDEX pages to exclude index noise, adapts chunk size by document type (Books 1800c / Reports 1200c / Resumes 650c), and prepends hierarchical section breadcrumbs.</li>
+                <li data-i18n="p3.dd3">LongLLMLingua &amp; UX Polish: Compresses context by ~30–40% while reordering chunks to mitigate lost-in-the-middle effects, backed by query typo auto-correction and PyMuPDF + Tesseract OCR.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/RAG" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
             </div>
           </div>
-          <div class="project-visual hover-target">
+          <div class="project-visual contain-media hover-target">
             <div class="bounding-box"></div>
-            <img src="media/images/app_screenshot.png" alt="Multimodal GraphRAG UI Interface">
+            <img src="media/images/app_screenshot.png" alt="Multimodal GraphRAG UI Interface" data-i18n-alt="img.graphrag" loading="lazy">
           </div>
-        </div>
+        </article>
 
-        <!-- Ranked Project 4: PupsN Edge (CV / Edge AI) -->
-        <div class="project-row cv">
+        <!-- 4. PupsN Edge Vision Pipeline -->
+        <article class="project-row cv" data-category="cv">
           <div class="project-content">
-            <span class="project-type" data-i18n="p4.type">Computer Vision / Edge AI</span>
-            <h3 data-i18n="p4.title">PupsN Vision System</h3>
-            <div class="project-desc">
-              <p data-i18n="p4.desc">A smart, real-time pet monitoring system. Designed specifically to run complex behavioral analysis locally on low-power edge hardware without latency.</p>
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p4.type">Edge AI · Detection, Re-ID &amp; Pose</span>
+              <span class="project-metric-pill" data-i18n="p4.metric">30 FPS Stream · Sub-Second Inference · OSNet Re-ID</span>
             </div>
-            <div class="project-links">
-              <a href="#" class="hover-target" title="Private Repository"><i class="fas fa-lock"></i></a>
+            <h3 data-i18n="p4.title">PupsN Edge Vision Pipeline</h3>
+            <p class="project-desc" data-i18n="p4.desc">
+              A multi-stage edge vision pipeline for real-time pet detection, breed recognition, and pose classification—engineered to keep live camera streams silky-smooth at 30 FPS even when CPU-bound edge inference runs in the background.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">Ultralytics YOLO</span>
+              <span class="skill-tag">OSNet Re-ID</span>
+              <span class="skill-tag">MobileNetV2</span>
+              <span class="skill-tag">ONNX Runtime</span>
+              <span class="skill-tag">Socket.IO / SQLite</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p4.dd1">Decoupled Thread Architecture: stream_worker delivers non-blocking 30 FPS overlays via Socket.IO and HTML5 Canvas, while ai_worker runs YOLO26n → IoU tracking (15-frame occlusion memory) → OSNet → MobileNetV2.</li>
+                <li data-i18n="p4.dd2">Zero-Disk-Latency Re-ID: Loads 512-dimensional OSNet pet embeddings from SQLite into RAM as float32 NumPy arrays on boot and matches live pets via cosine similarity (&gt;= 0.65).</li>
+                <li data-i18n="p4.dd3">Edge Memory &amp; Analytics: Manual GC management, hardware capture queue polling, and SQLite behavior charts across Sit/Stand/Lie states.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/PupsN_Edge" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
             </div>
           </div>
-          <div class="project-visual hover-target">
+          <div class="project-visual contain-media portrait-video hover-target">
             <div class="bounding-box"></div>
-            <video src="media/videos/Final_Demo_PupsN_Edge.mp4" autoplay loop muted playsinline controls style="pointer-events: auto;"></video>
+            <video class="smart-video" src="media/videos/Final_Demo_PupsN_Edge.mp4" preload="metadata" loop muted playsinline controls></video>
           </div>
-        </div>
+        </article>
 
-        <!-- Ranked Project 5: Diffusion Model (GenAI) -->
-        <div class="project-row cv">
+        <!-- 5. PupsN: Agentic AI Platform -->
+        <article class="project-row ml" data-category="ml">
           <div class="project-content">
-            <span class="project-type" data-i18n="p5.type">Generative AI</span>
-            <h3 data-i18n="p5.title">Generative Diffusion Engine from Scratch</h3>
-            <div class="project-desc">
-              <p data-i18n="p5.desc">A PyTorch Denoising Diffusion Probabilistic Model (DDPM) built from scratch layer-by-layer to generate class-conditioned 32x32 images with custom noise scheduling.</p>
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p12.type">Agentic AI · Multi-Agent Platform</span>
+              <span class="project-metric-pill" data-i18n="p12.metric">Multi-Agent · PostgreSQL · Conversational Automation</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/diffusion-model" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            <h3 data-i18n="p12.title">PupsN: Agentic AI Platform</h3>
+            <p class="project-desc" data-i18n="p12.desc">
+              Production multi-agent platform built for conversational data processing, context-aware reminders and events, application management, and personalized email automation—backed by persistent PostgreSQL state.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag" data-i18n="tag.genaiAgents">GenAI Agents</span>
+              <span class="skill-tag">PostgreSQL</span>
+              <span class="skill-tag" data-i18n="tag.eventScheduling">Event Scheduling</span>
+              <span class="skill-tag" data-i18n="tag.emailAutomation">Email Automation</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p12.dd1">Specialized Agents: Coordinates dedicated agents for natural-language interaction parsing, dynamic scheduling/reminders from conversation history, and personalized email workflows.</li>
+                <li data-i18n="p12.dd2">Stateful Persistence: Uses PostgreSQL to maintain long-horizon user context, event logs, and application state across automated runs.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://www.pupsn.com/" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <span data-i18n="work.websiteLabel">Live Website</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
+            </div>
+          </div>
+          <div class="project-visual is-schematic hover-target">
+            <div class="bounding-box"></div>
+            <div class="viz-schematic">
+              <div class="viz-header">
+                <span data-i18n="p12.vizTitle">PupsN Multi-Agent Orchestration</span>
+                <span class="viz-dots"><span></span><span></span><span></span></span>
+              </div>
+              <div class="viz-steps">
+                <div class="viz-step" data-i18n="p12.vizAgent1">Conversational Data &amp; Context Extraction Agent</div>
+                <div class="viz-step" data-i18n="p12.vizAgent2">Dynamic Reminder &amp; Event Scheduling Agent</div>
+                <div class="viz-step" data-i18n="p12.vizAgent3">Personalized Email &amp; Application Workflow Agent</div>
+                <div class="viz-step" data-i18n="p12.vizDb">PostgreSQL Stateful Memory &amp; Audit Store</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Modular RAG Framework -->
+        <article class="project-row ml" data-category="ml">
+          <div class="project-content">
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p5.type">Open-Source NLP · Local Vector RAG</span>
+              <span class="project-metric-pill" data-i18n="p5.metric">6 File Formats · FAISS · Zero Paid APIs</span>
+            </div>
+            <h3 data-i18n="p5.title">Modular RAG Framework</h3>
+            <p class="project-desc" data-i18n="p5.desc">
+              An MIT-licensed open-source RAG toolkit built so developers can ingest mixed local documents and ask grounded questions with zero reliance on paid APIs. Combines multi-format parsing, FAISS indexing, cross-encoder reranking, and extractive/summarized answers via both CLI and Flask.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">FAISS</span>
+              <span class="skill-tag">MPNet / MiniLM</span>
+              <span class="skill-tag" data-i18n="tag.crossEncoder">Cross-Encoder</span>
+              <span class="skill-tag">RoBERTa / BART</span>
+              <span class="skill-tag">Flask &amp; CLI</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p5.dd1">Multi-Format Ingestion: Parses .pdf, .docx, .txt, .html, .json, and .xlsx/.xls documents simultaneously into unified searchable chunks.</li>
+                <li data-i18n="p5.dd2">Configurable Local Stack: Supports multi-qa-mpnet-base-dot-v1 or all-MiniLM-L6-v2 retrievers over FAISS CPU/GPU, refined with cross-encoder/ms-marco-MiniLM-L-12-v2.</li>
+                <li data-i18n="p5.dd3">Dual Execution Interfaces: Ships with standalone main.py CLI automation plus run.py Flask web UI powered by roberta-base-squad2 QA and bart-large-cnn summarization.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/rag-model-framework" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
+            </div>
+          </div>
+          <div class="project-visual is-schematic hover-target">
+            <div class="bounding-box"></div>
+            <div class="viz-schematic">
+              <div class="viz-header">
+                <span data-i18n="p5.vizTitle">Zero-API Local RAG Pipeline</span>
+                <span class="viz-dots"><span></span><span></span><span></span></span>
+              </div>
+              <div class="viz-steps">
+                <div class="viz-step" data-i18n="p5.vizStep1">Multi-Format Docs (.pdf .docx .json .xlsx)</div>
+                <div class="viz-step" data-i18n="p5.vizStep2">Chunking + Local Embeddings (MPNet / MiniLM)</div>
+                <div class="viz-step" data-i18n="p5.vizStep3">FAISS Vector Index + Cross-Encoder Rerank</div>
+                <div class="viz-step" data-i18n="p5.vizStep4">Grounded Answer (RoBERTa QA / BART) · Flask &amp; CLI</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Traffic Violation Detection System -->
+        <article class="project-row cv" data-category="cv">
+          <div class="project-content">
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p6.type">Computer Vision · Traffic &amp; ANPR</span>
+              <span class="project-metric-pill" data-i18n="p6.metric">YOLOv8 · SORT Tracking · EasyOCR (HSRP)</span>
+            </div>
+            <h3 data-i18n="p6.title">Traffic Violation Detection System</h3>
+            <p class="project-desc" data-i18n="p6.desc">
+              Real-time traffic video analytics pipeline engineered to monitor road streams, track vehicle trajectories across frames, flag spatial anomalies like wrong-way driving or illegal parking, and extract registration plate numbers automatically.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">YOLOv8</span>
+              <span class="skill-tag" data-i18n="tag.sortTracking">SORT Tracking</span>
+              <span class="skill-tag">EasyOCR</span>
+              <span class="skill-tag">ANPR / HSRP</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p6.dd1">Detection + Persistent Tracking: Combines YOLOv8 vehicle detection with SORT (Simple Online and Realtime Tracking) to maintain stable trajectory IDs across crowded scenes.</li>
+                <li data-i18n="p6.dd2">Anomaly Logic: Evaluates spatial movement vectors and dwell regions to surface wrong-way driving and stationary parking violations.</li>
+                <li data-i18n="p6.dd3">Multi-Standard Plate OCR: Localizes license plates with YOLOv8 and decodes text via EasyOCR across diverse regional layouts including Indian HSRP plates.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/Traffic-Monitoring" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
+            </div>
+          </div>
+          <div class="project-visual is-schematic hover-target">
+            <div class="bounding-box"></div>
+            <div class="viz-schematic">
+              <div class="viz-header">
+                <span data-i18n="p6.vizTitle">Live Traffic &amp; ANPR Telemetry</span>
+                <span class="viz-dots"><span></span><span></span><span></span></span>
+              </div>
+              <div class="viz-traffic-box">
+                <div class="viz-badge-row">
+                  <span class="viz-badge ok" data-i18n="p6.vizTag1">ID #14 · TRACKED</span>
+                  <span class="viz-badge alert" data-i18n="p6.vizTag2">VIOLATION: WRONG-WAY</span>
+                </div>
+                <div class="viz-plate" data-i18n="p6.vizPlate">ANPR READ: JH-01-XX-4821 (HSRP)</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Generative Diffusion Engine from Scratch -->
+        <article class="project-row ml" data-category="ml">
+          <div class="project-content">
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p7.type">Generative AI · Deep Learning Math</span>
+              <span class="project-metric-pill" data-i18n="p7.metric">6.59M Params · 1000-Step DDPM · Pure PyTorch</span>
+            </div>
+            <h3 data-i18n="p7.title">Generative Diffusion Engine from Scratch</h3>
+            <p class="project-desc" data-i18n="p7.desc">
+              A Denoising Diffusion Probabilistic Model coded layer-by-layer in raw PyTorch without HuggingFace Diffusers or pre-trained weights—built to master the exact math behind modern image generation through a custom time- and class-conditioned U-Net.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">PyTorch</span>
+              <span class="skill-tag">DDPM</span>
+              <span class="skill-tag" data-i18n="tag.customUnet">Custom U-Net</span>
+              <span class="skill-tag">GroupNorm</span>
+              <span class="skill-tag">MNIST</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p7.dd1">Noise Prediction Over 1-Shot MSE: Solved initial blurry average outputs by predicting injected Gaussian noise across a 1000-step linear schedule (β from 1e-4 to 0.02).</li>
+                <li data-i18n="p7.dd2">Fixed Rainbow Static &amp; BatchNorm Collapse: Re-centered images from [0,1] to [-1,1] to match N(0,1) noise variance and replaced BatchNorm2d with GroupNorm(8) across noisy states.</li>
+                <li data-i18n="p7.dd3">Compact Conditional U-Net: Combines 256-d sinusoidal time embeddings with 256-d digit class embeddings (0–9) projected into a 512-channel bottleneck.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/diffusion-model" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <a href="https://medium.com/@akshaysatyam2/my-journey-building-a-diffusion-model-from-scratch-21dfe2fd98e5" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-medium" aria-hidden="true"></i>
+                <span data-i18n="work.articleLabel">Read Article</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
             </div>
           </div>
           <div class="project-visual hover-target">
             <div class="bounding-box"></div>
             <div class="media-grid">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download.png" alt="Digit">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(1).png" alt="Digit">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(2).png" alt="Digit">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(3).png" alt="Digit">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(4).png" alt="Digit">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(5).png" alt="Digit">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(6).png" alt="Digit">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(7).png" alt="Digit">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(8).png" alt="Digit">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download.png" alt="Generated digit sample 1" data-i18n-alt="img.mnist1" loading="lazy">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(1).png" alt="Generated digit sample 2" data-i18n-alt="img.mnist2" loading="lazy">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(2).png" alt="Generated digit sample 3" data-i18n-alt="img.mnist3" loading="lazy">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(3).png" alt="Generated digit sample 4" data-i18n-alt="img.mnist4" loading="lazy">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(4).png" alt="Generated digit sample 5" data-i18n-alt="img.mnist5" loading="lazy">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(5).png" alt="Generated digit sample 6" data-i18n-alt="img.mnist6" loading="lazy">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(6).png" alt="Generated digit sample 7" data-i18n-alt="img.mnist7" loading="lazy">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(7).png" alt="Generated digit sample 8" data-i18n-alt="img.mnist8" loading="lazy">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/diffusion-model/main/images/mnist/download%20(8).png" alt="Generated digit sample 9" data-i18n-alt="img.mnist9" loading="lazy">
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Ranked Project 6: ChatWithMe (NLP / GenAI) -->
-        <div class="project-row ml">
+        <!-- 9. TrackDrones -->
+        <article class="project-row cv" data-category="cv">
           <div class="project-content">
-            <span class="project-type" data-i18n="p6.type">Generative AI / NLP</span>
-            <h3 data-i18n="p6.title">ChatWithMe Conversational AI</h3>
-            <div class="project-desc">
-              <p data-i18n="p6.desc">A conversational AI application powered by a fine-tuned GPT-2 model to clone personal chatting styles, paired with an interactive Streamlit web interface.</p>
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p8.type">Computer Vision · Aerial Surveillance</span>
+              <span class="project-metric-pill" data-i18n="p8.metric">YOLO vs SSD · Classification &amp; Localization</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/ChatWithMe" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            <h3 data-i18n="p8.title">Real-Time Drone Tracking System</h3>
+            <p class="project-desc" data-i18n="p8.desc">
+              Comparative aerial object detection and classification benchmarks built across YOLO and Single Shot MultiBox Detector (SSD) architectures—tackling tiny object scales, sky glare, and cluttered backgrounds in field tracking scenarios.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">YOLO</span>
+              <span class="skill-tag">SSD</span>
+              <span class="skill-tag" data-i18n="tag.multiObjectTracking">Multi-Object Tracking</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p8.dd1">Multi-Stage Benchmarks: Evaluates both drone classification and localization trade-offs across SSD and YOLO training runs with validation batch diagnostics.</li>
+                <li data-i18n="p8.dd2">Scale Robustness: Tuned anchor scales and confidence filtering for small, fast-moving low-altitude aerial targets.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/TrackDrones" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
             </div>
           </div>
-          <div class="project-visual hover-target">
+          <div class="project-visual contain-media hover-target">
             <div class="bounding-box"></div>
-            <i class="fas fa-robot" style="font-size: 4rem; color: var(--accent-ml);"></i>
+            <img src="https://raw.githubusercontent.com/akshaysatyam2/TrackDrones/master/Task%203/val_batch0_pred.jpg" alt="Drone Tracking Validation Predictions" data-i18n-alt="img.drones" loading="lazy">
           </div>
-        </div>
+        </article>
 
-        <!-- Ranked Project 7: Drone Tracking (CV) -->
-        <div class="project-row cv">
+        <!-- 10. QRReader -->
+        <article class="project-row cv" data-category="cv">
           <div class="project-content">
-            <span class="project-type" data-i18n="p7.type">Computer Vision</span>
-            <h3 data-i18n="p7.title">Real-Time Drone Tracking System</h3>
-            <div class="project-desc">
-              <p data-i18n="p7.desc">High-accuracy object detection and tracking pipelines using YOLO and SSD architectures tailored for low-altitude drone tracking in complex field environments.</p>
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p9.type">Computer Vision · Classical + Fallback</span>
+              <span class="project-metric-pill" data-i18n="p9.metric">~0.3s/img · 4-Stage Fallback · ArUco Constrained</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/TrackDrones" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            <h3 data-i18n="p9.title">Robust QR Code Detection Pipeline</h3>
+            <p class="project-desc" data-i18n="p9.desc">
+              OpenCV's built-in QR decoder often fails silently on rotated, uneven-lighting, or low-contrast real-world images. I engineered an explicit 4-stage geometric and contrast-enhanced pipeline matching industrial scanner reliability.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">OpenCV</span>
+              <span class="skill-tag">pyzbar / ZBar</span>
+              <span class="skill-tag">CLAHE</span>
+              <span class="skill-tag">ArUco</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p9.dd1">Explicit Escalation Ladder: OpenCV detectAndDecodeMulti → multi-scale retries → ROI CLAHE contrast boost &amp; scaling → ZBar (pyzbar) final decoding authority.</li>
+                <li data-i18n="p9.dd2">ArUco ROI Constraining: Optionally uses ArUco fiducial marker IDs to narrow search space and suppress background clutter.</li>
+                <li data-i18n="p9.dd3">Diagnostic Suite: Includes 10 standalone preprocessing transforms (image_processor.py) and clear green/red polygon canvas overlays.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/QRReader" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <a href="https://akshaysatyam2.medium.com/10-image-processing-techniques-for-computer-vision-d3df124b803c" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-medium" aria-hidden="true"></i>
+                <span data-i18n="work.articleLabel">Read Article</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
             </div>
           </div>
-          <div class="project-visual hover-target">
+          <div class="project-visual contain-media hover-target">
             <div class="bounding-box"></div>
-            <img src="https://raw.githubusercontent.com/akshaysatyam2/TrackDrones/master/Task%203/val_batch0_pred.jpg" alt="Drone Tracking">
+            <div class="media-grid two-col">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/QRReader/master/Outputs/Picture_1_result.jpg" alt="QR Code Detection Output 1" data-i18n-alt="img.qr1" loading="lazy">
+              <img src="https://raw.githubusercontent.com/akshaysatyam2/QRReader/master/Outputs/Picture_2_result.jpg" alt="QR Code Detection Output 2" data-i18n-alt="img.qr2" loading="lazy">
+            </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Ranked Project 8: QR Code Reader (CV) -->
-        <div class="project-row cv">
+        <!-- 11. ChatWithMe -->
+        <article class="project-row ml" data-category="ml">
           <div class="project-content">
-            <span class="project-type" data-i18n="p8.type">Computer Vision</span>
-            <h3 data-i18n="p8.title">Robust QR Code Detection</h3>
-            <div class="project-desc">
-              <p data-i18n="p8.desc">An OpenCV detection and decoding pipeline engineered to reliably handle noisy, rotated, distorted, or low-contrast real-world QR images.</p>
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p10.type">Generative AI · Conversational NLP</span>
+              <span class="project-metric-pill" data-i18n="p10.metric">Fine-Tuned GPT-2 · Streamlit Chat UI</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/QRReader" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            <h3 data-i18n="p10.title">ChatWithMe Conversational AI</h3>
+            <p class="project-desc" data-i18n="p10.desc">
+              A personal style-cloning conversational AI built by fine-tuning GPT-2 on custom chat transcripts and wrapping the inference loop inside an interactive Streamlit chat interface for low-friction testing.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">GPT-2</span>
+              <span class="skill-tag">Transformers</span>
+              <span class="skill-tag">Streamlit</span>
+              <span class="skill-tag">Python</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p10.dd1">Domain Style Adaptation: Tokenized and fine-tuned GPT-2 weights to capture personal phrasing cadence, tone, and conversational flow.</li>
+                <li data-i18n="p10.dd2">Interactive Frontend: Lightweight Streamlit UI managing turn history and sampling parameters for responsive dialogue.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/ChatWithMe" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
             </div>
           </div>
-          <div class="project-visual hover-target">
+          <div class="project-visual is-schematic hover-target">
             <div class="bounding-box"></div>
-            <div class="media-grid" style="grid-template-columns: 1fr 1fr;">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/QRReader/master/Outputs/Picture_1_result.jpg" alt="QR Output 1">
-              <img src="https://raw.githubusercontent.com/akshaysatyam2/QRReader/master/Outputs/Picture_2_result.jpg" alt="QR Output 2">
+            <div class="viz-schematic">
+              <div class="viz-header">
+                <span data-i18n="p10.vizTitle">Fine-Tuned GPT-2 Dialogue Stream</span>
+                <span class="viz-dots"><span></span><span></span><span></span></span>
+              </div>
+              <div class="viz-chat">
+                <div class="viz-bubble user" data-i18n="p10.vizUser">Hey! Are we still shipping the ONNX export tonight?</div>
+                <div class="viz-bubble bot" data-i18n="p10.vizBot">Yep, already quantized the weights—just verifying FPS on CPU fallback before pushing.</div>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Ranked Project 9: AI Proctoring (CV / Pose) -->
-        <div class="project-row cv">
+        <!-- 12. AI Proctoring System -->
+        <article class="project-row cv" data-category="cv">
           <div class="project-content">
-            <span class="project-type" data-i18n="p9.type">Computer Vision / Pose Estimation</span>
-            <h3 data-i18n="p9.title">AI Proctoring System</h3>
-            <div class="project-desc">
-              <p data-i18n="p9.desc">A surveillance system leveraging YOLO object detection and MediaPipe pose estimation to track gaze, head orientation, and suspicious behavior for automated exam monitoring.</p>
+            <div class="project-top-meta">
+              <span class="project-type" data-i18n="p11.type">Computer Vision · Pose &amp; Gaze Analytics</span>
+              <span class="project-metric-pill" data-i18n="p11.metric">YOLOv8 + MediaPipe + ResNet · 5-Way Gaze · JSON</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/akshaysatyam2/Test-Cheating-Detection" target="_blank" class="hover-target" title="View Repository"><i class="fab fa-github"></i></a>
+            <h3 data-i18n="p11.title">AI Proctoring System</h3>
+            <p class="project-desc" data-i18n="p11.desc">
+              Automated online exam integrity monitor combining eye-gaze estimation, 5-direction head-pose classification, and unauthorized communication device detection with structured JSON audit telemetry.
+            </p>
+            <div class="skill-tags">
+              <span class="skill-tag">YOLOv8</span>
+              <span class="skill-tag">MediaPipe</span>
+              <span class="skill-tag">ResNet</span>
+              <span class="skill-tag">OpenCV</span>
+              <span class="skill-tag" data-i18n="tag.jsonTelemetry">JSON Telemetry</span>
+            </div>
+            <div class="project-deep-dive">
+              <ul>
+                <li data-i18n="p11.dd1">Dual-Model Fusion: YOLOv8 counts people in frame and flags communication devices (phones/laptops/remotes) while MediaPipe landmarks and ResNet features estimate 5-way head orientation.</li>
+                <li data-i18n="p11.dd2">Structured JSON Telemetry: Emits clean machine-readable JSON events (people_count, direction-looking, communication_device_present) alongside annotated visual frames.</li>
+              </ul>
+            </div>
+            <div class="project-actions-row">
+              <a href="https://github.com/akshaysatyam2/Test-Cheating-Detection" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span data-i18n="work.repoLabel">GitHub Repo</span>
+              </a>
+              <button type="button" class="project-btn deep-dive-toggle hover-target" aria-expanded="false">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+                <span class="toggle-label" data-i18n="work.deepDiveShow">Engineering Deep Dive</span>
+              </button>
             </div>
           </div>
-          <div class="project-visual hover-target">
+          <div class="project-visual is-schematic hover-target">
             <div class="bounding-box"></div>
-            <i class="fas fa-user-shield" style="font-size: 4rem; color: var(--accent-cv);"></i>
+            <div class="viz-schematic">
+              <div class="viz-header">
+                <span data-i18n="p11.vizTitle">Structured Telemetry Output</span>
+                <span class="viz-badge alert" data-i18n="p11.vizHead">Head Orientation: RIGHT · Device Flagged</span>
+              </div>
+              <pre class="viz-json">{
+  <span class="k">"people_count"</span>: 1,
+  <span class="k">"direction-looking"</span>: <span class="v">"right"</span>,
+  <span class="k">"communication_device_present"</span>: <span class="v">true</span>
+}</pre>
+            </div>
           </div>
-        </div>
+        </article>
 
       </div>
     </section>
 
+    <!-- TECHNICAL WRITING & COMMUNITY PROFILES -->
+    <section id="writing">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="writing.title">Technical Writing &amp; Community</h2>
+        <p class="section-subtitle" data-i18n="writing.subtitle">Engineering breakdowns, published datasets, and open-source AI community contributions.</p>
+      </div>
+
+      <div class="articles-grid">
+        <article class="article-card">
+          <div>
+            <span class="article-tag" data-i18n="writing.a1.tag">Medium · Deep Learning · DDPM</span>
+            <h3 data-i18n="writing.a1.title">My Journey: Building a Diffusion Model from Scratch</h3>
+            <div class="article-meta" data-i18n="writing.a1.meta">PyTorch · V1.0–V3.0 Iterations · Sinusoidal U-Net</div>
+            <p data-i18n="writing.a1.desc">
+              Deep dive into implementing DDPM from scratch across V1.0–V3.0 iterations—covering sinusoidal U-Net embeddings, resolution traps, [-1, 1] normalization clashes, and BatchNorm troubleshooting.
+            </p>
+          </div>
+          <div>
+            <a href="https://medium.com/@akshaysatyam2/my-journey-building-a-diffusion-model-from-scratch-21dfe2fd98e5" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+              <i class="fab fa-medium" aria-hidden="true"></i>
+              <span data-i18n="writing.readBtn">Read on Medium</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <span class="article-tag" data-i18n="writing.a2.tag">Medium · Computer Vision · OpenCV</span>
+            <h3 data-i18n="writing.a2.title">10 Image Processing Techniques for Computer Vision</h3>
+            <div class="article-meta" data-i18n="writing.a2.meta">OpenCV · CLAHE · Motion Blur &amp; Illumination · QRReader</div>
+            <p data-i18n="writing.a2.desc">
+              Practical preprocessing guide for rescuing camera frames under varying illumination, noise, shadows, and motion blur—linked directly with the open-source QRReader pipeline.
+            </p>
+          </div>
+          <div>
+            <a href="https://akshaysatyam2.medium.com/10-image-processing-techniques-for-computer-vision-d3df124b803c" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+              <i class="fab fa-medium" aria-hidden="true"></i>
+              <span data-i18n="writing.readBtn">Read on Medium</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <span class="article-tag" data-i18n="writing.c1.tag">Kaggle · Datasets &amp; Notebooks</span>
+            <h3 data-i18n="writing.c1.title">Kaggle Community Profile (@akshaysatyam2)</h3>
+            <div class="article-meta" data-i18n="writing.c1.meta">Published Datasets &amp; Applied ML Notebooks</div>
+            <p data-i18n="writing.c1.desc">
+              Published computer vision and data engineering artifacts including the human-animal dataset and Forage Cognizant simulation notebooks.
+            </p>
+          </div>
+          <div>
+            <a href="https://www.kaggle.com/akshaysatyam2" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+              <i class="fab fa-kaggle" aria-hidden="true"></i>
+              <span data-i18n="writing.c1.btn">View Kaggle</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <span class="article-tag" data-i18n="writing.c2.tag">Hugging Face · 3D &amp; Generative AI</span>
+            <h3 data-i18n="writing.c2.title">Hugging Face Profile (@akshaysatyam2)</h3>
+            <div class="article-meta" data-i18n="writing.c2.meta">Community Snippets &amp; 3D Generative Pipelines</div>
+            <p data-i18n="writing.c2.desc">
+              Open community code contributions and practical usage snippets for 3D generative pipelines including tencent/Hunyuan3D-2.
+            </p>
+          </div>
+          <div>
+            <a href="https://huggingface.co/akshaysatyam2" target="_blank" rel="noopener noreferrer" class="project-btn hover-target">
+              <i class="fas fa-face-smile" aria-hidden="true"></i>
+              <span data-i18n="writing.c2.btn">View Hugging Face</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
     <section id="education">
-      <h2 class="section-title" data-i18n="edu.title">Education</h2>
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="edu.title">Education</h2>
+      </div>
       <div class="education-card hover-target">
         <div class="education-header">
-          <h3 class="education-degree" data-i18n="edu.degree">Bachelor in Computer Application & Cyber Security (BCACS)</h3>
+          <h3 class="education-degree" data-i18n="edu.degree">Bachelor in Computer Application &amp; Cyber Security (BCACS)</h3>
           <span class="education-year" data-i18n="edu.year">2020 – 2023</span>
         </div>
-        <p class="education-inst" data-i18n="edu.inst">Jharkhand Raksha Shakti University, Ranchi, JH</p>
-        <p class="education-grade" data-i18n="edu.grade">CGPA: 8.41</p>
+        <p class="education-inst" data-i18n="edu.inst">Jharkhand Raksha Shakti University · Ranchi, JH</p>
+        <span class="education-grade" data-i18n="edu.grade">CGPA: 8.41 / 10</span>
+        <p class="education-desc" data-i18n="edu.desc">
+          Combined core computer science, networking, and systems programming with cybersecurity fundamentals—forming a security-aware mindset for deploying edge cameras, physical access FRS systems, and secured VLM workflows.
+        </p>
       </div>
     </section>
-  </div>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-panel">
+        <span class="section-eyebrow" data-i18n="footer.eyebrow">Let's Build Something Real</span>
+        <h2 data-i18n="footer.title">Looking to ship production vision or multimodal AI?</h2>
+        <p data-i18n="footer.subtitle">
+          Whether it's squeezing reliable FPS out of edge hardware, architecting a human-in-the-loop VLM pipeline, or scaling RAG without hallucinations—let's talk.
+        </p>
+        <div class="contact-actions">
+          <button type="button" class="btn btn-primary copy-email-btn hover-target">
+            <i class="fas fa-copy" aria-hidden="true"></i>
+            <span data-i18n="footer.copyEmail">Copy Email</span>
+          </button>
+          <a href="mailto:akshaysatyam2003@gmail.com" class="btn btn-outline hover-target">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <span data-i18n="footer.emailBtn">Email Me</span>
+          </a>
+          <a href="https://www.linkedin.com/in/akshaysatyam2/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost hover-target">
+            <i class="fab fa-linkedin" aria-hidden="true"></i>
+            <span data-i18n="footer.linkedinBtn">LinkedIn</span>
+          </a>
+          <a href="https://github.com/akshaysatyam2" target="_blank" rel="noopener noreferrer" class="btn btn-ghost hover-target">
+            <i class="fab fa-github" aria-hidden="true"></i>
+            <span data-i18n="footer.githubBtn">GitHub</span>
+          </a>
+          <a href="https://www.kaggle.com/akshaysatyam2" target="_blank" rel="noopener noreferrer" class="btn btn-ghost hover-target">
+            <i class="fab fa-kaggle" aria-hidden="true"></i>
+            <span data-i18n="footer.kaggleBtn">Kaggle</span>
+          </a>
+          <a href="https://huggingface.co/akshaysatyam2" target="_blank" rel="noopener noreferrer" class="btn btn-ghost hover-target">
+            <i class="fas fa-face-smile" aria-hidden="true"></i>
+            <span data-i18n="footer.hfBtn">Hugging Face</span>
+          </a>
+          <a href="https://medium.com/@akshaysatyam2/my-journey-building-a-diffusion-model-from-scratch-21dfe2fd98e5" target="_blank" rel="noopener noreferrer" class="btn btn-ghost hover-target">
+            <i class="fab fa-medium" aria-hidden="true"></i>
+            <span data-i18n="footer.mediumBtn">Medium</span>
+          </a>
+          <a href="tel:+917488269891" class="btn btn-ghost hover-target">
+            <i class="fas fa-phone" aria-hidden="true"></i>
+            <span data-i18n="footer.phoneBtn">+91 7488269891</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <footer>
-    <div class="container">
-      <p data-i18n="footer.text">Let's build something amazing together.</p>
-      <div style="margin-top: 1rem;">
-        <a href="mailto:akshaysatyam2003@gmail.com" style="color: var(--accent-cv); text-decoration: none; position: relative; z-index: 10;" data-i18n="footer.contact">Get in touch &rarr;</a>
-      </div>
+    <div class="container footer-bottom">
+      <span data-i18n="footer.copyright">© 2026 Akshay Kumar · Engineered for clarity &amp; speed.</span>
+      <span data-i18n="footer.tagline">Code. Vision. Scale.</span>
     </div>
   </footer>
 
-  <script>
-    const translations = {
-      en: {
-        "nav.expertise": "Expertise",
-        "nav.experience": "Experience",
-        "nav.work": "Work",
-        "nav.education": "Education",
-        "hero.greeting": "Hi, I'm",
-        "hero.name": "Akshay Kumar.",
-        "hero.typePrefix": "I build",
-        "hero.phrases": [
-          "real-time vision pipelines.",
-          "edge AI & FRS systems.",
-          "DeepStream & RAG solutions."
-        ],
-        "hero.description": "Computer Vision Engineer with production experience deploying real-time detection, recognition, and tracking systems on client edge sites. Specialized in YOLO-family architectures, video analytics pipelines, and high-throughput streaming inference using DeepStream, Kafka, and MQTT.",
-        "hero.cta": "See What I've Built",
-        "expertise.title": "Areas of Expertise",
-        "expertise.cvTitle": "Computer Vision & Video Analytics",
-        "expertise.cvDesc": "Specialized in real-time object detection, multi-object tracking, pose estimation, OCR, facial recognition (FRS), and video analytics pipelines for client edge sites.",
-        "expertise.mlTitle": "Deep Learning & LLMs / RAG",
-        "expertise.mlDesc": "Building multimodal RAG document engines, fine-tuning LLMs & GPT models, neural text summarization (seq2seq, attention), and custom PyTorch architectures.",
-        "expertise.inferTitle": "Streaming & Edge Inference",
-        "expertise.inferDesc": "High-throughput streaming video inference with DeepStream, ONNX Runtime, WebRTC, multi-threaded stream ingestion, and process pooling for zero-latency edge AI.",
-        "expertise.infraTitle": "Deployment & Cloud Infrastructure",
-        "expertise.infraDesc": "Architecting production telemetry microservices with Kafka, MQTT (HiveMQ), FastAPI, SQL/PostgreSQL, and containerized Docker deployments across AWS, Azure & GCP.",
-        "work.title": "Featured Projects",
-        "work.subtitle": "Ranked selection of flagship systems and open-source models.",
-        "p1.type": "Computer Vision / Video Engineering",
-        "p1.title": "SegStream: Native AI Green Screen",
-        "p1.desc": "A lightweight, fully native alternative to OBS Studio that eliminates physical green screens. Built with WebRTC, YOLO26 Nano Segmentation, and ONNX Runtime (CUDA/OpenVINO) for 30-60 FPS real-time alpha compositing.",
-        "p2.type": "3D Computer Vision",
-        "p2.title": "3D Deep Learning & Multi-View Geometry",
-        "p2.desc": "A comprehensive 3D vision journey spanning epipolar geometry, PointNet from scratch, LiDAR point clouds, and a production-ready YOLO26 2D-to-3D projection pipeline for real-time 4K video depth tracking.",
-        "p3.type": "Machine Learning & GraphRAG",
-        "p3.title": "Multimodal GraphRAG System",
-        "p3.desc": "A production-grade Retrieval-Augmented Generation system combining dense/sparse hybrid search (Qdrant + BM25), adaptive document-scale chunking, hierarchical section breadcrumbs, knowledge graph expansion, and cross-encoder re-ranking.",
-        "p4.type": "Computer Vision / Edge AI",
-        "p4.title": "PupsN Vision System",
-        "p4.desc": "A smart, real-time pet monitoring system. Designed specifically to run complex behavioral analysis locally on low-power edge hardware without latency.",
-        "p5.type": "Generative AI",
-        "p5.title": "Generative Diffusion Engine from Scratch",
-        "p5.desc": "A PyTorch Denoising Diffusion Probabilistic Model (DDPM) built from scratch layer-by-layer to generate class-conditioned 32x32 images with custom noise scheduling.",
-        "p6.type": "Generative AI / NLP",
-        "p6.title": "ChatWithMe Conversational AI",
-        "p6.desc": "A conversational AI application powered by a fine-tuned GPT-2 model to clone personal chatting styles, paired with an interactive Streamlit web interface.",
-        "p7.type": "Computer Vision",
-        "p7.title": "Real-Time Drone Tracking System",
-        "p7.desc": "High-accuracy object detection and tracking pipelines using YOLO and SSD architectures tailored for low-altitude drone tracking in complex field environments.",
-        "p8.type": "Computer Vision",
-        "p8.title": "Robust QR Code Detection",
-        "p8.desc": "An OpenCV detection and decoding pipeline engineered to reliably handle noisy, rotated, distorted, or low-contrast real-world QR images.",
-        "p9.type": "Computer Vision / Pose Estimation",
-        "p9.title": "AI Proctoring System",
-        "p9.desc": "A surveillance system leveraging YOLO object detection and MediaPipe pose estimation to track gaze, head orientation, and suspicious behavior for automated exam monitoring.",
-        "experience.title": "Work Experience",
-        "exp1.role": "Independent AI/ML Engineer",
-        "exp1.date": "Sep 2025 – Present",
-        "exp1.org": "Freelance & PupsN",
-        "exp1.bullet1": "Engineered PupsN Edge, a multi-stage real-time vision pipeline for pet detection, recognition, and pose classification with sub-second inference under edge deployment constraints.",
-        "exp1.bullet2": "Consulted on optimization of an existing real-time detection, tracking, and monitoring pipeline, improving robustness under occlusion and variable lighting conditions.",
-        "exp1.bullet3": "Built an automated receipt-processing MVP with multiple extraction fallback mechanisms for heterogeneous receipt formats.",
-        "exp1.bullet4": "Prepared and annotated image datasets for body-mark detection, supporting supervised computer-vision model development.",
-        "exp2.role": "Computer Vision Engineer",
-        "exp2.date": "Jan 2025 – Aug 2025",
-        "exp2.org": "Loksun.AI, Bengaluru, KA",
-        "exp2.bullet1": "Deployed a real-time PPE detection system to client edge sites by fine-tuning YOLOv11n on a heavily augmented custom dataset, elevating accuracy from 70% to >99% in production (mAP50: 0.87).",
-        "exp2.bullet2": "Architected a multi-source Facial Recognition System (FRS) for physical security access control, achieving >90% True Positive Rate via optimized process pooling and multi-threaded video stream ingestion.",
-        "exp2.bullet3": "Built a real-time voice/text chatbot for mental health classification and binary classification of Facial Action Units (FAUs) for continuous user state inference on the Octopi platform.",
-        "exp3.role": "AI/ML Intern",
-        "exp3.date": "Oct 2023 – Feb 2024",
-        "exp3.org": "Techdome Solutions, Indore, MP",
-        "exp3.bullet1": "Engineered a high-throughput AzureEdge video processing pipeline (Catalyst) using DeepStream and YOLOv8, handling simultaneous video feeds and sensor data streams with sub-second inference latency.",
-        "exp3.bullet2": "Integrated Kafka and MQTT (HiveMQ) message brokers for real-time telemetry streaming, backed by a FastAPI service layer and SQL data persistence.",
-        "exp4.role": "Machine Learning Research Intern",
-        "exp4.date": "Aug 2023 – Sep 2023",
-        "exp4.org": "Suvidha Foundation",
-        "exp4.bullet1": "Implemented neural text summarization using seq2seq, bidirectional LSTMs, attention, Pointer-Generator Networks, and coverage mechanisms on the CNN/DailyMail dataset.",
-        "exp5.role": "Assoc. Solution Developer",
-        "exp5.date": "Aug 2022 – Jan 2023",
-        "exp5.org": "Quadwave Consulting, Pune, MH",
-        "exp5.bullet1": "Developed backend services in Java and contributed to unit testing and module implementation.",
-        "edu.title": "Education",
-        "edu.degree": "Bachelor in Computer Application & Cyber Security (BCACS)",
-        "edu.year": "2020 – 2023",
-        "edu.inst": "Jharkhand Raksha Shakti University, Ranchi, JH",
-        "edu.grade": "CGPA: 8.41",
-        "footer.text": "Let's build something amazing together.",
-        "footer.contact": "Get in touch →"
-      },
-      hi: {
-        "nav.expertise": "विशेषज्ञता",
-        "nav.experience": "अनुभव",
-        "nav.work": "परियोजनाएं",
-        "nav.education": "शिक्षा",
-        "hero.greeting": "नमस्ते, मैं हूँ",
-        "hero.name": "अक्षय कुमार।",
-        "hero.typePrefix": "मैं बनाता हूँ",
-        "hero.phrases": [
-          "रीयल-टाइम विज़न पाइपलाइन।",
-          "एज AI और FRS सिस्टम।",
-          "DeepStream और RAG समाधान।"
-        ],
-        "hero.description": "क्लाइंट एज साइटों पर रीयल-टाइम डिटेक्शन, रिकग्निशन और ट्रैकिंग सिस्टम तैनात करने के प्रोडक्शन अनुभव के साथ कंप्यूटर विज़न इंजीनियर। YOLO आर्किटेक्चर, वीडियो एनालिटिक्स पाइपलाइन और DeepStream, Kafka, MQTT का उपयोग करके हाई-थ्रूपुट स्ट्रीमिंग इन्फरेंस में विशेषज्ञ।",
-        "hero.cta": "मेरी परियोजनाएं देखें",
-        "expertise.title": "प्रमुख विशेषज्ञता",
-        "expertise.cvTitle": "कंप्यूटर विज़न और वीडियो एनालिटिक्स",
-        "expertise.cvDesc": "क्लाइंट एज साइटों के लिए रीयल-टाइम ऑब्जेक्ट डिटेक्शन, मल्टी-ऑब्जेक्ट ट्रैकिंग, पोज़ एस्टिमेशन, OCR, फेस रिकग्निशन (FRS) और वीडियो एनालिटिक्स में विशेष।",
-        "expertise.mlTitle": "डीप लर्निंग और LLMs / RAG",
-        "expertise.mlDesc": "मल्टीमॉडल RAG डॉक्यूमेंट इंजन, LLMs और GPT मॉडल फाइन-ट्यूनिंग, न्यूरल टेक्स्ट समराइज़ेशन (seq2seq, अटेंशन) और कस्टम PyTorch आर्किटेक्चर।",
-        "expertise.inferTitle": "स्ट्रीमिंग और एज इन्फरेंस",
-        "expertise.inferDesc": "DeepStream, ONNX Runtime, WebRTC, मल्टी-थ्रेडेड स्ट्रीम और प्रोसेस पुलिंग के साथ शून्य-विलंबता एज AI के लिए हाई-थ्रूपुट वीडियो इन्फरेंस।",
-        "expertise.infraTitle": "डिप्लॉयमेंट और क्लाउड इन्फ्रास्ट्रक्चर",
-        "expertise.infraDesc": "Kafka, MQTT (HiveMQ), FastAPI, SQL/PostgreSQL और AWS, Azure, GCP पर Docker कंटेनर डिप्लॉयमेंट के साथ प्रोडक्शन माइक्रोसर्विसेज।",
-        "work.title": "प्रमुख परियोजनाएं",
-        "work.subtitle": "फ्लैगशिप सिस्टम और ओपन-सोर्स मॉडल का रैंक-आधारित चयन।",
-        "p1.type": "कंप्यूटर विज़न / वीडियो इंजीनियरिंग",
-        "p1.title": "SegStream: AI ग्रीन स्क्रीन",
-        "p1.desc": "OBS का हल्का और आधुनिक विकल्प जो बिना ग्रीन स्क्रीन के WebRTC, YOLO26 💡 और ONNX रनटाइम से 30-60 FPS पर कम्पोज़िटिंग करता है।",
-        "p2.type": "3D कंप्यूटर विज़न",
-        "p2.title": "3D डीप लर्निंग और मल्टी-व्यू ज्योमेट्री",
-        "p2.desc": "एपिपोलर ज्योमेट्री, PointNet, LiDAR पॉइंट क्लाउड और YOLO26 से 2D को 3D में प्रोजेक्ट करने की रीयल-टाइम 4K वीडियो ट्रैकिंग पाइपलाइन।",
-        "p3.type": "मशीन लर्निंग और ग्राफ RAG",
-        "p3.title": "मल्टीमॉडल ग्राफ RAG सिस्टम",
-        "p3.desc": "प्रोडक्शन-ग्रेड RAG सिस्टम जो डेंस/स्पार्स हाइब्रिड सर्च (Qdrant + BM25), अडैप्टिव चंकिंग, सेक्शन ब्रेडक्रंब्स, नॉलेज ग्राफ एक्सपैंशन और क्रॉस-एनकोडर रीरैंकिंग को जोड़ता है।",
-        "p4.type": "कंप्यूटर विज़न / एज AI",
-        "p4.title": "PupsN विज़न सिस्टम",
-        "p4.desc": "पालतू जानवरों की रीयल-टाइम निगरानी प्रणाली जो कम शक्ति वाले एज डिवाइस पर स्थानीय रूप से काम करती है।",
-        "p5.type": "जेनरेटिव AI",
-        "p5.title": "डिफ्यूज़न इंजन फ्रॉम स्क्रैच",
-        "p5.desc": "PyTorch में शुरू से बनाया गया DDPM मॉडल जो MNIST डिजिट्स जनरेट करने के लिए गणितीय समीकरणों को लागू करता है।",
-        "p6.type": "जेनरेटिव AI / NLP",
-        "p6.title": "ChatWithMe कन्वर्सेशनल AI",
-        "p6.desc": "GPT-2 मॉडल को फाइन-ट्यून करके बनाया गया संवादात्मक AI एप्लिकेशन जो व्यक्तिगत स्टाइल में चैट करता है।",
-        "p7.type": "कंप्यूटर विज़न",
-        "p7.title": "रीयल-टाइम ड्रोन ट्रैकिंग",
-        "p7.desc": "YOLO और SSD आधारित ऑब्जेक्ट डिटेक्शन पाइपलाइन जो ड्रोन को रीयल-टाइम में ट्रैक करती है।",
-        "p8.type": "कंप्यूटर विज़न",
-        "p8.title": "क्यूआर कोड डिटेक्शन",
-        "p8.desc": "OpenCV आधारित क्यूआर कोड पहचान पाइपलाइन जो रोटेटेड और लो-कॉन्ट्रास्ट इमेज को आसानी से डिकोड करती है।",
-        "p9.type": "कंप्यूटर विज़न / पोज़ एस्टिमेशन",
-        "p9.title": "AI प्रॉक्टरिंग सिस्टम",
-        "p9.desc": "YOLO और MediaPipe की मदद से परीक्षा के दौरान संदिग्ध गतिविधियों की स्वचालित निगरानी करने वाला सिस्टम।",
-        "experience.title": "कार्य अनुभव",
-        "exp1.role": "स्वतंत्र AI/ML इंजीनियर",
-        "exp1.date": "सितम्बर 2025 – वर्तमान",
-        "exp1.org": "फ्रीलांस और PupsN",
-        "exp1.bullet1": "PupsN Edge को इंजीनियर किया, जो सब-सेकंड इन्फरेंस के साथ पेट डिटेक्शन, रिकग्निशन और पोज़ वर्गीकरण के लिए एक रीयल-टाइम विज़न पाइपलाइन है।",
-        "exp1.bullet2": "एक मौजूदा रीयल-टाइम डिटेक्शन और ट्रैकिंग पाइपलाइन के ऑप्टिमाइज़ेशन पर परामर्श दिया, जिससे ऑक्लूज़न और रोशनी की स्थितियों में मजबूती आई।",
-        "exp1.bullet3": "विभिन्न रसीद प्रारूपों के लिए कई एक्सट्रैक्शन फ़ॉलबैक मैकेनिज़्म के साथ एक स्वचालित रसीद-प्रोसेसिंग MVP बनाया।",
-        "exp1.bullet4": "बॉडी-मार्क डिटेक्शन के लिए इमेज डेटासेट तैयार और एनोटेट किए, सुपरवाइज़्ड कंप्यूटर-विज़न मॉडल डेवलपमेंट को सपोर्ट किया।",
-        "exp2.role": "कंप्यूटर विज़न इंजीनियर",
-        "exp2.date": "जनवरी 2025 – अगस्त 2025",
-        "exp2.org": "लोकसन.AI, बेंगलुरु, कर्नाटक",
-        "exp2.bullet1": "YOLOv11n को फ़ाइन-ट्यून करके क्लाइंट एज साइटों पर रीयल-टाइम PPE डिटेक्शन डिप्लॉय किया, जिससे प्रोडक्शन में सटीकता 70% से बढ़कर >99% हो गई (mAP50: 0.87)।",
-        "exp2.bullet2": "भौतिक सुरक्षा एक्सेस कंट्रोल के लिए फेस रिकग्निशन सिस्टम (FRS) डिज़ाइन किया, जिसने प्रोसेस पुलिंग और मल्टी-थ्रेडेड स्ट्रीम के माध्यम से >90% TPR हासिल किया।",
-        "exp2.bullet3": "Octopi प्लेटफ़ॉर्म पर मानसिक स्वास्थ्य वर्गीकरण और चेहरे के एक्शन यूनिट्स (FAUs) के लिए रीयल-टाइम वॉयस/टेक्स्ट चैटबॉट बनाया।",
-        "exp3.role": "AI/ML इंटर्न",
-        "exp3.date": "अक्टूबर 2023 – फरवरी 2024",
-        "exp3.org": "टेकडोम सॉल्यूशंस, इंदौर, मध्य प्रदेश",
-        "exp3.bullet1": "DeepStream और YOLOv8 का उपयोग करके एक हाई-थ्रूपुट AzureEdge वीडियो प्रोसेसिंग पाइपलाइन (Catalyst) तैयार की, जो सब-सेकंड लेटेंसी के साथ काम करती है।",
-        "exp3.bullet2": "रीयल-टाइम टेलीमेट्री के लिए Kafka और MQTT (HiveMQ) मैसेज ब्रोकरों को एकीकृत किया, जो FastAPI और SQL पर आधारित है।",
-        "exp4.role": "मशीन लर्निंग रिसर्च इंटर्न",
-        "exp4.date": "अगस्त 2023 – सितम्बर 2023",
-        "exp4.org": "सुविधा फाउंडेशन",
-        "exp4.bullet1": "CNN/DailyMail डेटासेट पर seq2seq, LSTMs, अटेंशन और पॉइंटर-जनरेटर नेटवर्क का उपयोग करके न्यूरल टेक्स्ट समराइज़ेशन लागू किया।",
-        "exp5.role": "एसोसिएट सॉल्यूशन डेवलपर",
-        "exp5.date": "अगस्त 2022 – जनवरी 2023",
-        "exp5.org": "क्वाडवेव कंसल्टिंग, पुणे, महाराष्ट्र",
-        "exp5.bullet1": "Java में बैकएंड सेवाएं विकसित कीं और यूनिट टेस्टिंग और मॉड्यूल कार्यान्वयन में योगदान दिया।",
-        "edu.title": "शिक्षा",
-        "edu.degree": "कंप्यूटर एप्लिकेशन और साइबर सुरक्षा में स्नातक (BCACS)",
-        "edu.year": "2020 – 2023",
-        "edu.inst": "झारखंड रक्षा शक्ति विश्वविद्यालय, रांची, झारखंड",
-        "edu.grade": "CGPA: 8.41",
-        "footer.text": "आइए मिलकर कुछ बेहतरीन बनाएं।",
-        "footer.contact": "संपर्क करें →"
-      }
-    };
+  <!-- Toast & Back to Top -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    let currentLang = 'en';
+  <button id="back-to-top" class="back-to-top hover-target" type="button" data-i18n-aria="a11y.backToTop">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.getElementById('current-lang').textContent = lang.toUpperCase();
-      
-      const elements = document.querySelectorAll('[data-i18n]');
-      elements.forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
-      });
-      
-      // Update phrases for typewriter
-      if (translations[lang] && translations[lang]['hero.phrases']) {
-        phrases = translations[lang]['hero.phrases'];
-        phraseIndex = 0;
-        charIndex = 0;
-        isDeleting = false;
-      }
-    }
-
-    document.getElementById('lang-toggle').addEventListener('click', () => {
-      const nextLang = currentLang === 'en' ? 'hi' : 'en';
-      setLanguage(nextLang);
-    });
-
-    // Theme Switcher (Dark / Light)
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('theme', theme);
-      if (theme === 'light') {
-        themeIcon.className = 'fas fa-moon';
-      } else {
-        themeIcon.className = 'fas fa-sun';
-      }
-    }
-
-    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    setTheme(savedTheme);
-
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      setTheme(newTheme);
-    });
-
-    // Custom Cursor
-    const cursor = document.querySelector('.cursor');
-    const dot = document.querySelector('.cursor-dot');
-    const hoverTargets = document.querySelectorAll('.hover-target');
-
-    if (cursor && dot) {
-      document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-        dot.style.left = e.clientX + 'px';
-        dot.style.top = e.clientY + 'px';
-      });
-
-      hoverTargets.forEach(target => {
-        target.addEventListener('mouseenter', () => {
-          cursor.classList.add('hover-mode');
-          dot.style.opacity = '0';
-        });
-        target.addEventListener('mouseleave', () => {
-          cursor.classList.remove('hover-mode');
-          dot.style.opacity = '1';
-        });
-      });
-    }
-
-    // Typewriter Effect
-    let phrases = translations['en']['hero.phrases'];
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-
-    function typeWriter() {
-      const currentPhrase = phrases[phraseIndex];
-      const element = document.getElementById('typewriter');
-      
-      if (element) {
-        if (isDeleting) {
-          element.textContent = currentPhrase.substring(0, charIndex - 1);
-          charIndex--;
-        } else {
-          element.textContent = currentPhrase.substring(0, charIndex + 1);
-          charIndex++;
-        }
-
-        let speed = isDeleting ? 40 : 80;
-
-        if (!isDeleting && charIndex === currentPhrase.length) {
-          speed = 2000;
-          isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-          isDeleting = false;
-          phraseIndex = (phraseIndex + 1) % phrases.length;
-          speed = 400;
-        }
-
-        setTimeout(typeWriter, speed);
-      }
-    }
-    
-    setTimeout(typeWriter, 1000);
-
-    // Scroll Reveal Animation
-    const observerOptions = { threshold: 0.1 };
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('section').forEach(section => {
-      observer.observe(section);
-    });
-
-    // Background Particle Canvas
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    
-    let particles = [];
-    
-    window.addEventListener('resize', () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      initParticles();
-    });
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.5;
-        this.vy = (Math.random() - 0.5) * 0.5;
-        this.size = Math.random() * 2;
-      }
-      
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-      }
-      
-      draw() {
-        const theme = document.documentElement.getAttribute('data-theme');
-        ctx.fillStyle = theme === 'light' ? 'rgba(15, 23, 42, 0.4)' : 'rgba(255, 255, 255, 0.5)';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function initParticles() {
-      particles = [];
-      const numParticles = Math.min(window.innerWidth / 10, 80);
-      for (let i = 0; i < numParticles; i++) {
-        particles.push(new Particle());
-      }
-    }
-    
-    let mouse = { x: null, y: null };
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const theme = document.documentElement.getAttribute('data-theme');
-      const strokeColor = theme === 'light' ? '2, 132, 199' : '0, 240, 255';
-
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-        
-        particles.forEach(p2 => {
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          
-          if (dist < 100) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(${strokeColor}, ${0.15 - dist/600})`;
-            ctx.lineWidth = 0.5;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        });
-        
-        if (mouse.x) {
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(${strokeColor}, ${0.3 - dist/500})`;
-            ctx.lineWidth = 1;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-        }
-      });
-      
-      requestAnimationFrame(animateParticles);
-    }
-    
-    initParticles();
-    animateParticles();
-  </script>
+  <!-- Multilingual Dictionaries (10 Global Tech Languages) -->
+  <script src="i18n/en.js"></script>
+  <script src="i18n/hi.js"></script>
+  <script src="i18n/es.js"></script>
+  <script src="i18n/fr.js"></script>
+  <script src="i18n/de.js"></script>
+  <script src="i18n/pt.js"></script>
+  <script src="i18n/ja.js"></script>
+  <script src="i18n/zh.js"></script>
+  <script src="i18n/ko.js"></script>
+  <script src="i18n/ar.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
